@@ -20,6 +20,9 @@ Este registro reúne o que o proponente confirmou ou decidiu depois, e a situaç
 - **Marca d'água do PDF e do flipbook:** e-mail + código curto da licença, na diagonal, grande e clara. **CPF não é usado** (minimização de dados, LGPD). O código também fica gravado no arquivo e cada download é registrado. A proteção é parcial: inibe e permite rastrear, não impede todas as cópias.
 - **Aviso de transparência** sobre a marca d'água na janela do livro e em "Minha conta". Ainda falta o texto nos Termos de Uso da biblioteca, com conferência jurídica.
 - **Títulos anteriores ocultados** em 27/11/2026 (não apagados), para começar a biblioteca zerada. Voltam com a opção "Publicado" no painel.
+- **Biblioteca multiplataforma (30/11/2026):** cada produto pertence a uma plataforma de venda (Kiwify, Hotmart ou outra) e cada plataforma tem o seu webhook (`/api/webhooks/kiwify`, `/api/webhooks/hotmart`). Plataforma nova entra como um novo adaptador em `src/lib/platforms`, sem mexer no resto do sistema. O painel mostra a plataforma de cada produto e de cada aviso, e guarda o token de verificação de cada uma em Configurações.
+- **Primeiro produto novo (3 volumes):** será testado na **Hotmart**; os produtos atuais continuam na Kiwify. Regra de trabalho: **antes de começar qualquer produto, perguntar a plataforma** (Kiwify, Hotmart ou outra).
+- **Hotmart:** o adaptador segue a documentação conhecida do webhook versão 2 (autenticação pelo "hottok", eventos de compra aprovada, reembolso, chargeback e cancelamento, código da oferta no aviso, order bump como compra separada). **Precisa ser confirmado com um evento de teste real** antes de ligar a liberação automática. Em 30/11/2026 o ambiente do Claude não tinha conector da Hotmart: o produto é criado pelo José no painel dela (com passo a passo), ou por API/Chrome mediante credenciais.
 - **Cenários financeiros (seção 6):** as contas foram conferidas e batem com as fórmulas do documento.
 
 ## Situação da implementação frente à tabela de funcionalidades (30/11/2026)
@@ -28,7 +31,7 @@ Este registro reúne o que o proponente confirmou ou decidiu depois, e a situaç
 
 **Parcial:**
 - Reembolso: hoje bloqueia o pedido inteiro, não só o item reembolsado. Depende de uma compra real com order bump para ver como a Kiwify avisa.
-- Desconto de 10%: o botão "Adquirir" leva ao checkout; o desconto precisa ser configurado na Kiwify (recurso citado no projeto) e testado com order bump.
+- Desconto de 10%: o botão "Adquirir" leva ao checkout; o desconto precisa ser configurado na plataforma de cada produto (na Kiwify, o recurso citado no projeto; na Hotmart, por cupom) e testado com order bump.
 - Comunicação: só saem e-mails de acesso e o aviso de lançamento para quem pediu "Avise-me". Faltam os e-mails de relacionamento e o descadastro automático.
 
 **Falta:** e-mails de relacionamento com descadastro; histórico de versões; link seguro de acesso (hoje é senha provisória); importação dos compradores antigos; vídeo de apresentação nos títulos; Termos de Uso da biblioteca.

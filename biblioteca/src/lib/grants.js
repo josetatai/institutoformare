@@ -2,7 +2,7 @@ import { q, one, tx } from './db';
 import { addDays } from './dates';
 import { tempPassword } from './crypto';
 import { hashPassword } from './auth';
-import { parseKiwifyDate } from './kiwify';
+import { getPlatform } from './platforms';
 import { sendWelcome, sendNewTitle } from './mail';
 
 /**
@@ -23,18 +23,19 @@ export async function applyEvent(ev, { sendEmail = true } = {}) {
 
   // compra aprovada
   if (!ev.email) return { ok: false, note: 'aviso sem e-mail do cliente' };
-  // regra mais específica primeiro: oferta, depois valor pago (a Kiwify não manda a oferta), depois o padrão do produto
+  // regra mais específica primeiro: oferta, depois valor pago, depois o padrão do produto (sempre dentro da plataforma)
+  const plat = ev.platform || 'kiwify';
   const product =
-    (ev.offerId && (await one("SELECT * FROM products WHERE kiwify_product_id = ? AND kiwify_offer_id = ?", [ev.productId, ev.offerId]))) ||
-    (ev.priceCents && (await one("SELECT * FROM products WHERE kiwify_product_id = ? AND kiwify_price_cents = ?", [ev.productId, ev.priceCents]))) ||
-    (await one("SELECT * FROM products WHERE kiwify_product_id = ? AND kiwify_offer_id = '' AND kiwify_price_cents IS NULL", [ev.productId]));
-  if (!product) return { ok: false, note: `produto Kiwify ${ev.productId} ainda não ligado a títulos` };
+    (ev.offerId && (await one("SELECT * FROM products WHERE platform = ? AND kiwify_product_id = ? AND kiwify_offer_id = ?", [plat, ev.productId, ev.offerId]))) ||
+    (ev.priceCents && (await one("SELECT * FROM products WHERE platform = ? AND kiwify_product_id = ? AND kiwify_price_cents = ?", [plat, ev.productId, ev.priceCents]))) ||
+    (await one("SELECT * FROM products WHERE platform = ? AND kiwify_product_id = ? AND kiwify_offer_id = '' AND kiwify_price_cents IS NULL", [plat, ev.productId]));
+  if (!product) return { ok: false, note: `produto ${getPlatform(plat)?.label || plat} ${ev.productId} ainda não ligado a títulos` };
   // migração aos poucos: só vira acesso na biblioteca o produto com a liberação automática ligada
   if (!product.auto_release) return { ok: false, note: `liberação automática desligada para ${product.name} (ligue em Produtos Kiwify quando for migrar)` };
   const items = await q('SELECT title_id, release_days FROM product_titles WHERE product_id = ?', [product.id]);
   if (!items.length) return { ok: false, note: `produto ${product.name} sem títulos ligados` };
 
-  const startsAt = parseKiwifyDate(ev.approvedAt);
+  const startsAt = (getPlatform(plat)?.parseDate || ((v) => new Date(v || Date.now())))(ev.approvedAt);
   const expiresAt = addDays(startsAt, product.access_days);
 
   const result = await tx(async (c) => {

@@ -53,6 +53,8 @@ export async function POST(req) {
       ['webhook_events', 'sig_received', 'VARCHAR(100) NULL'],
       ['products', 'kiwify_price_cents', 'INT NULL'],
       ['products', 'auto_release', 'TINYINT(1) NOT NULL DEFAULT 0'],
+      ['products', 'platform', "VARCHAR(20) NOT NULL DEFAULT 'kiwify'"],
+      ['webhook_events', 'platform', "VARCHAR(20) NOT NULL DEFAULT 'kiwify'"],
       ['titles', 'pdf_file', 'VARCHAR(255) NULL'],
       ['titles', 'pdf_enabled', 'TINYINT(1) NOT NULL DEFAULT 1'],
       ['titles', 'sample_pages', 'INT NOT NULL DEFAULT 0'],
@@ -65,6 +67,12 @@ export async function POST(req) {
     const [pr] = await db.query("UPDATE products SET kiwify_price_cents = 6700 WHERE kiwify_product_id = 'ade05fe0-d7ed-11f1-94de-a55929c22af7' AND kiwify_offer_id = 'c26eba88-8376-4199-8e43-2bf0d8bea393' AND kiwify_price_cents IS NULL");
     if (pr.affectedRows) log.push('upsell do Servidor 4.0 ligado ao valor R$ 67');
     if (ocultarTodos) { const [h] = await db.query('UPDATE titles SET published = 0 WHERE published = 1'); log.push(`${h.affectedRows} título(s) ocultado(s); nada foi apagado`); }
+    // o mesmo id pode existir em plataformas diferentes: a chave única passa a incluir a plataforma
+    const [[ix]] = await db.query("SELECT COUNT(*) AS n FROM information_schema.statistics WHERE table_schema = DATABASE() AND table_name = 'products' AND index_name = 'uq_prod_offer' AND column_name = 'platform'");
+    if (!ix.n) {
+      try { await db.query('ALTER TABLE products DROP INDEX uq_prod_offer, ADD UNIQUE KEY uq_prod_offer (platform, kiwify_product_id, kiwify_offer_id)'); log.push('chave dos produtos agora inclui a plataforma'); }
+      catch (e) { log.push(`chave dos produtos não alterada: ${e.message}`); }
+    }
     log.push('tabelas ok');
     const [[{ n }]] = await db.query('SELECT COUNT(*) AS n FROM titles');
     if (n === 0) {

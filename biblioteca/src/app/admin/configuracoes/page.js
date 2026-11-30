@@ -2,6 +2,7 @@ import { getSettings } from '@/lib/settings';
 import { currentUser } from '@/lib/auth';
 import { ActionForm } from '@/components/admin/AdminClient';
 import { saveSettings, sendTestEmail } from '../actions';
+import { platformList } from '@/lib/platforms';
 
 export default async function Config() {
   const s = await getSettings();
@@ -23,11 +24,15 @@ export default async function Config() {
           <div className="fld"><label htmlFor="smtp_host">Servidor SMTP</label><input id="smtp_host" name="smtp_host" defaultValue={s.smtp_host} /></div>
           <div className="fld"><label htmlFor="smtp_port">Porta</label><input id="smtp_port" name="smtp_port" defaultValue={s.smtp_port} /></div>
         </div>
-        <h2>Kiwify</h2>
-        <p className="adm-help">Endereço do webhook para colar na Kiwify: <b>{app}/api/webhooks/kiwify</b></p>
-        <div className="adm-grid3">
-          <div className="fld"><label htmlFor="kiwify_token">Token do webhook {s.kiwify_token ? '(já salvo)' : '(não salvo)'}</label><input id="kiwify_token" name="kiwify_token" type="password" autoComplete="off" placeholder={s.kiwify_token ? '••••••••' : 'Cole o token que a Kiwify mostra'} /></div>
-        </div>
+        {platformList.map((pl) => (
+          <div key={pl.key}>
+            <h2>{pl.label}</h2>
+            <p className="adm-help">Endereço do webhook para colar na {pl.label}: <b>{app}/api/webhooks/{pl.key}</b></p>
+            <div className="adm-grid3">
+              <div className="fld"><label htmlFor={pl.tokenKey}>{pl.tokenLabel} {s[pl.tokenKey] ? '(já salvo)' : '(não salvo)'}</label><input id={pl.tokenKey} name={pl.tokenKey} type="password" autoComplete="off" placeholder={s[pl.tokenKey] ? '••••••••' : pl.tokenPlaceholder} /></div>
+            </div>
+          </div>
+        ))}
       </ActionForm>
 
       <ActionForm action={sendTestEmail} className="adm-box adm-grid3" submit="Enviar e-mail de teste">

@@ -127,11 +127,11 @@ await db.execute("DELETE FROM titles WHERE slug IN ('contratacao-livro-completo'
 for (const p of PRODUCTS) {
   const offer = p.offer || '';
   await db.execute(
-    `INSERT INTO products (kiwify_product_id, kiwify_offer_id, name, checkout_url, kiwify_price_cents) VALUES (?, ?, ?, ?, ?)
+    `INSERT INTO products (platform, kiwify_product_id, kiwify_offer_id, name, checkout_url, kiwify_price_cents) VALUES ('kiwify', ?, ?, ?, ?, ?)
      ON DUPLICATE KEY UPDATE name=VALUES(name), checkout_url=COALESCE(checkout_url, VALUES(checkout_url)), kiwify_price_cents=COALESCE(kiwify_price_cents, VALUES(kiwify_price_cents))`,
     [p.kid, offer, p.name, p.checkout, p.price || null]
   );
-  const pid = await id('SELECT id FROM products WHERE kiwify_product_id = ? AND kiwify_offer_id = ?', [p.kid, offer]);
+  const pid = await id("SELECT id FROM products WHERE platform = 'kiwify' AND kiwify_product_id = ? AND kiwify_offer_id = ?", [p.kid, offer]);
   for (const [slug, days] of p.titles) {
     const tid = await id('SELECT id FROM titles WHERE slug = ?', [slug]);
     await db.execute(

@@ -45,14 +45,15 @@ CREATE TABLE IF NOT EXISTS collections (
 -- (ex.: upsell que entrega mais coisas); a linha com oferta vazia vale para as demais.
 CREATE TABLE IF NOT EXISTS products (
   id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-  kiwify_product_id VARCHAR(100) NOT NULL,
+  platform VARCHAR(20) NOT NULL DEFAULT 'kiwify',      -- kiwify | hotmart | ... (ver src/lib/platforms)
+  kiwify_product_id VARCHAR(100) NOT NULL,           -- id do produto na plataforma
   kiwify_offer_id VARCHAR(100) NOT NULL DEFAULT '',  -- '' = qualquer oferta do produto
   name VARCHAR(255) NOT NULL,
   checkout_url VARCHAR(500) NULL,
   access_days INT NOT NULL DEFAULT 365,
   auto_release TINYINT(1) NOT NULL DEFAULT 0,          -- 1 = compras deste produto entram sozinhas na biblioteca (e o cliente recebe e-mail)
   kiwify_price_cents INT NULL,                         -- identifica a oferta pelo valor pago, quando a Kiwify não manda a oferta
-  UNIQUE KEY uq_prod_offer (kiwify_product_id, kiwify_offer_id)
+  UNIQUE KEY uq_prod_offer (platform, kiwify_product_id, kiwify_offer_id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- Títulos da biblioteca (o que se lê)
@@ -144,6 +145,7 @@ CREATE TABLE IF NOT EXISTS downloads (
 CREATE TABLE IF NOT EXISTS webhook_events (
   id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
   received_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  platform VARCHAR(20) NOT NULL DEFAULT 'kiwify',
   event_kind VARCHAR(30) NULL,           -- approved | revoked | ignored
   event_raw_type VARCHAR(80) NULL,
   order_id VARCHAR(100) NULL,

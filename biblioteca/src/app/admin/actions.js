@@ -90,12 +90,13 @@ export async function saveProduct(_prev, form) {
 
 export async function createProduct(_prev, form) {
   await requireAdmin();
+  const platform = String(form.get('platform') || 'kiwify').toLowerCase();
   const kid = String(form.get('kiwify_product_id') || '').trim();
   const offer = String(form.get('kiwify_offer_id') || '').trim();
   const name = String(form.get('name') || '').trim();
-  if (!kid || !name) return { error: 'Informe o ID do produto na Kiwify e o nome.' };
-  if (await one('SELECT id FROM products WHERE kiwify_product_id = ? AND kiwify_offer_id = ?', [kid, offer])) return { error: 'Este produto (e oferta) já está cadastrado.' };
-  await q('INSERT INTO products (kiwify_product_id, kiwify_offer_id, name) VALUES (?, ?, ?)', [kid, offer, name]);
+  if (!kid || !name) return { error: 'Informe o ID do produto na plataforma e o nome.' };
+  if (await one('SELECT id FROM products WHERE platform = ? AND kiwify_product_id = ? AND kiwify_offer_id = ?', [platform, kid, offer])) return { error: 'Este produto (e oferta) já está cadastrado nesta plataforma.' };
+  await q('INSERT INTO products (platform, kiwify_product_id, kiwify_offer_id, name) VALUES (?, ?, ?, ?)', [platform, kid, offer, name]);
   revalidatePath('/admin/produtos');
   return { ok: 'Produto criado. Agora marque os títulos que ele libera.' };
 }
@@ -173,7 +174,7 @@ export async function extendGrant(form) {
 export async function saveSettings(_prev, form) {
   await requireAdmin();
   const { setSetting, SECRET_KEYS } = await import('@/lib/settings');
-  for (const k of ['smtp_host', 'smtp_port', 'smtp_user', 'mail_from', 'support_email', 'smtp_password', 'kiwify_token']) {
+  for (const k of ['smtp_host', 'smtp_port', 'smtp_user', 'mail_from', 'support_email', 'smtp_password', 'kiwify_token', 'hotmart_token']) {
     const v = String(form.get(k) ?? '').trim();
     if (SECRET_KEYS.includes(k) && !v) continue; // campo secreto vazio = manter o que está salvo
     await setSetting(k, v);
