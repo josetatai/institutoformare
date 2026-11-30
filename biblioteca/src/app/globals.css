@@ -297,3 +297,10 @@ h2.sect small{font-family:var(--body);font-size:13px;color:var(--muted);font-wei
 .card .acts .get.on{background:var(--surface2);color:var(--ok)}
 .cview{background:#10213f;border-bottom:1px solid #1d3a6b;color:#b9d2ff;text-align:center;padding:8px 16px;font-size:13px}
 .cview a{color:#fff;margin-left:10px}
+
+/* métricas */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:4px}
+.kpi b{font-family:var(--display);font-size:30px;line-height:1.1}
+.kpi span{color:var(--fg);font-size:14px;font-weight:600}
+.kpi small{color:var(--muted);font-size:12.5px}

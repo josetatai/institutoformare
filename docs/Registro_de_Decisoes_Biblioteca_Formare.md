@@ -22,22 +22,25 @@ Este registro reúne o que o proponente confirmou ou decidiu depois, e a situaç
 - **Títulos anteriores ocultados** em 27/11/2026 (não apagados), para começar a biblioteca zerada. Voltam com a opção "Publicado" no painel.
 - **Cenários financeiros (seção 6):** as contas foram conferidas e batem com as fórmulas do documento.
 
-## Situação da implementação frente à tabela de funcionalidades (28/11/2026)
+## Situação da implementação frente à tabela de funcionalidades (30/11/2026)
 
-**Pronto:** integração Kiwify (assinatura conferida, eventos guardados, reprocessamento, pagamento pendente não libera), cadastro e recuperação de senha, acesso por título com prazo e liberação programada, flipbook com "continuar de onde parou", PDF com marca d'água e anexos Word/Excel, catálogo bloqueado com "Ver o que contém" e "Adquirir", painel administrativo, arquivos em pasta privada.
+**Pronto:** integração Kiwify (assinatura conferida, eventos guardados, reprocessamento, pagamento pendente não libera), cadastro e recuperação de senha, acesso por título com prazo e liberação programada, flipbook com "continuar de onde parou", PDF com marca d'água e anexos Word/Excel, catálogo bloqueado com "Ver o que contém" e "Adquirir", **amostra das primeiras páginas dos bloqueados**, **filtros Todos / Meus livros / Explorar e busca**, **"Próximos lançamentos" com "Avise-me" e consentimento registrado**, **métricas básicas** (ativação, retorno em 30 dias, recompra, funil da vitrine, compras atribuídas à vitrine, uso do conteúdo e visão por título, com aviso de base pequena), painel administrativo, arquivos em pasta privada.
 
 **Parcial:**
 - Reembolso: hoje bloqueia o pedido inteiro, não só o item reembolsado. Depende de uma compra real com order bump para ver como a Kiwify avisa.
-- Métricas: guardam último acesso, página lida e downloads. Faltam clique no checkout e visita a produto bloqueado.
 - Desconto de 10%: o botão "Adquirir" leva ao checkout; o desconto precisa ser configurado na Kiwify (recurso citado no projeto) e testado com order bump.
+- Comunicação: só saem e-mails de acesso e o aviso de lançamento para quem pediu "Avise-me". Faltam os e-mails de relacionamento e o descadastro automático.
 
-**Falta:** amostra das primeiras páginas dos bloqueados; filtros Todos / Meus livros / Explorar e busca; "Próximos lançamentos" com "Avise-me" e consentimento; e-mails de relacionamento com descadastro; histórico de versões; link seguro de acesso; importação dos compradores antigos.
+**Falta:** e-mails de relacionamento com descadastro; histórico de versões; link seguro de acesso (hoje é senha provisória); importação dos compradores antigos; vídeo de apresentação nos títulos; Termos de Uso da biblioteca.
+
+**Métricas: como ler.** Os eventos de uso (entrada, visita, abrir título, amostra, leitura, clique em "Adquirir") guardam só o identificador interno do leitor, o título, o tipo e a hora, sem IP. Contam a partir de 30/11/2026. Com poucos compradores, os percentuais são indicação, não conclusão. Compra atribuída à vitrine = o leitor clicou em "Adquirir" do título em até 7 dias antes da compra.
 
 ## Ordem combinada para os próximos passos
 
-1. Amostra dos bloqueados, filtros com busca e "Próximos lançamentos / Avise-me" (**em andamento**).
-2. Métricas básicas de uso e compra.
-3. E-mails de relacionamento, após definir base legal, preferências e descadastro.
-4. Importação dos compradores antigos, por último.
+1. ~~Amostra dos bloqueados, filtros com busca e "Próximos lançamentos / Avise-me"~~ (concluído em 28/11/2026).
+2. ~~Métricas básicas de uso e compra~~ (concluído em 30/11/2026).
+3. Desconto de 10% (depende de configurar o recurso na Kiwify e testar).
+4. E-mails de relacionamento, após definir base legal, preferências e descadastro.
+5. Importação dos compradores antigos, por último.
 
 Antes do primeiro cliente real do produto novo: compra de teste para confirmar o e-mail de boas-vindas, o order bump e o reembolso.

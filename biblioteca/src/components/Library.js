@@ -149,7 +149,10 @@ export default function Library({ items, firstName, isAdmin, asCustomer }) {
   const open = list.find((t) => t.id === openId) || null;
 
   const say = (m) => { setToast(m); clearTimeout(timer.current); timer.current = setTimeout(() => setToast(''), 3200); };
+  const track = (tipo, t) => { fetch('/api/evento', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ tipo, slug: t.slug, owned: t.status === 'ok' || t.status === 'wait' }), keepalive: true }).catch(() => {}); };
+  useEffect(() => { if (open) track('abrir', open); }, [openId]); // eslint-disable-line react-hooks/exhaustive-deps
   const buy = (t) => {
+    track('checkout', t);
     if (t.checkoutUrl) window.open(t.checkoutUrl, '_blank', 'noopener');
     else say('O link de compra deste título ainda não foi configurado.');
   };

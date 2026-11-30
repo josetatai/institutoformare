@@ -188,3 +188,17 @@ CREATE TABLE IF NOT EXISTS interests (
   FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
   FOREIGN KEY (title_id) REFERENCES titles(id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Eventos de uso para as métricas (só o identificador interno do leitor, sem IP nem dados pessoais)
+CREATE TABLE IF NOT EXISTS events (
+  id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  user_id INT UNSIGNED NOT NULL,
+  title_id INT UNSIGNED NULL,
+  type VARCHAR(20) NOT NULL,             -- login | visita | abrir | amostra | leitura | checkout
+  owned TINYINT(1) NULL,                 -- 1 = o leitor já tinha o título quando abriu
+  created_at DATETIME NOT NULL,          -- sempre em UTC
+  INDEX idx_type_time (type, created_at),
+  INDEX idx_user_time (user_id, created_at),
+  INDEX idx_title_type (title_id, type),
+  FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

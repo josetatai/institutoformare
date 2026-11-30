@@ -3,6 +3,7 @@ import { cookies } from 'next/headers';
 import { redirect } from 'next/navigation';
 import { q, one } from './db';
 import { sha256, randomToken } from './crypto';
+import { logEvent } from './events';
 
 const COOKIE = 'bf_sessao';
 const SESSION_DAYS = 30;
@@ -15,6 +16,7 @@ export async function createSession(userId) {
   const expires = new Date(Date.now() + SESSION_DAYS * 864e5);
   await q('INSERT INTO sessions (id, user_id, expires_at) VALUES (?, ?, ?)', [sha256(token), userId, expires]);
   await q('UPDATE users SET last_login_at = UTC_TIMESTAMP() WHERE id = ?', [userId]);
+  await logEvent(userId, 'login');
   (await cookies()).set(COOKIE, token, {
     httpOnly: true,
     secure: process.env.NODE_ENV === 'production',

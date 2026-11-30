@@ -3,6 +3,7 @@ import { requireUser } from '@/lib/auth';
 import { one } from '@/lib/db';
 import Reader from '@/components/Reader';
 import { licenseCode } from '@/lib/license';
+import { logEvent } from '@/lib/events';
 
 export const dynamic = 'force-dynamic';
 
@@ -16,5 +17,6 @@ export default async function Amostra({ params }) {
       WHERE t.slug = ? AND t.published = 1 AND t.coming_soon = 0`, [slug]);
   const n = t ? Math.min(Number(t.sample_pages), Number(t.page_count)) : 0;
   if (!t || n < 1) notFound();
+  await logEvent(user.id, 'amostra', t.id, 0, 10);
   return <Reader sample buyUrl={t.checkout_url || null} slug={t.slug} title={`Amostra · ${t.vol_label}: ${t.name}`} pageCount={n} startPage={1} email={user.email} code={licenseCode(user.id, t.id)} />;
 }
