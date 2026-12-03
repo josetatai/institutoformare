@@ -9,6 +9,7 @@ import { storageDir } from '@/lib/storage';
 import { hashPassword } from '@/lib/auth';
 import { tempPassword } from '@/lib/crypto';
 import { sendWelcome } from '@/lib/mail';
+import { aplicarEletrico } from '@/lib/catalogo-eletrico';
 
 export const dynamic = 'force-dynamic';
 
@@ -24,7 +25,7 @@ export async function POST(req) {
   if (!token || got.length !== token.length || !crypto.timingSafeEqual(Buffer.from(got), Buffer.from(token))) {
     return Response.json({ error: 'não autorizado' }, { status: 403 });
   }
-  const { adminEmail, adminName, extract, ocultarTodos } = await req.json().catch(() => ({}));
+  const { adminEmail, adminName, extract, ocultarTodos, catalogo } = await req.json().catch(() => ({}));
   const log = [];
   // Arquivos (livros, capas, anexos) enviados como .tar.gz para public_html: extrai para STORAGE_DIR e apaga o pacote.
   if (extract) {
@@ -79,6 +80,7 @@ export async function POST(req) {
       const sql = await fs.readFile(path.join(storageDir(), 'instalacao', 'catalogo.sql'), 'utf8').catch(() => null);
       if (sql) { await db.query(sql); log.push('catálogo carregado'); } else log.push('catalogo.sql não encontrado');
     } else log.push(`catálogo já existia (${n} títulos)`);
+    if (catalogo === 'eletrico') log.push(...(await aplicarEletrico(db)));
     if (adminEmail) {
       const email = String(adminEmail).trim().toLowerCase();
       const pw = tempPassword(10);
