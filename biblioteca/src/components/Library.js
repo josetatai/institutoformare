@@ -202,7 +202,7 @@ export default function Library({ items, firstName, isAdmin, asCustomer }) {
             <button className="avatar" aria-label="Minha conta" aria-expanded={menu} onClick={() => setMenu(!menu)}>
               <span className="nm">Olá, {firstName}</span><span className="ini">{firstName[0]?.toUpperCase()}</span>
             </button>
-            {menu && <div className="dd">{isAdmin && <a href="/admin">Painel administrativo</a>}{isAdmin && <a href={asCustomer ? '/' : '/?cliente=1'}>{asCustomer ? 'Voltar à visão de administrador' : 'Ver como cliente'}</a>}<a href="/conta">Minha conta</a><a href="/suporte">Fale conosco</a><a href="/sair">Sair</a></div>}
+            {menu && <div className="dd">{isAdmin && <a href="/admin">Painel administrativo</a>}{isAdmin && <a href={asCustomer ? '/' : '/?cliente=1'}>{asCustomer ? 'Voltar à visão de administrador' : 'Ver como cliente'}</a>}<a href="/conta">Minha conta</a><a href="/guia">Guia da Biblioteca</a><a href="/suporte">Fale conosco</a><a href="/sair">Sair</a></div>}
           </div>
         </div>
       </header>
