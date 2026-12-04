@@ -39,8 +39,8 @@ const PRODUCTS = [
   { kid: '23a59a80-ef25-11f1-b022-6b4c1809c72b', name: 'Vol. 2: Rodar sem Multa', checkout: 'https://pay.kiwify.com.br/t84YncX', titles: [V2], buyFor: [V2] },
   { kid: '249d40f0-ef25-11f1-8f92-5fe217051708', name: 'Vol. 3: Independência com Segurança', checkout: 'https://pay.kiwify.com.br/oneA5n2', titles: [V3], buyFor: [V3] },
   { kid: '257f8aa0-ef25-11f1-8f92-5fe217051708', name: 'Combo Volumes 2 e 3', checkout: 'https://pay.kiwify.com.br/eUXLoQS', titles: [V2, V3] },
-  { kid: '26615f20-ef25-11f1-b022-6b4c1809c72b', name: 'Guia Ilustrado: Vol. 1 (avulso)', checkout: null, titles: [G1], buyFor: [G1] },
-  { kid: '273d6740-ef25-11f1-b022-6b4c1809c72b', name: 'Combo Guias Ilustrados 2 e 3', checkout: null, titles: [G2, G3], buyFor: [G2, G3] },
+  { kid: '26615f20-ef25-11f1-b022-6b4c1809c72b', name: 'Guia Ilustrado: Vol. 1 (avulso)', checkout: 'https://pay.kiwify.com.br/EEMOJdy', titles: [G1], buyFor: [G1] },
+  { kid: '273d6740-ef25-11f1-b022-6b4c1809c72b', name: 'Combo Guias Ilustrados 2 e 3', checkout: 'https://pay.kiwify.com.br/afQSyIz', titles: [G2, G3], buyFor: [G2, G3] },
 ];
 
 const ANEXOS = [
