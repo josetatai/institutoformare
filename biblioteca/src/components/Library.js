@@ -33,8 +33,9 @@ function Card({ t, onOpen, onBuy, onInterest }) {
         {t.status === 'expired' && <><span className="pill exp">Acesso vencido</span><span className="badge lock">{I.lock}</span></>}
       </div>
       <div className="t">{t.vol}: {t.name}</div>
-      {t.status === 'ok' && <>{pct > 0 && <div className="prog"><i style={{ width: pct + '%' }} /></div>}<div className="s">{pct > 0 ? `${pct}% lido · ` : ''}{until(t)}</div></>}
+      {t.status === 'ok' && <>{pct > 0 && <div className="prog"><i style={{ width: pct + '%' }} /></div>}<div className="s"><span className="st ok">{I.unlock} Liberado</span>{pct > 0 ? ` · ${pct}% lido` : ''} · {until(t)}</div></>}
       {t.status === 'wait' && <div className="s wait">Liberação programada: {br(t.releaseAt)}</div>}
+      {(t.status === 'lock' || t.status === 'expired') && <div className="s"><span className="st no">{I.lock} {t.status === 'expired' ? 'Acesso vencido' : 'Bloqueado'}</span></div>}
       {(t.status === 'lock' || t.status === 'expired') && (
         <div className="acts">
           <button className="info" onClick={() => onOpen(t)}>Ver o que contém</button>
