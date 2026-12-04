@@ -33,12 +33,12 @@ function Card({ t, onOpen, onBuy, onInterest }) {
         {t.status === 'expired' && <><span className="pill exp">Acesso vencido</span><span className="badge lock">{I.lock}</span></>}
       </div>
       <div className="t">{t.vol}: {t.name}</div>
-      {t.status === 'ok' && <>{pct > 0 && <div className="prog"><i style={{ width: pct + '%' }} /></div>}<div className="s"><span className="st ok">{I.unlock} Liberado</span>{pct > 0 ? ` · ${pct}% lido` : ''} · {until(t)}</div></>}
+      {t.status === 'ok' && <>{pct > 0 && <div className="prog"><i style={{ width: pct + '%' }} /></div>}<div className="s"><span className="st ok">{I.unlock} Acessar material</span>{pct > 0 ? ` · ${pct}% lido` : ''} · {until(t)}</div></>}
       {t.status === 'wait' && <div className="s wait">Liberação programada: {br(t.releaseAt)}</div>}
       {(t.status === 'lock' || t.status === 'expired') && <div className="s"><span className="st no">{I.lock} {t.status === 'expired' ? 'Acesso vencido' : 'Bloqueado'}</span></div>}
       {(t.status === 'lock' || t.status === 'expired') && (
         <div className="acts">
-          <button className="info" onClick={() => onOpen(t)}>Ver o que contém</button>
+          <button className="info" onClick={() => onOpen(t)}>Conhecer conteúdo</button>
           <button className="get" onClick={() => onBuy(t)}>{t.status === 'expired' ? 'Renovar' : 'Adquirir'}</button>
         </div>
       )}
@@ -225,7 +225,7 @@ export default function Library({ items, firstName, isAdmin, asCustomer }) {
                   : hero.status === 'soon'
                     ? <button className={hero.interested ? 'btn sec' : 'btn buy'} onClick={() => interest(hero)}>{I.clock} {hero.interested ? 'Aviso ativado' : 'Avise-me no lançamento'}</button>
                     : <button className="btn buy" onClick={() => buy(hero)}>{I.cart} Adquirir</button>}
-                <button className="btn sec" onClick={() => setOpenId(hero.id)}>{I.info} {hero.status === 'ok' ? 'Detalhes e anexos' : 'Ver o que contém'}</button>
+                <button className="btn sec" onClick={() => setOpenId(hero.id)}>{I.info} {hero.status === 'ok' ? 'Detalhes e anexos' : 'Conhecer conteúdo'}</button>
               </div>
             </div>
             <div className="art"><Cover t={hero} /></div>
