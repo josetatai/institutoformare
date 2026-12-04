@@ -51,7 +51,7 @@ const ANEXOS = [
   ['Bônus 5: Fiscalização ou acidente', 'Bonus5-Fiscalizacao-ou-Acidente.pdf'],
 ];
 
-export async function aplicarEletrico(db) {
+export async function aplicarEletrico(db, { publicar = false } = {}) {
   const log = [];
   const one = async (sql, p) => (await db.execute(sql, p))[0][0];
   await db.execute(
@@ -94,7 +94,13 @@ export async function aplicarEletrico(db) {
     }
     for (const slug of p.buyFor || []) await db.execute('UPDATE titles SET buy_product_id = ? WHERE slug = ? AND buy_product_id IS NULL', [pid, slug]);
   }
-  log.push(`${PRODUCTS.length} regra(s) de produto (liberação automática desligada)`);
+  if (publicar) {
+    // só quando o administrador pede: publica os 6 títulos e liga a liberação automática dos 6 produtos
+    const slugs = TITLES.map((t) => t.slug);
+    const [a] = await db.query('UPDATE titles SET published = 1 WHERE slug IN (?)', [slugs]);
+    const [b] = await db.query("UPDATE products SET auto_release = 1 WHERE platform = 'kiwify' AND kiwify_offer_id = '' AND kiwify_product_id IN (?)", [PRODUCTS.map((p) => p.kid)]);
+    log.push(`${a.affectedRows} título(s) publicados; liberação automática ligada em ${b.affectedRows} produto(s)`);
+  } else log.push(`${PRODUCTS.length} regra(s) de produto (liberação automática desligada)`);
 
   // anexos do Volume 1 (arquivos já extraídos em STORAGE_DIR/anexos/<slug>/)
   const v1 = (await one('SELECT id FROM titles WHERE slug = ?', [V1])).id;
