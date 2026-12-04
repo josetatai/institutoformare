@@ -3,6 +3,7 @@ import path from 'node:path';
 import { adminOrNull, safeFileName } from '@/lib/admin';
 import { one, q } from '@/lib/db';
 import { storageDir } from '@/lib/storage';
+import { BLOCKED_ATTACHMENT_EXT } from '@/lib/filesig';
 
 // POST form-data: titleId, name, releaseDays, file
 export async function POST(req) {
@@ -12,6 +13,8 @@ export async function POST(req) {
   const file = form.get('file');
   if (!t || !file || typeof file === 'string') return Response.json({ error: 'Escolha um arquivo.' }, { status: 400 });
   if (file.size > 50 * 1048576) return Response.json({ error: 'Arquivo acima de 50 MB.' }, { status: 400 });
+  const extIn = (file.name.split('.').pop() || '').toLowerCase();
+  if (BLOCKED_ATTACHMENT_EXT.has(extIn)) return Response.json({ error: 'Este tipo de arquivo não é permitido como anexo.' }, { status: 400 });
   const dir = path.join(storageDir(), 'anexos', t.slug);
   await fs.mkdir(dir, { recursive: true });
   let fname = safeFileName(file.name);

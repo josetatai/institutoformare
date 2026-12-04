@@ -6,12 +6,18 @@ import { createSession, destroySession, checkPassword, hashPassword, currentUser
 import { sha256, randomToken } from '@/lib/crypto';
 import { sendPasswordReset, sendTicketToSupport } from '@/lib/mail';
 import { REASONS } from '@/lib/tickets';
+import { rateLimited, clientIp } from '@/lib/ratelimit';
 
 const MIN = 8;
+const TOO_MANY = 'Muitas tentativas seguidas. Aguarde alguns minutos e tente de novo.';
 
 export async function loginAction(_prev, form) {
   const email = String(form.get('email') || '').trim().toLowerCase();
   const password = String(form.get('password') || '');
+  const ip = await clientIp();
+  if (rateLimited(`login:${ip}`, { limit: 20, windowMs: 10 * 60_000 }) || (email && rateLimited(`login:${email}`, { limit: 8, windowMs: 10 * 60_000 }))) {
+    return { email, error: TOO_MANY };
+  }
   const user = email && (await one('SELECT id, password_hash, must_change_password FROM users WHERE email = ?', [email]));
   if (!user || !(await checkPassword(password, user.password_hash))) {
     return { email, error: 'E-mail ou senha não conferem. Confira a senha do e-mail de boas-vindas ou use "Esqueci minha senha".' };
@@ -44,6 +50,10 @@ export async function changePasswordAction(_prev, form) {
 
 export async function forgotAction(_prev, form) {
   const email = String(form.get('email') || '').trim().toLowerCase();
+  const ip = await clientIp();
+  if (rateLimited(`forgot:${ip}`, { limit: 10, windowMs: 60 * 60_000 }) || (email && rateLimited(`forgot:${email}`, { limit: 4, windowMs: 60 * 60_000 }))) {
+    return { error: TOO_MANY };
+  }
   const user = email && (await one('SELECT id FROM users WHERE email = ?', [email]));
   if (user) {
     const token = randomToken();
@@ -71,6 +81,7 @@ export async function resetAction(_prev, form) {
 export async function openTicketAction(_prev, form) {
   const user = await currentUser();
   if (!user) redirect('/entrar');
+  if (rateLimited(`ticket:${user.id}`, { limit: 10, windowMs: 60 * 60_000 })) return { error: TOO_MANY };
   const reason = String(form.get('reason') || '');
   const body = String(form.get('body') || '').trim();
   if (!REASONS[reason]) return { error: 'Escolha o motivo do contato.' };

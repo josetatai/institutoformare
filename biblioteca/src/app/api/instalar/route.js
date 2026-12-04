@@ -38,7 +38,7 @@ export async function POST(req) {
       await fs.rm(src, { force: true });
       log.push(`pacote ${extract} extraído em ${storageDir()}`);
     } catch (e) {
-      return Response.json({ ok: false, log, error: `falha ao extrair: ${e.message}`, home: os.homedir() }, { status: 500 });
+      return Response.json({ ok: false, log, error: `falha ao extrair: ${e.message}` }, { status: 500 });
     }
   }
   const db = await mysql.createConnection({
