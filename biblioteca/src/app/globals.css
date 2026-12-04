@@ -170,8 +170,11 @@ main{padding-block:12px 64px}
 .ib{width:40px;height:40px;border-radius:8px;display:grid;place-items:center;flex:0 0 auto}
 .ib:hover{background:#1b2130}
 .ib svg{width:20px;height:20px}
-.stage{flex:1;position:relative;display:grid;place-items:center;overflow:hidden;padding:18px 0}
-.book{position:relative;perspective:2400px;transition:transform .25s}
+.stage{flex:1;position:relative;display:flex;overflow:hidden;padding:18px 0}
+.stage.zoomed{overflow:auto;cursor:grab;-webkit-overflow-scrolling:touch}
+.stage>.book{margin:auto;flex:none}
+.stage.zoomed .navz{display:none}
+.book{position:relative;perspective:2400px}
 .slot{position:absolute;top:0;height:100%;overflow:hidden}
 .leaf{position:absolute;top:0;height:100%;transform-style:preserve-3d;z-index:5;will-change:transform}
 .leaf .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}

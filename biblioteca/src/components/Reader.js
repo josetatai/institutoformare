@@ -6,6 +6,24 @@ import { I } from './icons';
  * Leitor flipbook. Páginas são imagens servidas por /api/paginas/<slug>/<n>,
  * só para quem tem acesso. No computador mostra duas páginas; no celular, uma.
  */
+// Som de página virando, gerado no navegador (ruído filtrado), sem arquivo externo.
+let actx = null;
+function flipSound() {
+  try {
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    if (actx.state === 'suspended') actx.resume();
+    const t = actx.currentTime, dur = 0.32;
+    const buf = actx.createBuffer(1, Math.floor(actx.sampleRate * dur), actx.sampleRate);
+    const d = buf.getChannelData(0);
+    for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / d.length, 1.6);
+    const src = actx.createBufferSource(); src.buffer = buf;
+    const bp = actx.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = 0.8;
+    bp.frequency.setValueAtTime(1800, t); bp.frequency.exponentialRampToValueAtTime(4200, t + dur);
+    const g = actx.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.22, t + 0.05); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    src.connect(bp); bp.connect(g); g.connect(actx.destination); src.start(t); src.stop(t + dur);
+  } catch {}
+}
+
 export default function Reader({ slug, title, pageCount, startPage, email, code, sample = false, buyUrl = null }) {
   const bookRef = useRef(null);
   const stageRef = useRef(null);
@@ -14,6 +32,10 @@ export default function Reader({ slug, title, pageCount, startPage, email, code,
   const [idx, setIdx] = useState(S.current.i);
   const [saved, setSaved] = useState(false);
   const saveTimer = useRef(null);
+  const [sound, setSound] = useState(true);
+  const soundRef = useRef(true);
+  useEffect(() => { try { if (localStorage.getItem('leitor-som') === '0') { setSound(false); soundRef.current = false; } } catch {} }, []);
+  const toggleSound = () => { const v = !soundRef.current; soundRef.current = v; setSound(v); try { localStorage.setItem('leitor-som', v ? '1' : '0'); } catch {} };
 
   useEffect(() => {
     if (!pageCount) return;
@@ -60,7 +82,6 @@ export default function Reader({ slug, title, pageCount, startPage, email, code,
       b.style.setProperty('--pw', st.pw + 'px');
       b.style.width = (sp ? st.pw * 2 : st.pw) + 'px';
       b.style.height = st.ph + 'px';
-      b.style.transform = `scale(${st.zoom})`;
       b.innerHTML = '';
       const s = slotsFor(st.i);
       const mk = (i, left) => {
@@ -79,7 +100,7 @@ export default function Reader({ slug, title, pageCount, startPage, email, code,
     const layout = () => {
       const stg = stageRef.current; if (!stg) return;
       const W = stg.clientWidth - 32, H = stg.clientHeight - 36, ratio = 1.414;
-      st.pw = spread() ? Math.min(W / 2, H / ratio) : Math.min(W, H / ratio);
+      st.pw = (spread() ? Math.min(W / 2, H / ratio) : Math.min(W, H / ratio)) * st.zoom;
       st.ph = st.pw * ratio;
       if (spread() && st.i > 0 && st.i % 2 === 0) st.i--;
       draw();
@@ -90,6 +111,7 @@ export default function Reader({ slug, title, pageCount, startPage, email, code,
       const sp = spread();
       const ni = dir > 0 ? st.i + (sp ? (st.i === 0 ? 1 : 2) : 1) : st.i - (sp ? (st.i === 1 ? 1 : 2) : 1);
       if (ni < 0 || ni >= n) return;
+      if (soundRef.current) flipSound();
       if (matchMedia('(prefers-reduced-motion: reduce)').matches) { st.i = ni; draw(); saveProgress(); return; }
       st.busy = true;
       const b = bookRef.current, pw = st.pw;
@@ -125,15 +147,15 @@ export default function Reader({ slug, title, pageCount, startPage, email, code,
       setTimeout(done, 1100);
     };
 
+    const stg = stageRef.current;
     st.go = go;
     st.jump = (v) => { let x = v; if (spread() && x > 0 && x % 2 === 0) x--; st.i = x; draw(); saveProgress(); };
-    st.zoomBy = (d) => { st.zoom = Math.min(1.8, Math.max(1, st.zoom + d)); draw(); };
+    st.zoomBy = (d) => { st.zoom = Math.min(2.4, Math.max(1, +(st.zoom + d).toFixed(2))); stg.classList.toggle('zoomed', st.zoom > 1); layout(); if (st.zoom === 1) { stg.scrollTop = 0; stg.scrollLeft = 0; } };
 
     const key = (e) => { if (e.key === 'ArrowRight') go(1); else if (e.key === 'ArrowLeft') go(-1); else if (e.key === 'Escape') location.href = '/'; };
     let sx = null;
-    const stg = stageRef.current;
     const down = (e) => { sx = e.clientX; };
-    const up = (e) => { if (sx !== null && Math.abs(e.clientX - sx) > 40) go(e.clientX < sx ? 1 : -1); sx = null; };
+    const up = (e) => { if (st.zoom === 1 && sx !== null && Math.abs(e.clientX - sx) > 40) go(e.clientX < sx ? 1 : -1); sx = null; };
     const noCtx = (e) => e.preventDefault();
     stg.addEventListener('pointerdown', down); stg.addEventListener('pointerup', up);
     document.addEventListener('contextmenu', noCtx);
@@ -160,6 +182,7 @@ export default function Reader({ slug, title, pageCount, startPage, email, code,
         <div className="ti">{title}</div>
         <span className="saved" style={sample ? { color: 'var(--wait)' } : undefined}>{sample ? 'Amostra' : saved ? 'Página salva' : ''}</span>
         {sample && buyUrl && <a className="btn buy" href={buyUrl} target="_blank" rel="noopener" style={{ padding: '7px 14px', fontSize: 13.5 }}>Adquirir</a>}
+        <button className="ib" aria-label={sound ? 'Desligar som das páginas' : 'Ligar som das páginas'} title={sound ? 'Som ligado' : 'Som desligado'} onClick={toggleSound}>{sound ? I.snd : I.mute}</button>
         <button className="ib" aria-label="Diminuir zoom" onClick={() => S.current.zoomBy(-0.2)}>{I.zout}</button>
         <button className="ib" aria-label="Aumentar zoom" onClick={() => S.current.zoomBy(0.2)}>{I.zin}</button>
       </div>
