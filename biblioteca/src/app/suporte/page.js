@@ -3,6 +3,7 @@ import { q } from '@/lib/db';
 import { br } from '@/lib/dates';
 import { REASONS, STATUS_LABEL } from '@/lib/tickets';
 import { OpenTicketForm } from '@/components/Forms';
+import Footer from '@/components/Footer';
 
 export const dynamic = 'force-dynamic';
 export const metadata = { title: 'Fale conosco · Biblioteca Formare' };
@@ -20,7 +21,7 @@ export default async function Suporte() {
   }
   return (
     <>
-      <header className="top"><div className="wrap bar"><a href="/"><img className="logo" src="/logo-formare-branco.webp" alt="Instituto Formare" /></a><div className="sp" /><a className="btn sec" href="/">Voltar à biblioteca</a></div></header>
+      <header className="top"><div className="wrap bar"><a href="/" className="logo-chip"><img className="logo" src="/logo-biblioteca.webp" alt="Biblioteca Formare" /></a><div className="sp" /><a className="btn sec" href="/">Voltar à biblioteca</a></div></header>
       <main className="wrap acct">
         <h1>Fale conosco</h1>
         <p style={{ color: 'var(--muted)', marginTop: -10, marginBottom: 24 }}>Abra um chamado e acompanhe a resposta aqui mesmo. Você recebe um e-mail assim que respondermos.</p>
@@ -49,6 +50,7 @@ export default async function Suporte() {
           </div>
         ) : <p className="empty">Você ainda não abriu nenhum chamado.</p>}
       </main>
+      <Footer />
     </>
   );
 }

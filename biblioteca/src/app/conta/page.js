@@ -2,6 +2,7 @@ import { requireUser } from '@/lib/auth';
 import { catalogFor } from '@/lib/access';
 import { br } from '@/lib/dates';
 import { ChangePasswordForm } from '@/components/Forms';
+import Footer from '@/components/Footer';
 
 export const dynamic = 'force-dynamic';
 export const metadata = { title: 'Minha conta · Biblioteca Formare' };
@@ -13,7 +14,7 @@ export default async function Conta() {
   const mine = (await catalogFor(user.id)).filter((t) => t.status !== 'lock');
   return (
     <>
-      <header className="top"><div className="wrap bar"><a href="/"><img className="logo" src="/logo-formare-branco.webp" alt="Instituto Formare" /></a><div className="sp" /><a className="btn sec" href="/">Voltar à biblioteca</a></div></header>
+      <header className="top"><div className="wrap bar"><a href="/" className="logo-chip"><img className="logo" src="/logo-biblioteca.webp" alt="Biblioteca Formare" /></a><div className="sp" /><a className="btn sec" href="/">Voltar à biblioteca</a></div></header>
       <main className="wrap acct">
         <h1>Minha conta</h1>
         <p style={{ color: 'var(--muted)', marginTop: -10 }}>{user.email}</p>
@@ -32,6 +33,7 @@ export default async function Conta() {
         <h2 style={{ fontFamily: 'var(--display)', fontSize: 19 }}>Trocar senha</h2>
         <div className="box"><ChangePasswordForm /></div>
       </main>
+      <Footer />
     </>
   );
 }

@@ -2,6 +2,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { br, brShort } from '@/lib/dates';
 import { I } from './icons';
+import Footer from './Footer';
 
 const until = (t) => (t.expiresAt ? `Acesso até ${br(t.expiresAt)}` : 'Acesso de administrador');
 
@@ -195,7 +196,7 @@ export default function Library({ items, firstName, isAdmin, asCustomer }) {
       {asCustomer && <div className="cview">Visão de cliente: é assim que o leitor vê a biblioteca.<a href="/">Voltar à visão de administrador</a></div>}
       <header className="top">
         <div className="wrap bar">
-          <img className="logo" src="/logo-formare-branco.webp" alt="Instituto Formare" />
+          <div className="logo-chip"><img className="logo" src="/logo-biblioteca.webp" alt="Biblioteca Formare" /></div>
           <nav><b>Início</b></nav>
           <div className="sp" />
           <div className="menu">
@@ -263,6 +264,8 @@ export default function Library({ items, firstName, isAdmin, asCustomer }) {
         </>}
         <p className="adm-help" style={{ marginTop: 48, textAlign: 'center' }}>Precisa de ajuda? Escreva para suporte@institutoformare.com.br</p>
       </main>
+
+      <Footer />
 
       {open && <Detail t={open} onClose={() => setOpenId(null)} onBuy={buy} onInterest={interest} />}
       <div className={`toast ${toast ? 'on' : ''}`} role="status" aria-live="polite">{toast}</div>

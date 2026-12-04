@@ -1,4 +1,5 @@
 import { requireUser } from '@/lib/auth';
+import Footer from '@/components/Footer';
 
 export const dynamic = 'force-dynamic';
 export const metadata = { title: 'Guia da Biblioteca · Biblioteca Formare' };
@@ -7,13 +8,13 @@ export default async function Guia() {
   await requireUser();
   return (
     <>
-      <header className="top"><div className="wrap bar"><a href="/"><img className="logo" src="/logo-formare-branco.webp" alt="Instituto Formare" /></a><div className="sp" /><a className="btn sec" href="/">Voltar à biblioteca</a></div></header>
+      <header className="top"><div className="wrap bar"><a href="/" className="logo-chip"><img className="logo" src="/logo-biblioteca.webp" alt="Biblioteca Formare" /></a><div className="sp" /><a className="btn sec" href="/">Voltar à biblioteca</a></div></header>
       <main className="wrap acct">
         <h1>Guia da Biblioteca</h1>
         <p style={{ color: 'var(--muted)', marginTop: -10, marginBottom: 28 }}>Tudo o que você pode fazer aqui dentro, explicado passo a passo. Se alguma coisa não estiver aqui, é só abrir um chamado lá embaixo.</p>
 
         <h2 style={{ fontFamily: 'var(--display)', fontSize: 19 }}>O topo da tela</h2>
-        <p>No topo, do lado esquerdo, fica a logo do Instituto Formare — clicando nela você sempre volta para a página inicial da Biblioteca. Do lado direito fica o seu nome: clicando ali, abre um menu com "Minha conta", "Guia da Biblioteca" (esta página) e "Fale conosco".</p>
+        <p>No topo, do lado esquerdo, fica a logo da Biblioteca Formare — clicando nela você sempre volta para a página inicial. Do lado direito fica o seu nome: clicando ali, abre um menu com "Minha conta", "Guia da Biblioteca" (esta página) e "Fale conosco". No rodapé de cada página fica a logo do Instituto Formare, a instituição responsável pela Biblioteca.</p>
 
         <h2 style={{ fontFamily: 'var(--display)', fontSize: 19 }}>O destaque da página inicial</h2>
         <p>Logo abaixo do topo, a Biblioteca sempre destaca um título para você: o que você está lendo no momento, ou uma novidade, se ainda não começou nenhum. Dali você já pode continuar a leitura de onde parou, com um clique.</p>
@@ -53,6 +54,7 @@ export default async function Guia() {
           <a className="btn buy" href="/suporte">Abrir um chamado</a>
         </div>
       </main>
+      <Footer />
     </>
   );
 }
