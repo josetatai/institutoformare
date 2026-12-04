@@ -21,7 +21,6 @@ export default function Reader({ slug, title, pageCount, startPage, email, code,
     const n = pageCount;
     const spread = () => window.innerWidth >= 900;
     const src = (i) => `/api/${sample ? 'amostra' : 'paginas'}/${encodeURIComponent(slug)}/${i + 1}`;
-    const wmText = `${email} · ${code}`;
 
     const pageEl = (i) => {
       const d = document.createElement('div');
@@ -30,10 +29,6 @@ export default function Reader({ slug, title, pageCount, startPage, email, code,
       const img = document.createElement('img');
       img.src = src(i); img.alt = `Página ${i + 1}`; img.draggable = false;
       d.appendChild(img);
-      const wm = document.createElement('div');
-      wm.className = 'wm'; wm.setAttribute('aria-hidden', 'true');
-      for (let k = 0; k < 2; k++) { const s = document.createElement('span'); s.textContent = wmText; wm.appendChild(s); }
-      d.appendChild(wm);
       return d;
     };
     const slotsFor = (i) => (!spread() ? { S: i } : i === 0 ? { L: -1, R: 0 } : { L: i, R: i + 1 });
