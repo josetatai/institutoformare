@@ -1,6 +1,6 @@
 'use client';
-import { useActionState } from 'react';
-import { loginAction, setPasswordAction, forgotAction, resetAction, changePasswordAction, openTicketAction } from '@/app/actions';
+import { useActionState, useState } from 'react';
+import { loginAction, setPasswordAction, forgotAction, resetAction, changePasswordAction, openTicketAction, checkInviteCodeAction, signupGuestAction } from '@/app/actions';
 import { REASONS } from '@/lib/tickets';
 
 function Msg({ state }) {
@@ -22,6 +22,44 @@ export function LoginForm() {
       <div className="fld"><label htmlFor="password">Senha</label><input id="password" name="password" type="password" autoComplete="current-password" required /></div>
       <Submit pending={pending}>Entrar</Submit>
       <a className="lk" href="/esqueci-senha">Esqueci minha senha</a>
+    </form>
+  );
+}
+
+export function PrivadoAccess() {
+  const [open, setOpen] = useState(false);
+  const [state, act, pending] = useActionState(checkInviteCodeAction, null);
+  if (!open) {
+    return (
+      <p style={{ textAlign: 'center', marginTop: 16 }}>
+        <button type="button" className="lk" onClick={() => setOpen(true)} style={{ background: 'none', border: 0, cursor: 'pointer' }}>Privado</button>
+      </p>
+    );
+  }
+  return (
+    <form action={act} style={{ marginTop: 16 }}>
+      <Msg state={state} />
+      <div className="fld"><label htmlFor="code">Código de convite</label><input id="code" name="code" inputMode="numeric" autoComplete="off" required placeholder="Código de 8 dígitos" /></div>
+      <Submit pending={pending}>Entrar com código</Submit>
+    </form>
+  );
+}
+
+export function GuestSignupForm({ code }) {
+  const [state, act, pending] = useActionState(signupGuestAction, null);
+  const v = (k, d = '') => state?.[k] ?? d;
+  return (
+    <form action={act}>
+      <Msg state={state} />
+      <input type="hidden" name="code" value={code} />
+      <div className="fld"><label htmlFor="g-name">Nome completo</label><input id="g-name" name="name" required defaultValue={v('name')} /></div>
+      <div className="fld"><label htmlFor="g-phone">Telefone</label><input id="g-phone" name="phone" autoComplete="tel" defaultValue={v('phone')} /></div>
+      <div className="fld"><label htmlFor="g-address">Endereço</label><input id="g-address" name="address" autoComplete="street-address" defaultValue={v('address')} /></div>
+      <div className="fld"><label htmlFor="g-cpf">CPF</label><input id="g-cpf" name="cpf" inputMode="numeric" defaultValue={v('cpf')} /></div>
+      <div className="fld"><label htmlFor="g-email">E-mail (para fazer login depois)</label><input id="g-email" name="email" type="email" autoComplete="email" required defaultValue={v('email')} /></div>
+      <div className="fld"><label htmlFor="g-password">Crie uma senha</label><input id="g-password" name="password" type="password" autoComplete="new-password" minLength={8} required placeholder="Mínimo de 8 caracteres" /></div>
+      <div className="fld"><label htmlFor="g-password2">Repita a senha</label><input id="g-password2" name="password2" type="password" autoComplete="new-password" minLength={8} required /></div>
+      <Submit pending={pending}>Criar minha conta</Submit>
     </form>
   );
 }

@@ -37,7 +37,7 @@ export async function currentUser() {
   const token = (await cookies()).get(COOKIE)?.value;
   if (!token) return null;
   return one(
-    `SELECT u.id, u.email, u.name, u.must_change_password, u.is_admin
+    `SELECT u.id, u.email, u.name, u.must_change_password, u.is_admin, u.is_guest
        FROM sessions s JOIN users u ON u.id = s.user_id
       WHERE s.id = ? AND s.expires_at > UTC_TIMESTAMP()`,
     [sha256(token)]

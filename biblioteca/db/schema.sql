@@ -8,8 +8,27 @@ CREATE TABLE IF NOT EXISTS users (
   password_hash VARCHAR(100) NOT NULL,
   must_change_password TINYINT(1) NOT NULL DEFAULT 1,
   is_admin TINYINT(1) NOT NULL DEFAULT 0,
+  is_guest TINYINT(1) NOT NULL DEFAULT 0,          -- convidada: cadastro próprio via código de convite
+  phone VARCHAR(30) NULL,
+  cpf VARCHAR(14) NULL,
+  address VARCHAR(255) NULL,
+  guest_collections_json JSON NULL,                -- coleções liberadas para a convidada (ids), definidas no código usado
   created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
   last_login_at DATETIME NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Códigos de convite: o administrador gera um código (8 dígitos) escolhendo quais coleções ele libera;
+-- a pessoa convidada digita o código em /entrar (link "Privado") e cai direto no cadastro de convidada.
+CREATE TABLE IF NOT EXISTS invite_codes (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  code VARCHAR(12) NOT NULL UNIQUE,
+  collections_json JSON NOT NULL,
+  note VARCHAR(190) NULL,                          -- quem é, ex.: "Esposa"
+  used_by_user_id INT UNSIGNED NULL,
+  used_at DATETIME NULL,
+  revoked_at DATETIME NULL,
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (used_by_user_id) REFERENCES users(id) ON DELETE SET NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE IF NOT EXISTS sessions (

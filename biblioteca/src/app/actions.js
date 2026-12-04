@@ -96,6 +96,51 @@ export async function openTicketAction(_prev, form) {
   return { ok: 'Chamado enviado. Acompanhe a resposta aqui mesmo, em "Meus chamados".' };
 }
 
+export async function checkInviteCodeAction(_prev, form) {
+  const code = String(form.get('code') || '').trim();
+  const ip = await clientIp();
+  if (rateLimited(`convite:${ip}`, { limit: 15, windowMs: 60 * 60_000 })) return { error: TOO_MANY };
+  if (!/^\d{6,10}$/.test(code)) return { error: 'Código inválido.' };
+  const row = await one('SELECT id FROM invite_codes WHERE code = ? AND revoked_at IS NULL AND used_at IS NULL', [code]);
+  if (!row) return { error: 'Código inválido, já usado ou cancelado.' };
+  redirect(`/cadastro/${code}`);
+}
+
+export async function signupGuestAction(_prev, form) {
+  const code = String(form.get('code') || '').trim();
+  const name = String(form.get('name') || '').trim();
+  const phone = String(form.get('phone') || '').trim() || null;
+  const address = String(form.get('address') || '').trim() || null;
+  const cpf = String(form.get('cpf') || '').trim() || null;
+  const email = String(form.get('email') || '').trim().toLowerCase();
+  const password = String(form.get('password') || '');
+  const password2 = String(form.get('password2') || '');
+  const ip = await clientIp();
+  if (rateLimited(`cadastro:${ip}`, { limit: 10, windowMs: 60 * 60_000 })) return { error: TOO_MANY, code, name, phone, address, cpf, email };
+  if (!name) return { error: 'Informe seu nome.', code, name, phone, address, cpf, email };
+  if (!email.includes('@')) return { error: 'Informe um e-mail válido.', code, name, phone, address, cpf, email };
+  if (password.length < MIN) return { error: `A senha precisa ter pelo menos ${MIN} caracteres.`, code, name, phone, address, cpf, email };
+  if (password !== password2) return { error: 'As duas senhas não são iguais.', code, name, phone, address, cpf, email };
+  if (await one('SELECT id FROM users WHERE email = ?', [email])) {
+    return { error: 'Já existe uma conta com este e-mail. Se for sua conta, use "Esqueci minha senha".', code, name, phone, address, cpf, email };
+  }
+  const userId = await tx(async (c) => {
+    const claimed = await c.q('UPDATE invite_codes SET used_at = UTC_TIMESTAMP() WHERE code = ? AND revoked_at IS NULL AND used_at IS NULL', [code]);
+    if (!claimed.affectedRows) return null;
+    const invite = (await c.q('SELECT collections_json FROM invite_codes WHERE code = ?', [code]))[0];
+    const ins = await c.q(
+      `INSERT INTO users (email, name, phone, cpf, address, password_hash, must_change_password, is_guest, guest_collections_json)
+       VALUES (?, ?, ?, ?, ?, ?, 0, 1, ?)`,
+      [email, name, phone, cpf, address, await hashPassword(password), invite.collections_json]
+    );
+    await c.q('UPDATE invite_codes SET used_by_user_id = ? WHERE code = ?', [ins.insertId, code]);
+    return ins.insertId;
+  });
+  if (!userId) return { error: 'Este código já foi usado ou não é mais válido.', code, name, phone, address, cpf, email };
+  await createSession(userId);
+  redirect('/');
+}
+
 export async function logoutAction() {
   await destroySession();
   redirect('/entrar');

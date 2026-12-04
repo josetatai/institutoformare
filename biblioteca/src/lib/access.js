@@ -26,9 +26,12 @@ const min = (a) => new Date(Math.min(...a.map((d) => +new Date(d))));
 /** Catálogo completo com a situação de cada título para o usuário. */
 export async function catalogFor(userId, { asCustomer = false } = {}) {
   const now = new Date();
+  const u = (await q('SELECT is_admin, is_guest, guest_collections_json FROM users WHERE id = ?', [userId]))[0] || {};
   // administrador vê e lê tudo, para conferir o conteúdo
-  const isAdmin = !asCustomer && !!(await q('SELECT is_admin FROM users WHERE id = ?', [userId]))[0]?.is_admin;
-  const titles = await q(
+  const isAdmin = !asCustomer && !!u.is_admin;
+  const isGuest = !!u.is_guest;
+  const guestCollections = isGuest ? parse(u.guest_collections_json) : null;
+  const allTitles = await q(
     `SELECT t.*, c.slug AS col_slug, c.name AS col_name, c.sort AS col_sort, c.is_new AS col_new,
             c.color1, c.color2, c.color3, p.checkout_url
        FROM titles t
@@ -37,6 +40,8 @@ export async function catalogFor(userId, { asCustomer = false } = {}) {
       WHERE t.published = 1
       ORDER BY c.sort, t.sort, t.id`
   );
+  // convidada só vê as coleções liberadas no código de convite que ela usou
+  const titles = isGuest ? allTitles.filter((t) => guestCollections.includes(t.collection_id)) : allTitles;
   const grants = await q('SELECT * FROM grants WHERE user_id = ?', [userId]);
   const progress = await q('SELECT title_id, page, updated_at FROM reading_progress WHERE user_id = ?', [userId]);
   const atts = await q('SELECT * FROM attachments ORDER BY sort, id');
@@ -46,6 +51,9 @@ export async function catalogFor(userId, { asCustomer = false } = {}) {
     const st = t.coming_soon
       ? { status: 'soon' }
       : isAdmin
+      ? { status: 'ok', expiresAt: null, grants: [{ release_at: now, starts_at: new Date(0) }] }
+      : isGuest
+      // convidada tem acesso livre (sem compra) aos títulos das coleções liberadas para ela
       ? { status: 'ok', expiresAt: null, grants: [{ release_at: now, starts_at: new Date(0) }] }
       : titleStatus(grants.filter((g) => g.title_id === t.id), now);
     const pr = progress.find((p) => p.title_id === t.id);
@@ -79,7 +87,13 @@ export async function catalogFor(userId, { asCustomer = false } = {}) {
 
 /** Acesso de leitura a um título (para servir páginas e anexos). */
 export async function canRead(userId, titleId) {
-  if ((await q('SELECT is_admin FROM users WHERE id = ?', [userId]))[0]?.is_admin) return true;
+  const u = (await q('SELECT is_admin, is_guest, guest_collections_json FROM users WHERE id = ?', [userId]))[0];
+  if (!u) return false;
+  if (u.is_admin) return true;
+  if (u.is_guest) {
+    const t = (await q('SELECT collection_id FROM titles WHERE id = ?', [titleId]))[0];
+    return !!(t && parse(u.guest_collections_json).includes(t.collection_id));
+  }
   const grants = await q('SELECT * FROM grants WHERE user_id = ? AND title_id = ?', [userId, titleId]);
   return titleStatus(grants).status === 'ok';
 }

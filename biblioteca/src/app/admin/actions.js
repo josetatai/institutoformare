@@ -1,6 +1,7 @@
 'use server';
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import crypto from 'node:crypto';
 import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
 import { requireAdmin, slugify } from '@/lib/admin';
@@ -167,6 +168,31 @@ export async function extendGrant(form) {
   await requireAdmin();
   await q('UPDATE grants SET expires_at = DATE_ADD(expires_at, INTERVAL ? DAY), revoked_at = NULL WHERE id = ?', [Math.max(1, int(form.get('days'), 30)), int(form.get('id'))]);
   revalidatePath('/admin/clientes');
+}
+
+// Convidadas: códigos de convite -----------------------------------------------
+
+/** Gera um código de convite (8 dígitos) liberando as coleções escolhidas. */
+export async function createInviteCode(_prev, form) {
+  await requireAdmin();
+  const collectionIds = form.getAll('collection_id').map((v) => int(v)).filter(Boolean);
+  if (!collectionIds.length) return { error: 'Escolha ao menos uma coleção.' };
+  const note = String(form.get('note') || '').trim() || null;
+  let code = null;
+  for (let tries = 0; tries < 10 && !code; tries++) {
+    const candidate = String(crypto.randomInt(10_000_000, 100_000_000));
+    if (!(await one('SELECT id FROM invite_codes WHERE code = ?', [candidate]))) code = candidate;
+  }
+  if (!code) return { error: 'Não foi possível gerar um código único. Tente de novo.' };
+  await q('INSERT INTO invite_codes (code, collections_json, note) VALUES (?, ?, ?)', [code, JSON.stringify(collectionIds), note]);
+  revalidatePath('/admin/convidados');
+  return { ok: `Código gerado: ${code}. Entregue esse código para a pessoa; ela usa o link "Privado" em /entrar.` };
+}
+
+export async function revokeInviteCode(form) {
+  await requireAdmin();
+  await q('UPDATE invite_codes SET revoked_at = UTC_TIMESTAMP() WHERE id = ? AND used_at IS NULL', [int(form.get('id'))]);
+  revalidatePath('/admin/convidados');
 }
 
 // Chamados de suporte ----------------------------------------------------------

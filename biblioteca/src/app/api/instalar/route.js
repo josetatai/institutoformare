@@ -60,6 +60,11 @@ export async function POST(req) {
       ['titles', 'pdf_enabled', 'TINYINT(1) NOT NULL DEFAULT 1'],
       ['titles', 'sample_pages', 'INT NOT NULL DEFAULT 0'],
       ['titles', 'coming_soon', 'TINYINT(1) NOT NULL DEFAULT 0'],
+      ['users', 'is_guest', 'TINYINT(1) NOT NULL DEFAULT 0'],
+      ['users', 'phone', 'VARCHAR(30) NULL'],
+      ['users', 'cpf', 'VARCHAR(14) NULL'],
+      ['users', 'address', 'VARCHAR(255) NULL'],
+      ['users', 'guest_collections_json', 'JSON NULL'],
     ]) {
       const [[has]] = await db.query('SELECT COUNT(*) AS n FROM information_schema.columns WHERE table_schema = DATABASE() AND table_name = ? AND column_name = ?', [table, col]);
       if (!has.n) { await db.query(`ALTER TABLE ${table} ADD COLUMN ${col} ${ddl}`); log.push(`coluna ${table}.${col} criada`); }

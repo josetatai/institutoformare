@@ -14,6 +14,7 @@ export default async function AdminLayout({ children }) {
             <a href="/admin/titulos">Títulos</a>
             <a href="/admin/produtos">Produtos</a>
             <a href="/admin/clientes">Clientes</a>
+            <a href="/admin/convidados">Convidadas</a>
             <a href="/admin/metricas">Métricas</a>
             <a href="/admin/avisos">Avisos de vendas</a>
             <a href="/admin/chamados">Chamados</a>

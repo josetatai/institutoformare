@@ -9,7 +9,7 @@ const ST = { ok: 'Liberado', wait: 'Programado', expired: 'Vencido', lock: '—'
 export default async function Clientes({ searchParams }) {
   const { email = '' } = await searchParams;
   const prods = await q('SELECT id, name FROM products ORDER BY name');
-  const total = await one('SELECT COUNT(*) AS n FROM users WHERE is_admin = 0');
+  const total = await one('SELECT COUNT(*) AS n FROM users WHERE is_admin = 0 AND is_guest = 0');
   const found = email ? await q('SELECT * FROM users WHERE email LIKE ? ORDER BY email LIMIT 20', [`%${String(email).trim().toLowerCase()}%`]) : [];
   const grants = found.length ? await q(`SELECT g.*, t.vol_label, t.name, p.name AS pname FROM grants g JOIN titles t ON t.id = g.title_id LEFT JOIN products p ON p.id = g.product_id WHERE g.user_id IN (${found.map(() => '?').join(',')}) ORDER BY g.starts_at DESC`, found.map((u) => u.id)) : [];
   return (
