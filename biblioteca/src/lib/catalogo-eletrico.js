@@ -11,7 +11,7 @@ import { storageDir } from './storage';
  */
 const COL = { slug: 'eletrico-sem-medo', name: 'Coleção Elétrico sem Medo', sort: 4, colors: ['#1a1a1a', '#000000', '#f5b800'] };
 const BASE = 'Baseado na Resolução Contran 996/2023 e no Código de Trânsito.';
-const EB = ['E-book em flipbook, para ler no computador e no celular', 'Download em PDF'];
+const EB = ['Livro digital em flipbook, para ler no computador e no celular', 'Download em PDF'];
 const GU = ['Guia Ilustrado em flipbook', 'Download em PDF'];
 
 const TITLES = [
@@ -76,6 +76,8 @@ export async function aplicarEletrico(db) {
     if (pages) await db.execute('UPDATE titles SET page_count = ? WHERE slug = ?', [pages, t.slug]);
     const hasPdf = await fs.stat(path.join(storageDir(), 'pdfs', `${t.slug}.pdf`)).then(() => true, () => false);
     if (hasPdf) await db.execute('UPDATE titles SET pdf_file = ? WHERE slug = ? AND pdf_file IS NULL', [`${t.slug}.pdf`, t.slug]);
+    // correção de texto: "e-book" virou "livro digital" (só mexe se o texto antigo ainda estiver lá)
+    await db.execute("UPDATE titles SET includes_json = REPLACE(includes_json, 'E-book em flipbook', 'Livro digital em flipbook') WHERE slug = ?", [t.slug]);
     log.push(`${t.slug}: ${pages} página(s)${hasPdf ? ', PDF' : ', sem PDF'}`);
   }
 
