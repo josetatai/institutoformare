@@ -196,7 +196,7 @@ export default function Library({ items, firstName, isAdmin, asCustomer }) {
       {asCustomer && <div className="cview">Visão de cliente: é assim que o leitor vê a biblioteca.<a href="/">Voltar à visão de administrador</a></div>}
       <header className="top">
         <div className="wrap bar">
-          <div className="logo-chip"><img className="logo" src="/logo-biblioteca.webp" alt="Biblioteca Formare" /></div>
+          <img className="logo logo-big" src="/logo-biblioteca.webp" alt="Biblioteca Formare" />
           <nav><b>Início</b></nav>
           <div className="sp" />
           <div className="menu">

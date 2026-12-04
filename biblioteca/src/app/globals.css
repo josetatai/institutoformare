@@ -23,9 +23,9 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
 header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:linear-gradient(180deg,rgba(10,13,19,.96),rgba(10,13,19,.82));backdrop-filter:blur(8px)}
 .top .bar{display:flex;align-items:center;gap:20px;height:64px}
+.top .bar:has(.logo-big){height:92px}
 .top img.logo{height:38px;width:auto}
-.top .logo-chip{display:inline-flex;align-items:center;background:#fff;border-radius:10px;padding:5px 12px;line-height:0}
-.top .logo-chip img.logo{height:30px}
+.top img.logo-big{height:78px;width:auto}
 .top nav{display:flex;gap:18px;font-size:14px;color:var(--muted)}
 .top nav b{color:var(--fg);font-weight:600}
 .top .sp{flex:1}
@@ -160,8 +160,7 @@ main{padding-block:12px 64px}
 /* login */
 .login{min-height:100vh;display:grid;place-items:center;padding-block:40px;background:radial-gradient(70% 60% at 50% 0%,rgba(47,125,246,.20),transparent 70%),var(--bg)}
 .lbox{width:min(420px,100%);background:rgba(19,25,38,.92);border:1px solid var(--line);border-radius:14px;padding:32px 28px}
-.lbox img{height:36px;width:auto}
-.lbox .logo-chip{display:inline-flex;background:#fff;border-radius:10px;padding:8px 14px;margin-bottom:22px}
+.lbox img.logo-big{height:68px;width:auto;margin-bottom:22px}
 .lbox h2{font-family:var(--display);font-size:24px;margin:0 0 6px}
 .lbox p{color:var(--muted);margin:0 0 20px;font-size:14px}
 .fld{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
