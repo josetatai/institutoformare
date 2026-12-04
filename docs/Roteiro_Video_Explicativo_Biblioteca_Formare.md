@@ -118,12 +118,21 @@ Cada cena tem: **[TELA]** (o que gravar/mostrar) e **"Narração"** (o texto a s
 
 ---
 
-## Cena 13 — Encerramento
+## Cena 13 — Fale conosco
+
+**[TELA]** Clique no nome do usuário, no topo → menu abre → clique em "Fale conosco" → tela com o formulário (campo de motivo e campo de mensagem) e, logo abaixo, "Meus chamados" mostrando um chamado já respondido, com o número do chamado e a conversa entre o cliente e o Instituto Formare.
+
+**Narração:**
+"Se tiver qualquer dúvida, problema técnico, sugestão ou reclamação, clique no seu nome, no topo, e depois em 'Fale conosco'. Escolha o motivo, escreva sua mensagem e envie. Aqui embaixo, em 'Meus chamados', fica guardada toda a conversa, com um número para você localizar o seu chamado quando quiser. E assim que o Instituto Formare responder, você recebe um e-mail avisando — a resposta já está te esperando aqui dentro."
+
+---
+
+## Cena 14 — Encerramento
 
 **[TELA]** Voltar à página inicial da Biblioteca, com a câmera parando na visão geral.
 
 **Narração:**
-"É isso. Abrir, ler, baixar, conhecer e comprar — tudo dentro da sua Biblioteca Formare. Qualquer dúvida, fale com a gente pelo e-mail suporte@institutoformare.com.br."
+"É isso. Abrir, ler, baixar, conhecer, comprar e falar com a gente — tudo dentro da sua Biblioteca Formare. Qualquer dúvida, é só usar o 'Fale conosco' que você acabou de ver."
 
 ---
 
@@ -131,4 +140,5 @@ Cada cena tem: **[TELA]** (o que gravar/mostrar) e **"Narração"** (o texto a s
 
 - Sempre "livro digital" e "Guia Ilustrado" na fala — nunca "e-book" nem "cartilha".
 - Gravar com uma conta de teste que tenha pelo menos **um título liberado** (para mostrar a Cena 6, 7 e 8) e **um título bloqueado** (para mostrar a Cena 5, 9 e 10) ao mesmo tempo — hoje isso dá para simular com a conta de administrador em "Ver como cliente", ou com um usuário real que já tenha comprado só um volume.
+- Para a Cena 13, abra antes um chamado de teste em "Fale conosco" com essa mesma conta e responda pelo Painel, pra já aparecer com número e resposta na hora de gravar.
 - Nenhuma tela mostrada aqui depende de dado sigiloso: evite aparecer e-mail real de cliente na gravação — use o seu próprio e-mail ou uma conta de teste.
