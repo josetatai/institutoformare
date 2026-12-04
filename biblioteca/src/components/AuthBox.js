@@ -2,7 +2,7 @@ export default function AuthBox({ title, text, children }) {
   return (
     <div className="login wrap">
       <div className="lbox">
-        <img className="logo-big" src="/logo-biblioteca.webp" alt="Biblioteca Formare" />
+        <img className="logo-big" src="/logo-biblioteca-branca.webp" alt="Biblioteca Formare" />
         <h2>{title}</h2>
         {text && <p>{text}</p>}
         {children}

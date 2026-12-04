@@ -8,7 +8,7 @@ export default async function Guia() {
   await requireUser();
   return (
     <>
-      <header className="top"><div className="wrap bar"><a href="/"><img className="logo logo-big" src="/logo-biblioteca.webp" alt="Biblioteca Formare" /></a><div className="sp" /><a className="btn sec" href="/">Voltar à biblioteca</a></div></header>
+      <header className="top"><div className="wrap bar"><a href="/"><img className="logo logo-big" src="/logo-biblioteca-branca.webp" alt="Biblioteca Formare" /></a><div className="sp" /><a className="btn sec" href="/">Voltar à biblioteca</a></div></header>
       <main className="wrap acct">
         <h1>Guia da Biblioteca</h1>
         <p style={{ color: 'var(--muted)', marginTop: -10, marginBottom: 28 }}>Tudo o que você pode fazer aqui dentro, explicado passo a passo. Se alguma coisa não estiver aqui, é só abrir um chamado lá embaixo.</p>
