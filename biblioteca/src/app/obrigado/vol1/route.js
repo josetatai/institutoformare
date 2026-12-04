@@ -34,6 +34,7 @@ ul{padding-left:1.2rem}li{margin:.4rem 0}
 .btn{margin:1rem 0}
 .btn [id^="kiwify-upsell-trigger"]{display:block!important;width:100%!important;background-image:linear-gradient(180deg,#ffd66b 0%,#f5b800 100%)!important;color:#111!important;font-weight:800!important;border-radius:9999px!important;padding:1.1rem 1.4rem!important;border:0!important;font-size:1.05rem!important;cursor:pointer}
 .btn [id^="kiwify-upsell-cancel-trigger"]{margin-top:.9rem!important;text-align:center!important;color:rgba(255,255,255,.6)!important;text-decoration:underline;background:none!important;cursor:pointer}
+.btn .kiwify-upsell-inline-label{color:#d6d6d6!important;display:block;margin-bottom:.4rem;text-align:center}
 details{border-top:1px solid #2a2a2a;padding:.7rem 0}summary{cursor:pointer;font-weight:600}
 .fim{text-align:center;color:#8a8a8a;font-size:.8rem;margin-top:2rem}
 </style>
@@ -57,7 +58,7 @@ details{border-top:1px solid #2a2a2a;padding:.7rem 0}summary{cursor:pointer;font
 </table>
 <div class="preco"><small>Somente nesta página: os 2 Guias Ilustrados por</small>R$ 27</div>
 <p class="aviso">Ao fechar esta página, esta condição não estará mais disponível.</p>
-<p class="mut" style="text-align:center">Usa a mesma forma de pagamento que você acabou de usar. Sem digitar de novo.</p>
+<p class="mut" style="text-align:center">Usa a mesma forma de pagamento que você acabou de usar. Sem digitar de novo. No cartão, escolha abaixo: R$ 27 à vista ou parcelado, com os juros do parcelamento.</p>
 <div class="btn">${botao}</div>
 </div>
 
@@ -69,9 +70,6 @@ details{border-top:1px solid #2a2a2a;padding:.7rem 0}summary{cursor:pointer;font
 </ul>
 <p class="mut">Baseado na Resolução Contran 996/2023 e no Código de Trânsito.</p>
 
-<div class="card">
-<div class="btn">${botao}</div>
-</div>
 
 <h2>Perguntas</h2>
 <details><summary>Como eu recebo?</summary><p class="mut">Por e-mail, na Biblioteca Formare, junto com o acesso ao Vol. 1. Se aceitar agora, os Guias entram no mesmo acesso.</p></details>
