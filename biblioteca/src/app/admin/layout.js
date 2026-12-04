@@ -17,6 +17,7 @@ export default async function AdminLayout({ children }) {
             <a href="/admin/metricas">Métricas</a>
             <a href="/admin/avisos">Avisos de vendas</a>
             <a href="/admin/chamados">Chamados</a>
+            <a href="/admin/recados">Recados</a>
             <a href="/admin/configuracoes">Configurações</a>
           </nav>
           <div className="sp" />

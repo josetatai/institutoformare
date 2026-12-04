@@ -215,6 +215,30 @@ CREATE TABLE IF NOT EXISTS ticket_messages (
   FOREIGN KEY (ticket_id) REFERENCES tickets(id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+-- Recados do admin para os clientes: pop-up (com imagem) ou tarja no topo (só texto) ---
+
+CREATE TABLE IF NOT EXISTS recados (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  target_type VARCHAR(10) NOT NULL DEFAULT 'todos', -- todos | cliente
+  target_user_id INT UNSIGNED NULL,                 -- obrigatório quando target_type = cliente
+  body TEXT NULL,
+  image_file VARCHAR(190) NULL,
+  active TINYINT(1) NOT NULL DEFAULT 1,
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  INDEX (active), INDEX (target_user_id),
+  FOREIGN KEY (target_user_id) REFERENCES users(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Quem já viu/fechou cada recado, para nunca mais aparecer pra ele
+CREATE TABLE IF NOT EXISTS recado_vistos (
+  recado_id INT UNSIGNED NOT NULL,
+  user_id INT UNSIGNED NOT NULL,
+  seen_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (recado_id, user_id),
+  FOREIGN KEY (recado_id) REFERENCES recados(id) ON DELETE CASCADE,
+  FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
 -- Eventos de uso para as métricas (só o identificador interno do leitor, sem IP nem dados pessoais)
 CREATE TABLE IF NOT EXISTS events (
   id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,

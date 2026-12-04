@@ -143,6 +143,106 @@ export function AttachmentUpload({ titleId }) {
   );
 }
 
+/** Busca clientes por nome/e-mail e deixa escolher um, pra recado dirigido a um cliente específico. */
+export function ClienteBusca({ onSelect, selected }) {
+  const [term, setTerm] = useState('');
+  const [items, setItems] = useState([]);
+  const [busy, setBusy] = useState(false);
+
+  const onChange = (e) => {
+    const v = e.target.value;
+    setTerm(v);
+    clearTimeout(onChange._t);
+    if (v.trim().length < 2) { setItems([]); return; }
+    onChange._t = setTimeout(async () => {
+      setBusy(true);
+      try {
+        const r = await fetch(`/api/admin/clientes-busca?q=${encodeURIComponent(v.trim())}`);
+        const j = await r.json();
+        setItems(j.items || []);
+      } catch { setItems([]); } finally { setBusy(false); }
+    }, 300);
+  };
+
+  if (selected) {
+    return (
+      <div className="fld">
+        <label>Cliente destinatário</label>
+        <div className="adm-inline">
+          <span><b>{selected.name || selected.email}</b>{selected.name ? ` · ${selected.email}` : ''}</span>
+          <button type="button" className="btn sec" onClick={() => onSelect(null)}>Trocar</button>
+        </div>
+      </div>
+    );
+  }
+  return (
+    <div className="fld">
+      <label htmlFor="cliente-busca">Buscar cliente (nome ou e-mail)</label>
+      <input id="cliente-busca" value={term} onChange={onChange} placeholder="Digite pelo menos 2 letras…" autoComplete="off" />
+      {busy && <p className="adm-help">Buscando…</p>}
+      {!busy && items.length > 0 && (
+        <div className="adm-box" style={{ padding: 8, marginTop: 6 }}>
+          {items.map((it) => (
+            <div key={it.id} className="adm-inline" style={{ padding: '6px 4px', cursor: 'pointer' }}
+              onClick={() => { onSelect(it); setItems([]); setTerm(''); }}>
+              <b>{it.name || it.email}</b>{it.name ? <span className="adm-help"> · {it.email}</span> : null}
+            </div>
+          ))}
+        </div>
+      )}
+      {!busy && term.trim().length >= 2 && items.length === 0 && <p className="adm-help">Nenhum cliente encontrado.</p>}
+    </div>
+  );
+}
+
+/** Formulário de novo recado: alvo (todos/cliente), texto e/ou imagem. */
+export function RecadoForm({ action }) {
+  const [state, act, pending] = useActionState(action, null);
+  const [targetType, setTargetType] = useState('todos');
+  const [cliente, setCliente] = useState(null);
+  const [imageFile, setImageFile] = useState('');
+  const [imageUrl, setImageUrl] = useState('');
+  const [msg, setMsg] = useState('');
+
+  const onImage = async (e) => {
+    const file = e.target.files?.[0]; if (!file) return;
+    setMsg('Enviando imagem…');
+    try { const j = await postForm('/api/admin/recado-imagem', { file }); setImageFile(j.file); setImageUrl(j.url); setMsg('Imagem enviada.'); }
+    catch (err) { setMsg(err.message); }
+  };
+
+  return (
+    <form action={act}>
+      {state?.error && <div className="err" role="alert">{state.error}</div>}
+      <div className="fld">
+        <label>Para quem</label>
+        <div className="adm-inline">
+          <label><input type="radio" name="target_type" value="todos" checked={targetType === 'todos'} onChange={() => setTargetType('todos')} /> Todos os clientes</label>
+          <label><input type="radio" name="target_type" value="cliente" checked={targetType === 'cliente'} onChange={() => setTargetType('cliente')} /> Cliente específico</label>
+        </div>
+      </div>
+      {targetType === 'cliente' && (
+        <>
+          <ClienteBusca selected={cliente} onSelect={setCliente} />
+          <input type="hidden" name="target_user_id" value={cliente?.id || ''} />
+        </>
+      )}
+      <div className="fld"><label htmlFor="rc-body">Texto (opcional se enviar imagem)</label><textarea id="rc-body" name="body" rows={4} placeholder="Ex.: Sua assinatura vence em 5 dias…" /></div>
+      <div className="fld">
+        <label>Imagem (opcional se escrever texto) — horizontal ou vertical, JPG/PNG/WebP até 5 MB</label>
+        {imageUrl && <div style={{ margin: '8px 0' }}><img src={imageUrl} alt="Prévia" style={{ maxWidth: 240, maxHeight: 240, borderRadius: 8 }} /></div>}
+        <label className="btn sec" style={{ cursor: 'pointer', display: 'inline-block' }}>
+          {imageUrl ? 'Trocar imagem' : 'Escolher imagem'}
+          <input type="file" accept="image/jpeg,image/png,image/webp" hidden onChange={onImage} />
+        </label>
+        <input type="hidden" name="image_file" value={imageFile} />
+        {msg && <p className="adm-help" role="status">{msg}</p>}
+      </div>
+      <button className="btn buy" type="submit" disabled={pending}>{pending ? 'Salvando…' : 'Publicar recado'}</button>
+    </form>
+  );
+}
+
 export function CopyButton({ text, label = 'Copiar dados' }) {
   const [done, setDone] = useState(false);
   const mark = () => { setDone(true); setTimeout(() => setDone(false), 2500); };

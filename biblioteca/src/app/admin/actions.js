@@ -200,6 +200,36 @@ export async function reopenTicketAction(form) {
   revalidatePath('/admin/chamados');
 }
 
+// Recados para os clientes -----------------------------------------------------
+
+export async function createRecadoAction(_prev, form) {
+  await requireAdmin();
+  const targetType = form.get('target_type') === 'cliente' ? 'cliente' : 'todos';
+  const targetUserId = targetType === 'cliente' ? int(form.get('target_user_id'), 0) : null;
+  const body = String(form.get('body') || '').trim() || null;
+  const imageFile = String(form.get('image_file') || '').trim() || null;
+  if (targetType === 'cliente' && !targetUserId) return { error: 'Escolha o cliente destinatário.' };
+  if (!body && !imageFile) return { error: 'Escreva um texto ou envie uma imagem.' };
+  await q(
+    'INSERT INTO recados (target_type, target_user_id, body, image_file) VALUES (?, ?, ?, ?)',
+    [targetType, targetUserId, body, imageFile]
+  );
+  revalidatePath('/admin/recados');
+  redirect('/admin/recados');
+}
+
+export async function toggleRecadoAction(form) {
+  await requireAdmin();
+  await q('UPDATE recados SET active = NOT active WHERE id = ?', [int(form.get('id'))]);
+  revalidatePath('/admin/recados');
+}
+
+export async function deleteRecadoAction(form) {
+  await requireAdmin();
+  await q('DELETE FROM recados WHERE id = ?', [int(form.get('id'))]);
+  revalidatePath('/admin/recados');
+}
+
 // Configurações ---------------------------------------------------------------
 
 export async function saveSettings(_prev, form) {
