@@ -191,6 +191,30 @@ CREATE TABLE IF NOT EXISTS interests (
   FOREIGN KEY (title_id) REFERENCES titles(id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+-- Chamados de suporte ("Fale conosco" do cliente, respondidos pelo Painel) ---
+
+CREATE TABLE IF NOT EXISTS tickets (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  user_id INT UNSIGNED NOT NULL,
+  reason VARCHAR(20) NOT NULL,                    -- duvida | problema | sugestao | reclamacao
+  status VARCHAR(20) NOT NULL DEFAULT 'aberto',   -- aberto | respondido | encerrado
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  INDEX (user_id), INDEX (status),
+  FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Mensagens de cada chamado, na ordem: a primeira é sempre do cliente (a abertura)
+CREATE TABLE IF NOT EXISTS ticket_messages (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  ticket_id INT UNSIGNED NOT NULL,
+  author VARCHAR(10) NOT NULL,            -- cliente | suporte
+  body TEXT NOT NULL,
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  INDEX (ticket_id),
+  FOREIGN KEY (ticket_id) REFERENCES tickets(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
 -- Eventos de uso para as métricas (só o identificador interno do leitor, sem IP nem dados pessoais)
 CREATE TABLE IF NOT EXISTS events (
   id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,

@@ -9,7 +9,7 @@ import { storageDir } from '@/lib/storage';
 import { addDays } from '@/lib/dates';
 import { tempPassword } from '@/lib/crypto';
 import { hashPassword } from '@/lib/auth';
-import { sendWelcome } from '@/lib/mail';
+import { sendWelcome, sendTicketReply } from '@/lib/mail';
 import { reprocessPending } from '@/lib/reprocess';
 
 const lines = (s) => String(s || '').split('\n').map((x) => x.trim()).filter(Boolean);
@@ -167,6 +167,37 @@ export async function extendGrant(form) {
   await requireAdmin();
   await q('UPDATE grants SET expires_at = DATE_ADD(expires_at, INTERVAL ? DAY), revoked_at = NULL WHERE id = ?', [Math.max(1, int(form.get('days'), 30)), int(form.get('id'))]);
   revalidatePath('/admin/clientes');
+}
+
+// Chamados de suporte ----------------------------------------------------------
+
+export async function replyTicketAction(_prev, form) {
+  await requireAdmin();
+  const ticketId = int(form.get('ticket_id'));
+  const body = String(form.get('body') || '').trim();
+  if (!body) return { error: 'Escreva a resposta.' };
+  const t = await one('SELECT t.id, u.email, u.name FROM tickets t JOIN users u ON u.id = t.user_id WHERE t.id = ?', [ticketId]);
+  if (!t) return { error: 'Chamado não encontrado.' };
+  await q('INSERT INTO ticket_messages (ticket_id, author, body) VALUES (?, "suporte", ?)', [ticketId, body]);
+  await q("UPDATE tickets SET status = 'respondido' WHERE id = ?", [ticketId]);
+  let msg = 'Resposta salva.';
+  try { await sendTicketReply({ to: t.email, name: t.name }); msg += ' E-mail avisando o cliente foi enviado.'; }
+  catch (e) { msg += ` E-mail NÃO enviado (${e.message}). O cliente ainda vê a resposta ao entrar na Biblioteca.`; }
+  revalidatePath('/admin/chamados');
+  revalidatePath(`/admin/chamados/${ticketId}`);
+  return { ok: msg };
+}
+
+export async function closeTicketAction(form) {
+  await requireAdmin();
+  await q("UPDATE tickets SET status = 'encerrado' WHERE id = ?", [int(form.get('id'))]);
+  revalidatePath('/admin/chamados');
+}
+
+export async function reopenTicketAction(form) {
+  await requireAdmin();
+  await q("UPDATE tickets SET status = 'aberto' WHERE id = ?", [int(form.get('id'))]);
+  revalidatePath('/admin/chamados');
 }
 
 // Configurações ---------------------------------------------------------------

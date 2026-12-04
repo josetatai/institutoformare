@@ -1,6 +1,7 @@
 import nodemailer from 'nodemailer';
 
 import { getSettings } from './settings';
+import { REASONS } from './tickets';
 
 async function getTransport(cfg) {
   if (!cfg.smtp_password) throw new Error('senha do e-mail não configurada (Painel → Configurações)');
@@ -84,6 +85,30 @@ export async function sendLaunch({ to, name, title }) {
 ${button(link, 'Conhecer na biblioteca')}
 <p style="font-size:13px;color:#566074">Você recebeu este e-mail porque pediu aviso no lançamento deste título. Se não quiser mais receber avisos, responda este e-mail escrevendo SAIR.</p>`);
   await send(to, `Já está disponível: ${title}`, html, `Você pediu aviso no lançamento e já está disponível: ${title}\nConheça na biblioteca: ${link}\nPara não receber mais avisos, responda este e-mail com SAIR.`);
+}
+
+/** Chamado novo aberto pelo cliente: avisa o suporte, com link direto para responder no Painel. */
+export async function sendTicketToSupport({ ticketId, reason, body, customerEmail, customerName }) {
+  await prep();
+  const link = `${APP()}/admin/chamados/${ticketId}`;
+  const label = REASONS[reason] || reason;
+  const html = layout(`Novo chamado · ${label}`, `
+<p>Cliente: <b>${esc(customerName || customerEmail)}</b> (${esc(customerEmail)})</p>
+<table cellpadding="0" cellspacing="0" style="background:#f1f5fd;border-radius:8px;width:100%"><tr><td style="padding:14px 18px;font-size:15px;white-space:pre-wrap">${esc(body)}</td></tr></table>
+${button(link, 'Responder no Painel')}`);
+  const text = `Cliente: ${customerName || customerEmail} (${customerEmail})\n\n${body}\n\nResponder: ${link}`;
+  await send(SUPPORT, `Novo chamado #${ticketId} · ${label}`, html, text);
+}
+
+/** Resposta do suporte pronta: avisa o cliente. O texto da resposta fica só na Biblioteca, não vai no e-mail. */
+export async function sendTicketReply({ to, name }) {
+  await prep();
+  const link = `${APP()}/suporte`;
+  const html = layout('Sua resposta já está na Biblioteca Formare', `
+<p>Olá${name ? ', ' + esc(name.split(' ')[0]) : ''}!</p>
+<p>O Instituto Formare respondeu o chamado que você abriu em "Fale conosco".</p>
+${button(link, 'Ver a resposta')}`);
+  await send(to, 'Sua resposta já está na Biblioteca Formare', html, `O Instituto Formare respondeu seu chamado. Veja em: ${link}`);
 }
 
 export async function sendPasswordReset({ to, token }) {

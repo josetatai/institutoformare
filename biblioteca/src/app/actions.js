@@ -1,9 +1,11 @@
 'use server';
 import { redirect } from 'next/navigation';
-import { q, one } from '@/lib/db';
+import { revalidatePath } from 'next/cache';
+import { q, one, tx } from '@/lib/db';
 import { createSession, destroySession, checkPassword, hashPassword, currentUser } from '@/lib/auth';
 import { sha256, randomToken } from '@/lib/crypto';
-import { sendPasswordReset } from '@/lib/mail';
+import { sendPasswordReset, sendTicketToSupport } from '@/lib/mail';
+import { REASONS } from '@/lib/tickets';
 
 const MIN = 8;
 
@@ -64,6 +66,23 @@ export async function resetAction(_prev, form) {
   await q('DELETE FROM sessions WHERE user_id = ?', [row.user_id]);
   await createSession(row.user_id);
   redirect('/');
+}
+
+export async function openTicketAction(_prev, form) {
+  const user = await currentUser();
+  if (!user) redirect('/entrar');
+  const reason = String(form.get('reason') || '');
+  const body = String(form.get('body') || '').trim();
+  if (!REASONS[reason]) return { error: 'Escolha o motivo do contato.' };
+  if (body.length < 5) return { error: 'Escreva sua mensagem.' };
+  const ticketId = await tx(async (c) => {
+    const r = await c.q('INSERT INTO tickets (user_id, reason) VALUES (?, ?)', [user.id, reason]);
+    await c.q('INSERT INTO ticket_messages (ticket_id, author, body) VALUES (?, "cliente", ?)', [r.insertId, body]);
+    return r.insertId;
+  });
+  try { await sendTicketToSupport({ ticketId, reason, body, customerEmail: user.email, customerName: user.name }); } catch {} // o chamado já foi salvo mesmo se o e-mail falhar
+  revalidatePath('/suporte');
+  return { ok: 'Chamado enviado. Acompanhe a resposta aqui mesmo, em "Meus chamados".' };
 }
 
 export async function logoutAction() {

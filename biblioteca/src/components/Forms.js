@@ -1,6 +1,7 @@
 'use client';
 import { useActionState } from 'react';
-import { loginAction, setPasswordAction, forgotAction, resetAction, changePasswordAction } from '@/app/actions';
+import { loginAction, setPasswordAction, forgotAction, resetAction, changePasswordAction, openTicketAction } from '@/app/actions';
+import { REASONS } from '@/lib/tickets';
 
 function Msg({ state }) {
   if (state?.error) return <div className="err" role="alert">{state.error}</div>;
@@ -58,6 +59,23 @@ export function ResetForm({ token }) {
       <div className="fld"><label htmlFor="password">Nova senha</label><input id="password" name="password" type="password" autoComplete="new-password" minLength={8} required /></div>
       <div className="fld"><label htmlFor="password2">Repita a nova senha</label><input id="password2" name="password2" type="password" autoComplete="new-password" minLength={8} required /></div>
       <Submit pending={pending}>Salvar nova senha</Submit>
+    </form>
+  );
+}
+
+export function OpenTicketForm() {
+  const [state, act, pending] = useActionState(openTicketAction, null);
+  return (
+    <form action={act} key={state?.ok ? 'sent' : 'open'}>
+      <Msg state={state} />
+      <div className="fld"><label htmlFor="reason">Motivo do contato</label>
+        <select id="reason" name="reason" required defaultValue="">
+          <option value="" disabled>Escolha um motivo</option>
+          {Object.entries(REASONS).map(([k, l]) => <option key={k} value={k}>{l}</option>)}
+        </select>
+      </div>
+      <div className="fld"><label htmlFor="body">Sua mensagem</label><textarea id="body" name="body" rows={5} required placeholder="Conte com detalhes o que você precisa." /></div>
+      <Submit pending={pending}>Enviar</Submit>
     </form>
   );
 }
