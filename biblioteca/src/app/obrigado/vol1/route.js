@@ -28,6 +28,7 @@ p{margin:.6rem 0}
 .capas img{width:44%;max-width:260px;height:auto;border-radius:10px;box-shadow:0 8px 28px rgba(0,0,0,.6)}
 .card{background:#161616;border:1px solid #2a2a2a;border-radius:14px;padding:1.2rem;margin:1.4rem 0}
 .preco{text-align:center;font-size:2.4rem;font-weight:800;color:#f5b800;margin:.2rem 0}
+.tab{width:100%;border-collapse:collapse;margin:0 0 1rem;color:#d6d6d6}.tab td{padding:.4rem 0;border-bottom:1px solid #2a2a2a}.tab td:last-child{text-align:right}.tab .tot td{font-weight:700;border-bottom:0}.aviso{text-align:center;color:#ffd66b;font-weight:600;margin:.2rem 0 .6rem}
 .preco small{display:block;font-size:.9rem;font-weight:500;color:#bdbdbd}
 ul{padding-left:1.2rem}li{margin:.4rem 0}
 .btn{margin:1rem 0}
@@ -49,7 +50,13 @@ details{border-top:1px solid #2a2a2a;padding:.7rem 0}summary{cursor:pointer;font
 </div>
 
 <div class="card">
-<div class="preco"><small>Os dois Guias Ilustrados (Vol. 2 e Vol. 3)</small>R$ 27</div>
+<table class="tab">
+<tr><td>Guia Ilustrado Vol. 2</td><td>R$ 37</td></tr>
+<tr><td>Guia Ilustrado Vol. 3</td><td>R$ 37</td></tr>
+<tr class="tot"><td>Os dois</td><td><s>R$ 74</s></td></tr>
+</table>
+<div class="preco"><small>Somente nesta página: os 2 Guias Ilustrados por</small>R$ 27</div>
+<p class="aviso">Ao fechar esta página, esta condição não estará mais disponível.</p>
 <p class="mut" style="text-align:center">Usa a mesma forma de pagamento que você acabou de usar. Sem digitar de novo.</p>
 <div class="btn">${botao}</div>
 </div>
