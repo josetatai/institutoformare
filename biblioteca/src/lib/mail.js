@@ -92,7 +92,7 @@ export async function sendTicketToSupport({ ticketId, reason, body, customerEmai
   await prep();
   const link = `${APP()}/admin/chamados/${ticketId}`;
   const label = REASONS[reason] || reason;
-  const html = layout(`Novo chamado · ${label}`, `
+  const html = layout(`Novo chamado #${ticketId} · ${label}`, `
 <p>Cliente: <b>${esc(customerName || customerEmail)}</b> (${esc(customerEmail)})</p>
 <table cellpadding="0" cellspacing="0" style="background:#f1f5fd;border-radius:8px;width:100%"><tr><td style="padding:14px 18px;font-size:15px;white-space:pre-wrap">${esc(body)}</td></tr></table>
 ${button(link, 'Responder no Painel')}`);

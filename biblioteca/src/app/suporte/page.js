@@ -35,7 +35,7 @@ export default async function Suporte() {
             {tickets.map((t) => (
               <div key={t.id} className="ticket">
                 <span className={`tk-badge ${t.status}`}>{STATUS_LABEL[t.status] || t.status}</span>
-                <div className="meta">{REASONS[t.reason] || t.reason} · aberto em {br(t.created_at)}</div>
+                <div className="meta">Chamado #{t.id} · {REASONS[t.reason] || t.reason} · aberto em {br(t.created_at)}</div>
                 <div className="msgs">
                   {(msgsByTicket[t.id] || []).map((m) => (
                     <div key={m.id} className={`msg ${m.author}`}>

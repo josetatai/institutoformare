@@ -31,10 +31,11 @@ export default async function Chamados({ searchParams }) {
       </div>
       <div className="adm-table">
         <table>
-          <thead><tr><th>Cliente</th><th>Motivo</th><th>Última mensagem</th><th>Situação</th><th>Atualizado</th></tr></thead>
+          <thead><tr><th>Nº</th><th>Cliente</th><th>Motivo</th><th>Última mensagem</th><th>Situação</th><th>Atualizado</th></tr></thead>
           <tbody>
             {rows.map((r) => (
               <tr key={r.id}>
+                <td><a href={`/admin/chamados/${r.id}`}>#{r.id}</a></td>
                 <td><a href={`/admin/chamados/${r.id}`}><b>{r.name || r.email}</b></a>{r.name ? <><br /><small className="adm-help">{r.email}</small></> : null}</td>
                 <td>{REASONS[r.reason] || r.reason}</td>
                 <td style={{ maxWidth: 360 }}><a href={`/admin/chamados/${r.id}`}>{(r.last_body || '').slice(0, 120)}{(r.last_body || '').length > 120 ? '…' : ''}</a> <small className="adm-help">({r.n_msgs})</small></td>
@@ -42,7 +43,7 @@ export default async function Chamados({ searchParams }) {
                 <td>{br(r.updated_at)}</td>
               </tr>
             ))}
-            {!rows.length && <tr><td colSpan={5} className="adm-help">Nenhum chamado aqui.</td></tr>}
+            {!rows.length && <tr><td colSpan={6} className="adm-help">Nenhum chamado aqui.</td></tr>}
           </tbody>
         </table>
       </div>

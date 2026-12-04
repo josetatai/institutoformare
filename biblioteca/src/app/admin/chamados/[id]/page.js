@@ -18,7 +18,7 @@ export default async function Chamado({ params }) {
   return (
     <>
       <p><a href="/admin/chamados">&larr; Todos os chamados</a></p>
-      <h1>{t.name || t.email}</h1>
+      <h1>Chamado #{t.id} · {t.name || t.email}</h1>
       <p className="adm-help">{t.email} · {REASONS[t.reason] || t.reason} · aberto em {br(t.created_at)} · situação: <b>{STATUS_LABEL[t.status] || t.status}</b></p>
 
       <div className="msgs" style={{ marginBottom: 20 }}>
