@@ -208,6 +208,15 @@ export default function Library({ items, firstName, isAdmin, asCustomer }) {
         </div>
       </header>
 
+      <section className="wrap" style={{ paddingTop: 24 }}>
+        <div style={{ maxWidth: 820, margin: '0 auto' }}>
+          <h2 className="sect" style={{ marginBottom: 10 }}>Como funciona a Biblioteca</h2>
+          <video controls preload="metadata" style={{ width: '100%', borderRadius: 12, display: 'block', background: '#000' }}>
+            <source src="/api/video/boas-vindas" type="video/mp4" />
+          </video>
+        </div>
+      </section>
+
       {hero && (
         <section className="hero">
           <div className="glow" />
