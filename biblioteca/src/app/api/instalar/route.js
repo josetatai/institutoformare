@@ -11,6 +11,7 @@ import { tempPassword } from '@/lib/crypto';
 import { sendWelcome } from '@/lib/mail';
 import { aplicarEletrico } from '@/lib/catalogo-eletrico';
 import { aplicarTrilhaLicitacoes } from '@/lib/catalogo-trilha-licitacoes';
+import { applyEvent } from '@/lib/grants';
 
 export const dynamic = 'force-dynamic';
 
@@ -26,7 +27,7 @@ export async function POST(req) {
   if (!token || got.length !== token.length || !crypto.timingSafeEqual(Buffer.from(got), Buffer.from(token))) {
     return Response.json({ error: 'não autorizado' }, { status: 403 });
   }
-  const { adminEmail, adminName, extract, ocultarTodos, catalogo, publicar, autoRelease } = await req.json().catch(() => ({}));
+  const { adminEmail, adminName, extract, ocultarTodos, catalogo, publicar, autoRelease, testEvent } = await req.json().catch(() => ({}));
   const log = [];
   // Arquivos (livros, capas, anexos) enviados como .tar.gz para public_html: extrai para STORAGE_DIR e apaga o pacote.
   if (extract) {
@@ -88,6 +89,10 @@ export async function POST(req) {
     } else log.push(`catálogo já existia (${n} títulos)`);
     if (catalogo === 'eletrico') log.push(...(await aplicarEletrico(db, { publicar: !!publicar })));
     if (catalogo === 'trilha-licitacoes') log.push(...(await aplicarTrilhaLicitacoes(db, { publicar: !!publicar, autoRelease: !!autoRelease })));
+    if (testEvent) {
+      const r = await applyEvent(testEvent, { sendEmail: false });
+      log.push(`teste de evento: ${JSON.stringify(r)}`);
+    }
     if (adminEmail) {
       const email = String(adminEmail).trim().toLowerCase();
       const pw = tempPassword(10);
