@@ -31,8 +31,8 @@ const TITLES = [
     desc: `Guia Ilustrado do Volume 2: a contratação direta, em imagens. ${BASE}`, inc: GUIA },
   { slug: 'trilha-guia-vol3', vol: 'Guia Ilustrado — Vol. 3', name: 'Adesão a Ata de Registro de Preços', sort: 26, sample: 4,
     desc: `Guia Ilustrado do Volume 3: a adesão a ata de registro de preços, em imagens. ${BASE}`, inc: GUIA },
-  { slug: 'trilha-guia-vol4', vol: 'Guia Ilustrado — Vol. 4', name: 'Licitações com Inteligência Artificial', sort: 27, sample: 4,
-    desc: `Guia Ilustrado extra: inteligência artificial aplicada às licitações, em imagens. ${BASE}`, inc: GUIA },
+  { slug: 'trilha-guia-vol4', vol: 'Guia Ilustrado — Vol. 4', name: 'Pregão com Inteligência Artificial', sort: 27, sample: 4,
+    desc: `Guia Ilustrado extra: pregão com inteligência artificial — prompts, verificação, registro e política de uso, em imagens. ${BASE}`, inc: GUIA },
 ];
 
 const V1 = 'trilha-vol1-fase-preparatoria', V2 = 'trilha-vol2-contratacao-direta', V3 = 'trilha-vol3-adesao-ata';
@@ -77,6 +77,8 @@ export async function aplicarTrilhaLicitacoes(db, { publicar = false } = {}) {
     if (hasPdf) await db.execute('UPDATE titles SET pdf_file = ? WHERE slug = ? AND pdf_file IS NULL', [`${t.slug}.pdf`, t.slug]);
     log.push(`${t.slug}: ${pages} página(s)${hasPdf ? ', PDF' : ', sem PDF'}`);
   }
+  // correção: o Guia 4 entrou com nome/descrição provisórios; força a atualização (título ainda não publicado)
+  await db.execute('UPDATE titles SET description = ? WHERE slug = ?', ['Guia Ilustrado extra: pregão com inteligência artificial — prompts, verificação, registro e política de uso, em imagens. ' + BASE, 'trilha-guia-vol4']);
 
   for (const p of PRODUCTS) {
     await db.execute(
