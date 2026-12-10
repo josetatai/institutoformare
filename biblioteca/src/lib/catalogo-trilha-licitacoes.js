@@ -56,7 +56,7 @@ const ANEXOS = {
 };
 const RELEASE_BY_TITLE = { [V1]: 0, [V2]: 0, [V3]: 8 };
 
-export async function aplicarTrilhaLicitacoes(db, { publicar = false } = {}) {
+export async function aplicarTrilhaLicitacoes(db, { publicar = false, autoRelease = false } = {}) {
   const log = [];
   const one = async (sql, p) => (await db.execute(sql, p))[0][0];
   const colId = (await one('SELECT id FROM collections WHERE slug = ?', [COL_SLUG])).id;
@@ -98,6 +98,9 @@ export async function aplicarTrilhaLicitacoes(db, { publicar = false } = {}) {
     const [a] = await db.query('UPDATE titles SET published = 1 WHERE slug IN (?)', [slugs]);
     const [b] = await db.query("UPDATE products SET auto_release = 1 WHERE platform = 'kiwify' AND kiwify_offer_id = '' AND kiwify_product_id IN (?)", [PRODUCTS.map((p) => p.kid)]);
     log.push(`${a.affectedRows} título(s) publicados; liberação automática ligada em ${b.affectedRows} produto(s)`);
+  } else if (autoRelease) {
+    const [b] = await db.query("UPDATE products SET auto_release = 1 WHERE platform = 'kiwify' AND kiwify_offer_id = '' AND kiwify_product_id IN (?)", [PRODUCTS.map((p) => p.kid)]);
+    log.push(`liberação automática ligada em ${b.affectedRows} produto(s) para teste (títulos continuam ocultos)`);
   } else log.push(`${PRODUCTS.length} regra(s) de produto (liberação automática desligada)`);
 
   let n = 0;
