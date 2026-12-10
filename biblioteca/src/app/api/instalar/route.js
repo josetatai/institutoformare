@@ -92,6 +92,11 @@ export async function POST(req) {
     if (testEvent) {
       const r = await applyEvent(testEvent, { sendEmail: false });
       log.push(`teste de evento: ${JSON.stringify(r)}`);
+      const [grantRows] = await db.query(
+        `SELECT t.slug, g.starts_at, g.release_at, g.expires_at FROM grants g JOIN titles t ON t.id = g.title_id WHERE g.order_id = ? ORDER BY g.release_at`,
+        [testEvent.orderId]
+      );
+      log.push({ grants: grantRows });
     }
     if (adminEmail) {
       const email = String(adminEmail).trim().toLowerCase();
