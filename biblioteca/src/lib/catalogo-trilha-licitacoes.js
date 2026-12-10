@@ -51,7 +51,7 @@ const PRODUCTS = [
 // bônus de cada volume principal (arquivos já extraídos em STORAGE_DIR/anexos/<slug>/)
 const ANEXOS = {
   [V1]: [['Kit de Modelos editáveis em Word (Vol. 1)', 'Kit-de-Modelos-Vol1.zip'], ['Pacote de Comandos de IA (Vol. 1)', 'Pacote-de-Comandos-Vol1.docx']],
-  [V2]: [['Kit de Modelos editáveis em Word (Vol. 2)', 'Kit-de-Modelos-Vol2.zip'], ['Pacote de Comandos de IA (Vol. 2)', 'Pacote-de-Comandos-Vol2.docx']],
+  [V2]: [['Kit de Modelos editáveis em Word (Vol. 2)', 'Kit-de-Modelos-Vol2.zip'], ['Pacote de Comandos de IA (Vol. 2)', 'Pacote-de-Comandos-Vol2.pdf']],
   [V3]: [['Kit de Modelos editáveis em Word + planilha de controle de adesões (Vol. 3)', 'Kit-de-Modelos-Vol3.zip'], ['Pacote de Comandos de IA (Vol. 3)', 'Pacote-de-Comandos-Vol3.docx']],
 };
 const RELEASE_BY_TITLE = { [V1]: 0, [V2]: 0, [V3]: 8 };
