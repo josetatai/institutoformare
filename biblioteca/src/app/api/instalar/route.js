@@ -27,7 +27,7 @@ export async function POST(req) {
   if (!token || got.length !== token.length || !crypto.timingSafeEqual(Buffer.from(got), Buffer.from(token))) {
     return Response.json({ error: 'não autorizado' }, { status: 403 });
   }
-  const { adminEmail, adminName, extract, ocultarTodos, catalogo, publicar, autoRelease, testEvent } = await req.json().catch(() => ({}));
+  const { adminEmail, adminName, extract, ocultarTodos, catalogo, publicar, autoRelease, testEvent, deleteTestUserEmail } = await req.json().catch(() => ({}));
   const log = [];
   // Arquivos (livros, capas, anexos) enviados como .tar.gz para public_html: extrai para STORAGE_DIR e apaga o pacote.
   if (extract) {
@@ -75,6 +75,10 @@ export async function POST(req) {
     const [pr] = await db.query("UPDATE products SET kiwify_price_cents = 6700 WHERE kiwify_product_id = 'ade05fe0-d7ed-11f1-94de-a55929c22af7' AND kiwify_offer_id = 'c26eba88-8376-4199-8e43-2bf0d8bea393' AND kiwify_price_cents IS NULL");
     if (pr.affectedRows) log.push('upsell do Servidor 4.0 ligado ao valor R$ 67');
     if (ocultarTodos) { const [h] = await db.query('UPDATE titles SET published = 0 WHERE published = 1'); log.push(`${h.affectedRows} título(s) ocultado(s); nada foi apagado`); }
+    if (deleteTestUserEmail) {
+      const [d] = await db.query('DELETE FROM users WHERE email = ? AND is_admin = 0', [String(deleteTestUserEmail).trim().toLowerCase()]);
+      log.push(`${d.affectedRows} usuário(s) de teste removido(s) (grants em cascata)`);
+    }
     // o mesmo id pode existir em plataformas diferentes: a chave única passa a incluir a plataforma
     const [[ix]] = await db.query("SELECT COUNT(*) AS n FROM information_schema.statistics WHERE table_schema = DATABASE() AND table_name = 'products' AND index_name = 'uq_prod_offer' AND column_name = 'platform'");
     if (!ix.n) {
