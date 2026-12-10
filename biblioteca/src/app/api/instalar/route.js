@@ -10,6 +10,7 @@ import { hashPassword } from '@/lib/auth';
 import { tempPassword } from '@/lib/crypto';
 import { sendWelcome } from '@/lib/mail';
 import { aplicarEletrico } from '@/lib/catalogo-eletrico';
+import { aplicarTrilhaLicitacoes } from '@/lib/catalogo-trilha-licitacoes';
 
 export const dynamic = 'force-dynamic';
 
@@ -86,6 +87,7 @@ export async function POST(req) {
       if (sql) { await db.query(sql); log.push('catálogo carregado'); } else log.push('catalogo.sql não encontrado');
     } else log.push(`catálogo já existia (${n} títulos)`);
     if (catalogo === 'eletrico') log.push(...(await aplicarEletrico(db, { publicar: !!publicar })));
+    if (catalogo === 'trilha-licitacoes') log.push(...(await aplicarTrilhaLicitacoes(db, { publicar: !!publicar })));
     if (adminEmail) {
       const email = String(adminEmail).trim().toLowerCase();
       const pw = tempPassword(10);
