@@ -11,6 +11,7 @@ import { tempPassword } from '@/lib/crypto';
 import { sendWelcome } from '@/lib/mail';
 import { aplicarEletrico } from '@/lib/catalogo-eletrico';
 import { aplicarTrilhaLicitacoes } from '@/lib/catalogo-trilha-licitacoes';
+import { aplicarServidor40Avulsas } from '@/lib/catalogo-servidor40-avulsas';
 import { applyEvent } from '@/lib/grants';
 
 export const dynamic = 'force-dynamic';
@@ -93,6 +94,7 @@ export async function POST(req) {
     } else log.push(`catálogo já existia (${n} títulos)`);
     if (catalogo === 'eletrico') log.push(...(await aplicarEletrico(db, { publicar: !!publicar })));
     if (catalogo === 'trilha-licitacoes') log.push(...(await aplicarTrilhaLicitacoes(db, { publicar: !!publicar, autoRelease: !!autoRelease })));
+    if (catalogo === 'servidor40-avulsas') log.push(...(await aplicarServidor40Avulsas(db)));
     if (testEvent) {
       const r = await applyEvent(testEvent, { sendEmail: false });
       log.push(`teste de evento: ${JSON.stringify(r)}`);
