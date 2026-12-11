@@ -48,19 +48,19 @@ const PRODUCTS = [
     titles: [[G1, 0], [G2, 0], [G3, 8], [G4, 0]], buyFor: [G1, G2, G3, G4] },
   // avulsos (quem já tem o combo e falta só um volume): ids conferidos na Kiwify em 11/12/2026
   { kid: '04a87580-f56f-11f1-b65d-fb7f9378febc', name: 'Trilha Licitações — Vol. 1: Fase Preparatória (avulso)',
-    checkout: 'https://pay.kiwify.com.br/jO4CVpL', titles: [[V1, 0]], buyFor: [] },
+    checkout: 'https://pay.kiwify.com.br/jO4CVpL', titles: [[V1, 0]], like: '6cdd88c0-f443-11f1-9425-377a6c8ae82d' },
   { kid: '0598a1e0-f56f-11f1-abec-83fd194779a6', name: 'Trilha Licitações — Vol. 2: Contratação Direta (avulso)',
-    checkout: 'https://pay.kiwify.com.br/RsTxtCy', titles: [[V2, 0]], buyFor: [] },
+    checkout: 'https://pay.kiwify.com.br/RsTxtCy', titles: [[V2, 0]], like: '6cdd88c0-f443-11f1-9425-377a6c8ae82d' },
   { kid: '06575e00-f56f-11f1-8377-3f51d1831555', name: 'Trilha Licitações — Vol. 3: Adesão a Ata de Registro de Preços (avulso)',
-    checkout: 'https://pay.kiwify.com.br/dEFuZdN', titles: [[V3, 0]], buyFor: [] },
+    checkout: 'https://pay.kiwify.com.br/dEFuZdN', titles: [[V3, 0]], like: '6cdd88c0-f443-11f1-9425-377a6c8ae82d' },
   { kid: '073efee0-f56f-11f1-abec-83fd194779a6', name: 'Guia Ilustrado — Vol. 1: Fase Preparatória (avulso)',
-    checkout: 'https://pay.kiwify.com.br/84mfnKx', titles: [[G1, 0]], buyFor: [] },
+    checkout: 'https://pay.kiwify.com.br/84mfnKx', titles: [[G1, 0]], like: '6c1a11b0-f443-11f1-bf1d-4fa18adb2c8b' },
   { kid: '08089070-f56f-11f1-a6b7-930472feef1a', name: 'Guia Ilustrado — Vol. 2: Contratação Direta (avulso)',
-    checkout: 'https://pay.kiwify.com.br/NRnxFA7', titles: [[G2, 0]], buyFor: [] },
+    checkout: 'https://pay.kiwify.com.br/NRnxFA7', titles: [[G2, 0]], like: '6c1a11b0-f443-11f1-bf1d-4fa18adb2c8b' },
   { kid: '08dcd060-f56f-11f1-abec-83fd194779a6', name: 'Guia Ilustrado — Vol. 3: Adesão a Ata de Registro de Preços (avulso)',
-    checkout: 'https://pay.kiwify.com.br/nmmRnqX', titles: [[G3, 0]], buyFor: [] },
+    checkout: 'https://pay.kiwify.com.br/nmmRnqX', titles: [[G3, 0]], like: '6c1a11b0-f443-11f1-bf1d-4fa18adb2c8b' },
   { kid: '09957200-f56f-11f1-b3e5-c92406cfc9dc', name: 'Guia Ilustrado — Vol. 4: Pregão com Inteligência Artificial (avulso)',
-    checkout: 'https://pay.kiwify.com.br/MdTKaYX', titles: [[G4, 0]], buyFor: [] },
+    checkout: 'https://pay.kiwify.com.br/MdTKaYX', titles: [[G4, 0]], like: '6c1a11b0-f443-11f1-bf1d-4fa18adb2c8b' },
 ];
 
 // bônus de cada volume principal (arquivos já extraídos em STORAGE_DIR/anexos/<slug>/)
@@ -107,6 +107,12 @@ export async function aplicarTrilhaLicitacoes(db, { publicar = false, autoReleas
       await db.execute('INSERT INTO product_titles (product_id, title_id, release_days) VALUES (?, ?, ?) ON DUPLICATE KEY UPDATE release_days = VALUES(release_days)', [pid, tid, days]);
     }
     for (const slug of p.buyFor || []) await db.execute('UPDATE titles SET buy_product_id = ? WHERE slug = ? AND buy_product_id IS NULL', [pid, slug]);
+    // avulso segue o combo de referência: se o combo já libera acesso, o avulso também libera
+    if (p.like) {
+      const ref = await one("SELECT auto_release FROM products WHERE platform = 'kiwify' AND kiwify_offer_id = '' AND kiwify_product_id = ?", [p.like]);
+      if (ref?.auto_release) await db.execute('UPDATE products SET auto_release = 1 WHERE id = ?', [pid]);
+      log.push(`${p.name}: liberação automática ${ref?.auto_release ? 'ligada' : 'desligada'} (igual ao combo)`);
+    }
   }
   if (publicar) {
     const slugs = TITLES.map((t) => t.slug);

@@ -42,8 +42,8 @@ const PRODUCTS = [
   { kid: '26615f20-ef25-11f1-b022-6b4c1809c72b', name: 'Guia Ilustrado: Vol. 1 (avulso)', checkout: 'https://pay.kiwify.com.br/EEMOJdy', titles: [G1], buyFor: [G1] },
   { kid: '273d6740-ef25-11f1-b022-6b4c1809c72b', name: 'Combo Guias Ilustrados 2 e 3', checkout: 'https://pay.kiwify.com.br/afQSyIz', titles: [G2, G3], buyFor: [G2, G3] },
   // avulsos (quem já tem o combo e falta só um guia): ids conferidos na Kiwify em 11/12/2026
-  { kid: '0a551880-f56f-11f1-a6b7-930472feef1a', name: 'Guia Ilustrado: Vol. 2 (avulso)', checkout: 'https://pay.kiwify.com.br/70q7mZc', titles: [G2] },
-  { kid: '0b15d070-f56f-11f1-a6b7-930472feef1a', name: 'Guia Ilustrado: Vol. 3 (avulso)', checkout: 'https://pay.kiwify.com.br/DVK5q5u', titles: [G3] },
+  { kid: '0a551880-f56f-11f1-a6b7-930472feef1a', name: 'Guia Ilustrado: Vol. 2 (avulso)', checkout: 'https://pay.kiwify.com.br/70q7mZc', titles: [G2], like: '273d6740-ef25-11f1-b022-6b4c1809c72b' },
+  { kid: '0b15d070-f56f-11f1-a6b7-930472feef1a', name: 'Guia Ilustrado: Vol. 3 (avulso)', checkout: 'https://pay.kiwify.com.br/DVK5q5u', titles: [G3], like: '273d6740-ef25-11f1-b022-6b4c1809c72b' },
 ];
 
 const ANEXOS = [
@@ -96,6 +96,12 @@ export async function aplicarEletrico(db, { publicar = false } = {}) {
       await db.execute('INSERT INTO product_titles (product_id, title_id, release_days) VALUES (?, ?, 0) ON DUPLICATE KEY UPDATE release_days = VALUES(release_days)', [pid, tid]);
     }
     for (const slug of p.buyFor || []) await db.execute('UPDATE titles SET buy_product_id = ? WHERE slug = ? AND buy_product_id IS NULL', [pid, slug]);
+    // avulso segue o combo de referência: se o combo já libera acesso, o avulso também libera
+    if (p.like) {
+      const ref = await one("SELECT auto_release FROM products WHERE platform = 'kiwify' AND kiwify_offer_id = '' AND kiwify_product_id = ?", [p.like]);
+      if (ref?.auto_release) await db.execute('UPDATE products SET auto_release = 1 WHERE id = ?', [pid]);
+      log.push(`${p.name}: liberação automática ${ref?.auto_release ? 'ligada' : 'desligada'} (igual ao combo)`);
+    }
   }
   if (publicar) {
     // só quando o administrador pede: publica os 6 títulos e liga a liberação automática dos 6 produtos
