@@ -7,9 +7,18 @@ import { grantManual, resendAccess, revokeGrant, extendGrant } from '../actions'
 const ST = { ok: 'Liberado', wait: 'Programado', expired: 'Vencido', lock: '—' };
 
 export default async function Clientes({ searchParams }) {
-  const { email = '' } = await searchParams;
+  const { email = '', pagina = '1' } = await searchParams;
+  const POR_PAGINA = 15;
+  const pag = Math.max(1, parseInt(pagina, 10) || 1);
   const prods = await q('SELECT id, name FROM products ORDER BY name');
   const total = await one('SELECT COUNT(*) AS n FROM users WHERE is_admin = 0 AND is_guest = 0');
+  const lista = email ? [] : await q(
+    `SELECT u.id, u.email, u.name, u.created_at, u.last_login_at, u.must_change_password,
+       (SELECT COUNT(*) FROM grants g WHERE g.user_id = u.id AND g.revoked_at IS NULL) AS titulos
+     FROM users u WHERE u.is_admin = 0 AND u.is_guest = 0 ORDER BY u.created_at DESC, u.id DESC LIMIT ? OFFSET ?`,
+    [POR_PAGINA, (pag - 1) * POR_PAGINA]
+  );
+  const paginas = Math.max(1, Math.ceil(Number(total.n) / POR_PAGINA));
   const found = email ? await q('SELECT * FROM users WHERE email LIKE ? ORDER BY email LIMIT 20', [`%${String(email).trim().toLowerCase()}%`]) : [];
   const grants = found.length ? await q(`SELECT g.*, t.vol_label, t.name, p.name AS pname FROM grants g JOIN titles t ON t.id = g.title_id LEFT JOIN products p ON p.id = g.product_id WHERE g.user_id IN (${found.map(() => '?').join(',')}) ORDER BY g.starts_at DESC`, found.map((u) => u.id)) : [];
   const progress = found.length ? await q(`SELECT rp.user_id, rp.title_id, rp.page, rp.updated_at, t.page_count FROM reading_progress rp JOIN titles t ON t.id = rp.title_id WHERE rp.user_id IN (${found.map(() => '?').join(',')})`, found.map((u) => u.id)) : [];
@@ -24,6 +33,26 @@ export default async function Clientes({ searchParams }) {
         <input name="email" defaultValue={email} placeholder="Buscar por e-mail" aria-label="Buscar por e-mail" style={{ flex: 1 }} />
         <button className="btn sec" type="submit">Buscar</button>
       </form>
+      {!email && (
+        <section className="adm-box">
+          <div className="adm-table"><table>
+            <thead><tr><th>E-mail</th><th>Nome</th><th>Cadastro</th><th>Último acesso</th><th>Títulos</th><th></th></tr></thead>
+            <tbody>{lista.map((u) => (
+              <tr key={u.id}>
+                <td>{u.email}</td><td>{u.name || '—'}</td><td>{br(u.created_at)}</td>
+                <td>{u.last_login_at ? br(u.last_login_at) : <span className="adm-help">nunca</span>}{u.must_change_password ? <><br /><small className="adm-help">senha provisória</small></> : null}</td>
+                <td>{u.titulos}</td>
+                <td><a className="btn sec" href={`?email=${encodeURIComponent(u.email)}`}>Abrir</a></td>
+              </tr>
+            ))}</tbody>
+          </table></div>
+          <p className="adm-help" style={{ marginTop: 12 }}>
+            Página {pag} de {paginas}
+            {pag > 1 && <> · <a href={`?pagina=${pag - 1}`}>← anteriores</a></>}
+            {pag < paginas && <> · <a href={`?pagina=${pag + 1}`}>próximos →</a></>}
+          </p>
+        </section>
+      )}
       {found.map((u) => (
         <section key={u.id} className="adm-box">
           <h2>{u.email}{u.name ? ` · ${u.name}` : ''}</h2>
