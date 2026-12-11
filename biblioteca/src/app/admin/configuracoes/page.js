@@ -1,7 +1,7 @@
 import { getSettings } from '@/lib/settings';
 import { currentUser } from '@/lib/auth';
 import { ActionForm } from '@/components/admin/AdminClient';
-import { saveSettings, sendTestEmail } from '../actions';
+import { saveSettings, sendTestEmail, gerarTokenPublicacao } from '../actions';
 import { platformList } from '@/lib/platforms';
 
 export default async function Config() {
@@ -33,6 +33,11 @@ export default async function Config() {
             </div>
           </div>
         ))}
+      </ActionForm>
+
+      <ActionForm action={gerarTokenPublicacao} className="adm-box" submit="Gerar novo token de publicação">
+        <h2>Token da skill de publicação</h2>
+        <p className="adm-help">Permite que a skill cadastre títulos como rascunho em <b>{app}/api/publicar</b>. Não publica nada nem mexe em acessos. Gerar um novo invalida o anterior.</p>
       </ActionForm>
 
       <ActionForm action={sendTestEmail} className="adm-box adm-grid3" submit="Enviar e-mail de teste">
