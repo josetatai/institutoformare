@@ -47,6 +47,16 @@ export async function aplicarServidor40Conteudo(db, { publicar = false } = {}) {
     if (publicar) await db.execute('UPDATE titles SET published = 1 WHERE slug = ?', [t.slug]);
     log.push(`${t.slug}: ${pages} páginas${hasPdf ? ', PDF' : ''}${hasCover ? ', capa' : ''}${publicar ? ', publicado' : ', não publicado'}`);
   }
+  // bônus só é citado na página dos livros (texto, sem capa): vem junto com o Livro Digital Completo
+  const INC_BONUS = ['Bônus 1: pacote de 6 modelos prontos em Word', 'Bônus 2: mapa "Qual IA para qual tarefa"', 'Bônus 3: minuta de decreto de uso de IA na prefeitura'];
+  for (const slug of ['servidor40-livro-vol1', 'servidor40-livro-vol2', 'servidor40-livro-vol3', 'servidor40-livro-vol4']) {
+    const r = (await db.execute('SELECT includes_json FROM titles WHERE slug = ?', [slug]))[0][0];
+    if (!r) continue;
+    let inc = []; try { inc = JSON.parse(r.includes_json || '[]'); } catch {}
+    if (inc.some((x) => /^bônus 1/i.test(x))) continue;
+    await db.execute('UPDATE titles SET includes_json = ? WHERE slug = ?', [JSON.stringify([...inc, ...INC_BONUS]), slug]);
+    log.push(`${slug}: bônus citados na página`);
+  }
   let n = 0;
   for (const [slug, name, file, days] of ANEXOS) {
     const t = (await db.execute('SELECT id FROM titles WHERE slug = ?', [slug]))[0][0];

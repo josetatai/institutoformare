@@ -84,7 +84,9 @@ export async function catalogFor(userId, { asCustomer = false } = {}) {
       progressPage: pr?.page || 0, progressAt: pr?.updated_at || null,
       anexos,
     };
-  });
+  })
+    // bônus não aparece na vitrine de quem não tem: só é citado na página do produto principal
+    .filter((t) => !(t.bonus && (t.status === 'lock' || t.status === 'expired')));
 }
 
 /** Acesso de leitura a um título (para servir páginas e anexos). */
