@@ -1,15 +1,16 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import { PDFDocument, StandardFonts, rgb, degrees } from 'pdf-lib';
+import { PDFDocument } from 'pdf-lib';
 import { currentUser } from '@/lib/auth';
 import { canRead } from '@/lib/access';
 import { one, q } from '@/lib/db';
 import { storageDir } from '@/lib/storage';
-import { licenseCode, watermarkText } from '@/lib/license';
+import { licenseCode } from '@/lib/license';
 
 export const dynamic = 'force-dynamic';
 
-// PDF para download, carimbado na hora com a marca d'água do leitor (e-mail + código), na diagonal e bem clara.
+// PDF para download, sem marca d'água visível (o leitor pode imprimir limpo): a licença
+// (e-mail + código) fica só nos metadados do arquivo e no registro de download no banco.
 export async function GET(req, { params }) {
   const { slug } = await params;
   const user = await currentUser();
@@ -23,24 +24,7 @@ export async function GET(req, { params }) {
   catch { return new Response('Arquivo não encontrado no servidor', { status: 404 }); }
 
   const code = licenseCode(user.id, t.id);
-  const text = watermarkText(user.email, code);
   const doc = await PDFDocument.load(bytes, { ignoreEncryption: true });
-  const font = await doc.embedFont(StandardFonts.HelveticaBold);
-  const angle = 35 * Math.PI / 180;
-  const unit = font.widthOfTextAtSize(text, 1) || 1;
-  for (const page of doc.getPages()) {
-    const { width, height } = page.getSize();
-    const size = Math.max(12, Math.min(46, (Math.min(width, height) * 0.92 / Math.cos(angle)) / unit));
-    const w = font.widthOfTextAtSize(text, size), h = size * 0.7;
-    for (const cy of [height * 0.3, height * 0.7]) {
-      const cx = width / 2;
-      page.drawText(text, {
-        x: cx - (w / 2) * Math.cos(angle) + (h / 2) * Math.sin(angle),
-        y: cy - (w / 2) * Math.sin(angle) - (h / 2) * Math.cos(angle),
-        size, font, color: rgb(0.25, 0.25, 0.25), opacity: 0.11, rotate: degrees(35),
-      });
-    }
-  }
   doc.setTitle(`${t.vol_label}: ${t.name}`.replace(/[^\x20-\x7E -ÿ]/g, ''));
   doc.setAuthor('Instituto Formare');
   doc.setSubject(`Licenca ${code}`);
