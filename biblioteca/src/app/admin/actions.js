@@ -299,5 +299,6 @@ export async function gerarTokenPublicacao() {
   await requireAdmin();
   const token = 'pub_' + crypto.randomBytes(24).toString('base64url');
   await q("INSERT INTO settings (k, v) VALUES ('publish_token_hash', ?) ON DUPLICATE KEY UPDATE v = VALUES(v)", [crypto.createHash('sha256').update(token).digest('hex')]);
-  return { ok: `Token gerado. Copie agora, ele não aparece de novo (o anterior deixou de valer):\n${token}` };
+  const app = process.env.APP_URL || 'https://biblioteca.institutoformare.com.br';
+  return { ok: `Gerado. Copie agora, não aparece de novo (o anterior deixou de valer).\n\nEndereço do conector (cole em Claude → Conectores → Adicionar conector personalizado):\n${app}/api/mcp/${token}\n\nSó o token (para a API /api/publicar):\n${token}` };
 }

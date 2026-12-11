@@ -37,7 +37,7 @@ export default async function Config() {
 
       <ActionForm action={gerarTokenPublicacao} className="adm-box" submit="Gerar novo token de publicação">
         <h2>Token da skill de publicação</h2>
-        <p className="adm-help">Permite que a skill cadastre títulos como rascunho em <b>{app}/api/publicar</b>. Não publica nada nem mexe em acessos. Gerar um novo invalida o anterior.</p>
+        <p className="adm-help">Gera o endereço do conector do Claude (e o token da API <b>{app}/api/publicar</b>) para a skill cadastrar títulos como rascunho. Não publica nada nem mexe em acessos. Gerar um novo invalida o anterior.</p>
       </ActionForm>
 
       <ActionForm action={sendTestEmail} className="adm-box adm-grid3" submit="Enviar e-mail de teste">
