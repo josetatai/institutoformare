@@ -93,7 +93,8 @@ CREATE TABLE IF NOT EXISTS titles (
   pdf_file VARCHAR(255) NULL,            -- PDF original guardado (pasta privada) para o download com marca d'água
   pdf_enabled TINYINT(1) NOT NULL DEFAULT 1,
   sample_pages INT NOT NULL DEFAULT 0,   -- primeiras páginas que qualquer leitor logado pode folhear antes de comprar
-  coming_soon TINYINT(1) NOT NULL DEFAULT 0, -- 1 = aparece em 'Próximos lançamentos' (sem venda), com 'Avise-me'
+  coming_soon TINYINT(1) NOT NULL DEFAULT 0,  -- 1 = aparece em 'Próximos lançamentos' (sem venda), com 'Avise-me'
+  kind VARCHAR(10) NOT NULL DEFAULT 'livro',  -- livro | apostila | bonus (bônus não vai à vitrine)
   FOREIGN KEY (collection_id) REFERENCES collections(id),
   FOREIGN KEY (buy_product_id) REFERENCES products(id) ON DELETE SET NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

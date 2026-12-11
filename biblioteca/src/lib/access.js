@@ -79,7 +79,7 @@ export async function catalogFor(userId, { asCustomer = false } = {}) {
       collection: { slug: t.col_slug, name: t.col_name, isNew: !!t.col_new, colors: [t.color1, t.color2, t.color3] },
       checkoutUrl: t.checkout_url,
       // bônus não é vendido à parte: vem junto com o produto principal
-      bonus: /bonus|bônus/i.test(t.slug) || /^b[ôo]nus/i.test(t.name || '') || /^b[ôo]nus/i.test(t.vol_label || ''),
+      bonus: t.kind === 'bonus',
       status: st.status, expiresAt: st.expiresAt || null, releaseAt: st.releaseAt || null, expiredAt: st.expiredAt || null,
       progressPage: pr?.page || 0, progressAt: pr?.updated_at || null,
       anexos,

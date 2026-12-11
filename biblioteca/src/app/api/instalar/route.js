@@ -64,6 +64,7 @@ export async function POST(req) {
       ['titles', 'pdf_enabled', 'TINYINT(1) NOT NULL DEFAULT 1'],
       ['titles', 'sample_pages', 'INT NOT NULL DEFAULT 0'],
       ['titles', 'coming_soon', 'TINYINT(1) NOT NULL DEFAULT 0'],
+      ['titles', 'kind', "VARCHAR(10) NOT NULL DEFAULT 'livro'"],
       ['users', 'is_guest', 'TINYINT(1) NOT NULL DEFAULT 0'],
       ['users', 'phone', 'VARCHAR(30) NULL'],
       ['users', 'cpf', 'VARCHAR(14) NULL'],
@@ -73,6 +74,11 @@ export async function POST(req) {
       const [[has]] = await db.query('SELECT COUNT(*) AS n FROM information_schema.columns WHERE table_schema = DATABASE() AND table_name = ? AND column_name = ?', [table, col]);
       if (!has.n) { await db.query(`ALTER TABLE ${table} ADD COLUMN ${col} ${ddl}`); log.push(`coluna ${table}.${col} criada`); }
     }
+    // tipo do título: o que já era bônus (pelo nome) e apostilas ganham a categoria certa, uma vez
+    const [kb] = await db.query("UPDATE titles SET kind = 'bonus' WHERE kind = 'livro' AND (slug LIKE '%bonus%' OR vol_label LIKE 'Bônus%')");
+    if (kb.affectedRows) log.push(`${kb.affectedRows} título(s) marcado(s) como bônus`);
+    const [ka] = await db.query("UPDATE titles SET kind = 'apostila' WHERE kind = 'livro' AND slug LIKE '%apostila%'");
+    if (ka.affectedRows) log.push(`${ka.affectedRows} título(s) marcado(s) como apostila`);
     // ajuste dos dados já carregados: upsell do Servidor 4.0 (R$ 67) identificado pelo valor
     const [pr] = await db.query("UPDATE products SET kiwify_price_cents = 6700 WHERE kiwify_product_id = 'ade05fe0-d7ed-11f1-94de-a55929c22af7' AND kiwify_offer_id = 'c26eba88-8376-4199-8e43-2bf0d8bea393' AND kiwify_price_cents IS NULL");
     if (pr.affectedRows) log.push('upsell do Servidor 4.0 ligado ao valor R$ 67');
