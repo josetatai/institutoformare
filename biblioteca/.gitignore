@@ -1,7 +1,0 @@
-node_modules/
-.next/
-.env
-.env.local
-storage/*
-!storage/.gitkeep
-public/pdf.worker.min.mjs
