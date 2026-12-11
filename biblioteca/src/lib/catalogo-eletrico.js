@@ -41,6 +41,9 @@ const PRODUCTS = [
   { kid: '257f8aa0-ef25-11f1-8f92-5fe217051708', name: 'Combo Volumes 2 e 3', checkout: 'https://pay.kiwify.com.br/eUXLoQS', titles: [V2, V3] },
   { kid: '26615f20-ef25-11f1-b022-6b4c1809c72b', name: 'Guia Ilustrado: Vol. 1 (avulso)', checkout: 'https://pay.kiwify.com.br/EEMOJdy', titles: [G1], buyFor: [G1] },
   { kid: '273d6740-ef25-11f1-b022-6b4c1809c72b', name: 'Combo Guias Ilustrados 2 e 3', checkout: 'https://pay.kiwify.com.br/afQSyIz', titles: [G2, G3], buyFor: [G2, G3] },
+  // avulsos (quem já tem o combo e falta só um guia): ids conferidos na Kiwify em 11/12/2026
+  { kid: '0a551880-f56f-11f1-a6b7-930472feef1a', name: 'Guia Ilustrado: Vol. 2 (avulso)', checkout: 'https://pay.kiwify.com.br/70q7mZc', titles: [G2] },
+  { kid: '0b15d070-f56f-11f1-a6b7-930472feef1a', name: 'Guia Ilustrado: Vol. 3 (avulso)', checkout: 'https://pay.kiwify.com.br/DVK5q5u', titles: [G3] },
 ];
 
 const ANEXOS = [
