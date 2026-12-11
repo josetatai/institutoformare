@@ -13,6 +13,22 @@ const TITLES = [
   { slug: 'servidor40-livro-vol3', desc: 'Volume 3 da coleção Servidor 4.0: saúde, educação e assistência social. Como usar IA com proteção de dados sensíveis, sigilo profissional e atenção a crianças e adolescentes.' },
   { slug: 'servidor40-livro-vol4', desc: 'Volume 4 da coleção Servidor 4.0: a cidade e a região. Meio ambiente, defesa civil, obras, mobilidade, câmeras, saneamento, consórcios públicos e o seu plano de ação de 90 dias.' },
   { slug: 'servidor40-apostila-vol1', desc: 'Cartilha ilustrada do Volume 1 (Comece com segurança): o resumo visual para consulta rápida, com os selos Lei, Como fazer, Guarde isto, Alerta e Confira.' },
+  { slug: 'servidor40-apostila-vol2', desc: 'Cartilha ilustrada do Volume 2 (A máquina administrativa): o resumo visual das dez tarefas, dos documentos oficiais, do atendimento, da fazenda e das compras.' },
+  { slug: 'servidor40-apostila-vol3', desc: 'Cartilha ilustrada do Volume 3 (Saúde, educação e assistência social): o resumo visual das três camadas de proteção, do semáforo do atendimento direto e do plano contra as faltas.' },
+  { slug: 'servidor40-apostila-vol4', desc: 'Cartilha ilustrada do Volume 4 (A cidade e a região): o resumo visual de meio ambiente, defesa civil, obras, trânsito e câmeras.' },
+  { slug: 'servidor40-bonus1-modelos', desc: 'Bônus 1: seis modelos prontos e editáveis em Word para as rotinas do setor público: ofício, parecer técnico, termo de referência, resposta de ouvidoria, ata de reunião e plano de trabalho.' },
+  { slug: 'servidor40-bonus2-mapa-ia', desc: 'Bônus 2: o mapa "Qual IA para qual tarefa", para escolher a ferramenta certa em cada atividade da prefeitura.' },
+  { slug: 'servidor40-bonus3-minuta-decreto', desc: 'Bônus 3: minuta de decreto de uso de inteligência artificial na prefeitura, editável em Word, para adaptar ao seu município.' },
+];
+
+// arquivos para baixar (já em STORAGE_DIR/anexos/<slug>/); dias de liberação iguais aos do próprio título
+const ANEXOS = [
+  ['servidor40-livro-vol1', 'Kit de Modelos do Volume 1 (termo de uso, checklists, autodiagnóstico e planilha)', 'Kit-Volume-1.zip', 0],
+  ['servidor40-livro-vol2', 'Kit de Modelos do Volume 2', 'Kit-Volume-2.zip', 0],
+  ['servidor40-livro-vol3', 'Kit de Modelos do Volume 3', 'Kit-Volume-3.zip', 8],
+  ['servidor40-livro-vol4', 'Kit de Modelos do Volume 4', 'Kit-Volume-4.zip', 8],
+  ['servidor40-bonus1-modelos', 'Pacote de 6 modelos em Word (editáveis)', 'B1-Pacote-de-modelos-prontos.zip', 8],
+  ['servidor40-bonus3-minuta-decreto', 'Minuta de decreto em Word (editável)', 'B3-Minuta-decreto-uso-IA-na-prefeitura.docx', 8],
 ];
 
 export async function aplicarServidor40Conteudo(db, { publicar = false } = {}) {
@@ -31,5 +47,16 @@ export async function aplicarServidor40Conteudo(db, { publicar = false } = {}) {
     if (publicar) await db.execute('UPDATE titles SET published = 1 WHERE slug = ?', [t.slug]);
     log.push(`${t.slug}: ${pages} páginas${hasPdf ? ', PDF' : ''}${hasCover ? ', capa' : ''}${publicar ? ', publicado' : ', não publicado'}`);
   }
+  let n = 0;
+  for (const [slug, name, file, days] of ANEXOS) {
+    const t = (await db.execute('SELECT id FROM titles WHERE slug = ?', [slug]))[0][0];
+    const st = await fs.stat(path.join(storageDir(), 'anexos', slug, file)).catch(() => null);
+    if (!t || !st) continue;
+    if ((await db.execute('SELECT id FROM attachments WHERE title_id = ? AND file_name = ?', [t.id, file]))[0][0]) continue;
+    const mime = file.endsWith('.zip') ? 'application/zip' : 'application/vnd.openxmlformats-officedocument.wordprocessingml.document';
+    await db.execute('INSERT INTO attachments (title_id, name, file_name, mime, size_bytes, release_days, sort) VALUES (?, ?, ?, ?, ?, ?, 1)', [t.id, name, file, mime, st.size, days]);
+    n++;
+  }
+  log.push(`${n} anexo(s) novo(s)`);
   return log;
 }
