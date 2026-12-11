@@ -19,7 +19,10 @@ export async function loginAction(_prev, form) {
     return { email, error: TOO_MANY };
   }
   const user = email && (await one('SELECT id, password_hash, must_change_password FROM users WHERE email = ?', [email]));
-  if (!user || !(await checkPassword(password, user.password_hash))) {
+  // copiar a senha do e-mail pode trazer espaço/caractere invisível nas pontas: tenta como veio e limpa
+  const limpa = password.replace(/^[\s\u200B-\u200D\uFEFF\u00A0]+|[\s\u200B-\u200D\uFEFF\u00A0]+$/g, '');
+  const ok = user && ((await checkPassword(password, user.password_hash)) || (limpa !== password && (await checkPassword(limpa, user.password_hash))));
+  if (!ok) {
     return { email, error: 'E-mail ou senha não conferem. Confira a senha do e-mail de boas-vindas ou use "Esqueci minha senha".' };
   }
   await createSession(user.id);

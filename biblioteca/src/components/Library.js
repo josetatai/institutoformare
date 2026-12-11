@@ -40,7 +40,7 @@ function Card({ t, onOpen, onBuy, onInterest }) {
       {(t.status === 'lock' || t.status === 'expired') && (
         <div className="acts">
           <button className="info" onClick={() => onOpen(t)}>Conhecer conteúdo</button>
-          <button className="get" onClick={() => onBuy(t)}>{t.status === 'expired' ? 'Renovar' : 'Adquirir'}</button>
+          {!t.bonus && <button className="get" onClick={() => onBuy(t)}>{t.status === 'expired' ? 'Renovar' : 'Adquirir'}</button>}
         </div>
       )}
       {t.status === 'soon' && (
@@ -101,7 +101,7 @@ function Detail({ t, onClose, onBuy, onInterest }) {
               {t.status === 'ok' && kitOnly && <button className="btn pri" onClick={() => setTab('anexos')}>{I.dl} Baixar arquivos</button>}
               {t.status === 'ok' && !t.pageCount && !kitOnly && <span className="btn sec" style={{ cursor: 'default' }}>Conteúdo em preparação</span>}
               {t.status === 'wait' && <span className="btn sec" style={{ cursor: 'default', opacity: 0.85 }}>{I.clock} Disponível em {br(t.releaseAt)}</span>}
-              {(t.status === 'lock' || t.status === 'expired') && <button className="btn buy" onClick={() => onBuy(t)}>{I.cart} {t.status === 'expired' ? 'Renovar acesso' : 'Adquirir'}</button>}
+              {!t.bonus && (t.status === 'lock' || t.status === 'expired') && <button className="btn buy" onClick={() => onBuy(t)}>{I.cart} {t.status === 'expired' ? 'Renovar acesso' : 'Adquirir'}</button>}
               {(t.status === 'lock' || t.status === 'expired') && t.samplePages > 0 && <a className="btn sec" href={`/amostra/${t.slug}`}>{I.book} Folhear amostra</a>}
               {t.status === 'soon' && <button className={t.interested ? 'btn sec' : 'btn buy'} onClick={() => onInterest(t)}>{I.clock} {t.interested ? 'Cancelar aviso' : 'Avise-me no lançamento'}</button>}
             </div>
