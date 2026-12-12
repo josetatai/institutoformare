@@ -13,7 +13,7 @@ Complementa `Registro_de_Decisoes_Biblioteca_Formare.md` (decisões até 04/12) 
 ## 2. Acesso e liberação
 - Compra na Kiwify → webhook → `lib/grants.js` `applyEvent` → cria conta, libera títulos e manda e-mail de boas-vindas (SMTP configurado em Painel → Configurações).
 - `products.auto_release` controla a liberação automática. Título só aparece se `published = 1`.
-- Servidor 4.0: a Liberação automática dos 3 produtos (Livro Digital Completo + Bônus, Upsell Coleção + 4 Apostilas, Combo das 4 Apostilas) fica DESLIGADA até José conferir e ligar sozinho.
+- Servidor 4.0: Liberação automática LIGADA por José (print de /admin/produtos em 12/12/2026, 14:14): Livro Digital Completo + Bônus (libera 7 títulos), Coleção + 4 Apostilas (11), Combo das 4 Apostilas (4) e as 4 apostilas avulsas (1 cada). A Trilha Licitações também aparece ligada. A contagem de títulos bate com o esperado. Próxima compra real do Servidor 4.0 deve aparecer como "Processado" em /admin/avisos.
 - Em `/admin/avisos` NÃO clicar em "Reprocessar pendentes (33)": pode liberar acesso e mandar e-mail por avisos antigos.
 - Não clicar em "Reenviar acesso" do cliente de teste: troca a senha provisória.
 - Pedido de teste `9z3bojj` (R$ 5,10): José decidiu em 12/12/2026 NÃO pedir reembolso e deixar como está. Não insistir. Cupons de teste `TESTE-BIB-7QX2` e `TESTEBIB7QX2` (70%, Apostila Vol. 1 avulsa): conferido em 12/12/2026, já inativos (venceram em 11/12 às 17h). Nada a fazer.
