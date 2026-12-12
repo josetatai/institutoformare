@@ -19,13 +19,13 @@ const TITLES = [
     slug: 'contratos-vol2-gestor-sem-medo', vol: 'Trilha Contratos Públicos — Vol. 2', name: 'Gestor sem Medo', sort: 61,
     desc: 'Do contrato assinado ao aditivo bem instruído: a gestão do contrato público na prática, explicada em linguagem simples, com e sem inteligência artificial.',
     inc: ['Kit de 24 Modelos editáveis', 'Pacote de 94 Comandos de IA'],
-    hasCover: false,
+    hasCover: true,
   },
   {
     slug: 'contratos-vol3-sancao-sem-medo', vol: 'Trilha Contratos Públicos — Vol. 3', name: 'Sanção sem Medo', sort: 62,
     desc: 'Da falha apurada à decisão que se sustenta: o processo sancionador no contrato público, explicado em linguagem simples, com e sem inteligência artificial.',
     inc: ['Kit de 33 Modelos editáveis', 'Pacote de 86 Comandos de IA', 'Calendário de Prazos do Processo Sancionador'],
-    hasCover: false,
+    hasCover: true,
   },
 ];
 
