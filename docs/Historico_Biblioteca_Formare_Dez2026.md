@@ -42,7 +42,7 @@ Complementa `Registro_de_Decisoes_Biblioteca_Formare.md` (decisões até 04/12) 
 - Bug corrigido no código (no ar desde o deploy 21): duas compras do mesmo cliente novo chegando juntas davam "Duplicate entry ... email" e ficavam pendentes (aviso 37). Agora `applyEvent` tenta de novo ao achar a conta já criada. Arquivo `src/lib/grants.js`.
 - Avisos pendentes em `/admin/avisos`: os de 05 a 08/12 são compras REAIS de clientes (e-mails de clientes) do Livro Digital Completo da Contratação e do Combo das 4 Cartilhas. Ficam "pendentes" porque a liberação automática desses produtos está desligada de propósito: a entrega segue pela Kiwify. Não é erro. Só reprocessar quando José decidir migrar esses produtos, porque isso cria conta e manda e-mail.
 
-- Deploy 21 (12/12/2026, build 01a26b00): correção do Sair e do erro de e-mail duplicado no ar. Bônus 1 renomeado pelo conector para "Guia de Prompts: 6 modelos prontos" (slug `servidor40-bonus1-modelos`, continua publicado).
+- Deploy 21 (12/12/2026, build 01a26b00): correção do Sair e do erro de e-mail duplicado no ar. Botão Sair testado e aprovado por José. Bônus 1 renomeado pelo conector para "Guia de Prompts: 6 modelos prontos" (slug `servidor40-bonus1-modelos`, continua publicado).
 
 ## 6. Pendências
 - Conferir visualmente a lista de clientes e o leitor da Apostila Vol. 1 (23 páginas). Só José consegue, logado.
