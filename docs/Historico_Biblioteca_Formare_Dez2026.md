@@ -36,11 +36,13 @@ Complementa `Registro_de_Decisoes_Biblioteca_Formare.md` (decisões até 04/12) 
 - A skill só altera produto já existente quando José pedir. As respostas 1 e 2 do Cowork (área de membros da Kiwify segue como entrega principal; mudança em produto existente só sob pedido) NÃO estão escritas na skill.
 
 ## 5b. Conferências e correções de 12/12/2026
-- Bônus 2 e 3 CONFERIDOS na página de vendas (land.institutoformare.com.br/livro-servidor-4-0): Bônus 1 = Guia de Prompts com 6 modelos editáveis (Word), Bônus 2 = Mapa "Qual IA para qual tarefa" (PDF), Bônus 3 = Minuta de decreto de uso de IA (Word). Batem com os arquivos carregados. Os mockups antigos do Drive ("50 prompts", "Checklists essenciais") estavam desatualizados. Única diferença: o título do Bônus 1 na biblioteca é "Pacote de modelos prontos", a página chama "Guia de Prompts: 6 modelos prontos". Renomear é opcional.
+- Bônus 2 e 3 CONFERIDOS na página de vendas (land.institutoformare.com.br/livro-servidor-4-0): Bônus 1 = Guia de Prompts com 6 modelos editáveis (Word), Bônus 2 = Mapa "Qual IA para qual tarefa" (PDF), Bônus 3 = Minuta de decreto de uso de IA (Word). Batem com os arquivos carregados. Os mockups antigos do Drive ("50 prompts", "Checklists essenciais") estavam desatualizados. Única diferença: o título do Bônus 1 na biblioteca é "Pacote de modelos prontos", a página chama "Guia de Prompts: 6 modelos prontos". Renomeado em 12/12/2026.
 - Preço na página: Livro Digital Completo + Bônus R$ 97.
-- Bug corrigido no código (ainda sem deploy até José autorizar): o botão Sair mandava para `0.0.0.0:3000/entrar`; agora redireciona pelo `APP_URL`. Arquivo `src/app/sair/route.js`.
-- Bug corrigido no código (ainda sem deploy): duas compras do mesmo cliente novo chegando juntas davam "Duplicate entry ... email" e ficavam pendentes (aviso 37). Agora `applyEvent` tenta de novo ao achar a conta já criada. Arquivo `src/lib/grants.js`.
+- Bug corrigido no código (no ar desde o deploy 21): o botão Sair mandava para `0.0.0.0:3000/entrar`; agora redireciona pelo `APP_URL`. Arquivo `src/app/sair/route.js`.
+- Bug corrigido no código (no ar desde o deploy 21): duas compras do mesmo cliente novo chegando juntas davam "Duplicate entry ... email" e ficavam pendentes (aviso 37). Agora `applyEvent` tenta de novo ao achar a conta já criada. Arquivo `src/lib/grants.js`.
 - Avisos pendentes em `/admin/avisos`: os de 05 a 08/12 são compras REAIS de clientes (e-mails de clientes) do Livro Digital Completo da Contratação e do Combo das 4 Cartilhas. Ficam "pendentes" porque a liberação automática desses produtos está desligada de propósito: a entrega segue pela Kiwify. Não é erro. Só reprocessar quando José decidir migrar esses produtos, porque isso cria conta e manda e-mail.
+
+- Deploy 21 (12/12/2026, build 01a26b00): correção do Sair e do erro de e-mail duplicado no ar. Bônus 1 renomeado pelo conector para "Guia de Prompts: 6 modelos prontos" (slug `servidor40-bonus1-modelos`, continua publicado).
 
 ## 6. Pendências
 - Conferir visualmente a lista de clientes e o leitor da Apostila Vol. 1 (23 páginas). Só José consegue, logado.
