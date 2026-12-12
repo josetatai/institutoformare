@@ -36,7 +36,8 @@ Complementa `Registro_de_Decisoes_Biblioteca_Formare.md` (decisões até 04/12) 
 - A skill só altera produto já existente quando José pedir. As respostas 1 e 2 do Cowork (área de membros da Kiwify segue como entrega principal; mudança em produto existente só sob pedido) NÃO estão escritas na skill.
 
 ## 6. Pendências
-- Conferir visualmente a lista de clientes, o leitor da Apostila Vol. 1 (23 páginas) e a liberação das avulsas Vol. 3 e Vol. 4 ("libera 1 título").
+- Conferir visualmente a lista de clientes e o leitor da Apostila Vol. 1 (23 páginas). Só José consegue, logado.
+- RESOLVIDO em 12/12/2026: avulsas Vol. 3 e Vol. 4 "libera 1 título(s)" é o correto. Cada apostila avulsa libera só o próprio título (código `catalogo-servidor40-avulsas.js`). Ids e links de checkout dos 4 produtos conferidos na Kiwify (preço R$ 17, ativos, mesma área de membros, turma própria cada).
 - Bônus 2 e 3: os mockups do Drive dizem "50 prompts" e "Checklists essenciais", os arquivos carregados são o Mapa "Qual IA para qual tarefa" e a Minuta de decreto. José não respondeu qual a promessa da página de vendas.
 - Capas atuais são a página 1 de cada PDF. Trocar pelas capas de marketing está em aberto.
 - Possível automação futura: capa por URL pública e cadastro do produto Kiwify com vínculo aos títulos pelo conector.
