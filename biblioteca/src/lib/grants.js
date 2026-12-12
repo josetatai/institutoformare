@@ -38,7 +38,7 @@ export async function applyEvent(ev, { sendEmail = true } = {}) {
   const startsAt = (getPlatform(plat)?.parseDate || ((v) => new Date(v || Date.now())))(ev.approvedAt);
   const expiresAt = addDays(startsAt, product.access_days);
 
-  const result = await tx(async (c) => {
+  const liberar = async (c) => {
     let user = (await c.q('SELECT id, name FROM users WHERE email = ? FOR UPDATE', [ev.email]))[0];
     let temp = null;
     if (!user) {
@@ -58,7 +58,15 @@ export async function applyEvent(ev, { sendEmail = true } = {}) {
       created += r.affectedRows;
     }
     return { user, temp, created };
-  });
+  };
+  let result;
+  try {
+    result = await tx(liberar);
+  } catch (e) {
+    // duas compras do mesmo cliente chegando juntas: a outra criou a conta no mesmo instante; tenta de novo achando a conta
+    if (e && (e.code === 'ER_DUP_ENTRY' || /Duplicate entry/.test(e.message || '')) && /email/i.test(e.message || '')) result = await tx(liberar);
+    else throw e;
+  }
 
   if (result.created === 0) return { ok: true, note: 'pedido já processado antes' };
 
