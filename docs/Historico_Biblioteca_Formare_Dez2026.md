@@ -1,0 +1,43 @@
+# Biblioteca Formare: histórico do que foi feito (até 12/12/2026)
+
+Documento para um chat novo saber o estado do sistema. Não contém senhas, tokens nem endereços de conector.
+Complementa `Registro_de_Decisoes_Biblioteca_Formare.md` (decisões até 04/12) e `Projeto_Biblioteca_Formare_v2.0_Banca.md`.
+
+## 1. Como o sistema roda
+- App Next.js 15 em `biblioteca/`, MySQL, Hostinger Node.js (biblioteca.institutoformare.com.br, conta u411572393).
+- Publicação NÃO é pelo GitHub. É por pacote: `git archive --format=zip -o deployN.zip HEAD:biblioteca` → `hosting_files_generate-upload-url` (TUS) → `hosting_nodejs_start-build` com `source_type: archive`, node 22, app_type next, build_script build. O build leva cerca de 60 s e sobrescreve o `public_html`.
+- Conteúdo pago fica fora do site, em `/home/u411572393/biblioteca-storage` (`livros/<slug>/NNN.webp`, `pdfs/<slug>.pdf`, `capas/<slug>.webp`, `anexos/<slug>/`). Nunca vai para o Git.
+- `POST /api/instalar` (cabeçalho `x-setup-token`, injetado pelo proxy do ambiente; Claude não vê o valor) carrega catálogos e roda as migrações de coluna. Catálogos: `eletrico`, `trilha-licitacoes`, `servidor40-avulsas`, `servidor40-conteudo`. Rode `extract` ANTES de um build que precise manter o conteúdo.
+- Branch de trabalho: `claude/trusting-johnson-xj5rq7`. Não criar PR sem pedido.
+
+## 2. Acesso e liberação
+- Compra na Kiwify → webhook → `lib/grants.js` `applyEvent` → cria conta, libera títulos e manda e-mail de boas-vindas (SMTP configurado em Painel → Configurações).
+- `products.auto_release` controla a liberação automática. Título só aparece se `published = 1`.
+- Servidor 4.0: a Liberação automática dos 3 produtos (Livro Digital Completo + Bônus, Upsell Coleção + 4 Apostilas, Combo das 4 Apostilas) fica DESLIGADA até José conferir e ligar sozinho.
+- Em `/admin/avisos` NÃO clicar em "Reprocessar pendentes (33)": pode liberar acesso e mandar e-mail por avisos antigos.
+- Não clicar em "Reenviar acesso" do cliente de teste: troca a senha provisória.
+- Pedido de teste `9z3bojj` (R$ 5,10) precisa de reembolso pedido por José. Cupons de teste `TESTE-BIB-7QX2` e `TESTEBIB7QX2` podem ser desativados depois.
+
+## 3. O que foi feito nesta etapa (deploys 13 a 20)
+- Lista de clientes paginada (15 por página) em `/admin/clientes`.
+- Login tolera espaço e caractere invisível ao colar a senha provisória. Causa original da falha de login NÃO confirmada.
+- Bônus não têm botão "Adquirir" e não aparecem na vitrine de quem não os comprou. Os 4 livros do Servidor 4.0 citam os bônus no texto "O que vem no produto".
+- Coluna `titles.kind` (livro | apostila | bonus), editável no painel do título. A migração em `/api/instalar` marcou 5 bônus e 4 apostilas.
+- Carga do Servidor 4.0: 4 livros, 4 apostilas, 3 bônus, tudo publicado.
+- API de publicação `/api/publicar` (REST com Bearer) e conector MCP `/api/mcp/<token>` (JSON-RPC, ferramentas `listar_catalogo` e `cadastrar_titulo`). Só o sha256 do token fica em `settings.publish_token_hash`. O token é gerado em Painel → Configurações → "Token da skill de publicação"; gerar um novo invalida o anterior. Títulos entram SEMPRE como rascunho (`published = 0`). O conector não leva imagem, PDF, nem publica.
+- O token anterior vazou num print e José regenerou depois. O endereço do conector nunca deve ser pedido, mostrado ou repetido em chat.
+
+## 4. Fluxo PDF → leitor
+- A conversão PDF → flipbook roda no navegador do painel (`pdfjs-dist`), rotas `/api/admin/pagina`, `/api/admin/finalizar-pdf` e `/api/admin/pdf-original`. Capa JPG/PNG/WebP até 5 MB (`/api/admin/capa`), anexos até 50 MB. Capa em proporção A4, recomendado 1240×1754 px.
+
+## 5. Skill de publicação (Cowork)
+- Arquivo: `docs/skills/SKILL-kiwify-publicador-formare.md`. Publica na Kiwify, leva rascunho para a loja (conector `listar_loja` / `publicar_produto`) e para a biblioteca (`listar_catalogo` / `cadastrar_titulo`). Fase 12 = biblioteca, Fase 13 = relatório com roteiro de 7 passos no painel.
+- Os dois conectores respondem (testado em 12/12/2026: biblioteca com 37 títulos, loja com 11 produtos). Na loja, `kiwify_produto_id` está vazio nos 11 produtos, então a sincronização diária de preço não age ainda.
+- A skill só altera produto já existente quando José pedir. As respostas 1 e 2 do Cowork (área de membros da Kiwify segue como entrega principal; mudança em produto existente só sob pedido) NÃO estão escritas na skill.
+
+## 6. Pendências
+- Conferir visualmente a lista de clientes, o leitor da Apostila Vol. 1 (23 páginas) e a liberação das avulsas Vol. 3 e Vol. 4 ("libera 1 título").
+- Bônus 2 e 3: os mockups do Drive dizem "50 prompts" e "Checklists essenciais", os arquivos carregados são o Mapa "Qual IA para qual tarefa" e a Minuta de decreto. José não respondeu qual a promessa da página de vendas.
+- Capas atuais são a página 1 de cada PDF. Trocar pelas capas de marketing está em aberto.
+- Possível automação futura: capa por URL pública e cadastro do produto Kiwify com vínculo aos títulos pelo conector.
+- Pedido futuro: combos dentro da Biblioteca.
