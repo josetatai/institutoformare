@@ -25,7 +25,7 @@ Complementa `Registro_de_Decisoes_Biblioteca_Formare.md` (decisões até 04/12) 
 - Coluna `titles.kind` (livro | apostila | bonus), editável no painel do título. A migração em `/api/instalar` marcou 5 bônus e 4 apostilas.
 - Carga do Servidor 4.0: 4 livros, 4 apostilas, 3 bônus, tudo publicado.
 - API de publicação `/api/publicar` (REST com Bearer) e conector MCP `/api/mcp/<token>` (JSON-RPC, ferramentas `listar_catalogo` e `cadastrar_titulo`). Só o sha256 do token fica em `settings.publish_token_hash`. O token é gerado em Painel → Configurações → "Token da skill de publicação"; gerar um novo invalida o anterior. Títulos entram SEMPRE como rascunho (`published = 0`). O conector não leva imagem, PDF, nem publica.
-- O token anterior vazou num print e José regenerou depois. O endereço do conector nunca deve ser pedido, mostrado ou repetido em chat.
+- O token anterior vazou num print; José regenerou o token e já atualizou o endereço no Claude e no ChatGPT (confirmado em 12/12/2026). O endereço do conector nunca deve ser pedido, mostrado ou repetido em chat.
 
 ## 4. Fluxo PDF → leitor
 - A conversão PDF → flipbook roda no navegador do painel (`pdfjs-dist`), rotas `/api/admin/pagina`, `/api/admin/finalizar-pdf` e `/api/admin/pdf-original`. Capa JPG/PNG/WebP até 5 MB (`/api/admin/capa`), anexos até 50 MB. Capa em proporção A4, recomendado 1240×1754 px.
