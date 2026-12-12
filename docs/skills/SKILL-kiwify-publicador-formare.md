@@ -1,6 +1,6 @@
 ---
 name: "kiwify-publicador-formare"
-description: "Coloca um produto digital de José Tatai (ZT Soluções LTDA / Instituto Formare) no ar na Kiwify, do cadastro à conferência final, pelo conector Kiwify (MCP) e, no que ele não faz, pelo Chrome dele. No fim, leva o produto como rascunho para a loja do site institutoformare.com.br (conector da loja) e para a Biblioteca Formare biblioteca.institutoformare.com.br (conector da biblioteca). Landing page não é desta skill."
+description: "Coloca um produto digital de José Tatai (ZT Soluções LTDA / Instituto Formare) no ar na Kiwify, do cadastro à conferência final, pelo conector Kiwify (MCP) e, no que ele não faz, pelo Chrome dele. Produto novo é vendido na Kiwify e ENTREGUE pela Biblioteca Formare (a Kiwify só cobra e controla o cliente). No fim, leva o produto como rascunho para a loja do site institutoformare.com.br (conector da loja) e para a Biblioteca Formare biblioteca.institutoformare.com.br (conector da biblioteca). Nunca publica, nunca libera acesso automático e nunca despublica nada: quem faz isso é José. Landing page não é desta skill."
 ---
 
 # Publicador Kiwify — Instituto Formare
@@ -10,6 +10,15 @@ Coloca um produto digital de José Tatai (ZT Soluções LTDA / Instituto Formare
 "QIFI", "Kiwi", "Quifi" no ditado por voz = Kiwify.
 
 Fale com José sempre em português, simples e direto, sem preâmbulo.
+
+## Modelo de entrega (regra de José, 12/12/2026) — leia antes de tudo
+
+- **Produto NOVO** (qualquer um que José pedir daqui para frente): a Kiwify serve só para **cobrar e controlar o cliente** (pagamento, cancelamento, reembolso). **Nenhum conteúdo acessível dentro da Kiwify**: nada de módulo de e-book, apostila, bônus nem anexo. Quem LÊ e baixa o material é a **Biblioteca Formare**.
+- Dentro da área de membros da Kiwify o produto novo tem **só um aviso** mandando o cliente abrir a biblioteca (Fase 6). Além do e-mail da Kiwify, o cliente recebe o **e-mail da biblioteca** com o acesso, mas isso só acontece com a **Liberação automática ligada** no produto, e quem liga é José.
+- **Produtos ANTIGOS** (Biblioteca da Contratação Pública, Servidor 4.0 e os que já estavam na Kiwify antes de 12/12/2026) seguem como estão. Só mexa neles com pedido de José, e nesse caso o conteúdo que já está na Kiwify permanece.
+- Se José pedir, de forma explícita, um produto novo COM conteúdo dentro da Kiwify, é o "modo antigo": use a Fase 6 completa (módulos e conteúdos) e a Fase 7 com os módulos do produto. Sem esse pedido, use o modelo acima.
+- **Nunca** publique, libere acesso automático nem despublique nada, na biblioteca, na loja ou na Kiwify. Tudo entra como rascunho e José publica e liga. Vale também para a varredura (abaixo).
+- **Varredura:** quando José pedir ("faça uma varredura"), compare Kiwify, loja e biblioteca e ajuste só o que ele autorizou (preço e dados que mudaram). Preço só existe na Kiwify e na loja (a biblioteca não mostra preço). A skill só roda quando José chama; ela não acorda sozinha.
 
 ## Antes de tudo
 
@@ -34,7 +43,7 @@ Se José já mandou material na mesma mensagem que chamou a skill, pule direto p
 
 1. Se veio uma pasta do computador: liste com `device_list_dir` (recursivo). **Ignore qualquer pasta "Lixo"** (e subpastas). Traga os arquivos com `device_stage_files` (ficam em `/mnt/user-data/uploads/<pasta>/...`). Se o computador não estiver ligado à sessão, peça os arquivos anexados.
 2. Monte um inventário: volumes (e-books), anexos de cada volume (Word, Excel, PDF), bônus, cartilhas/apostilas, imagens (capa, banner, imagem do order bump). Para PDF, confira número de páginas (`pdfinfo`) e tamanho.
-3. Mostre a José um resumo curto: o que vai virar módulo, o que vai como anexo, o que é bônus, o que é order bump. Sem perguntas ainda, a não ser que algo esteja muito confuso.
+3. Mostre a José um resumo curto: o que vira título da biblioteca (livro, apostila ou bônus), o que vai como anexo da biblioteca, o que é order bump. (Produto novo não vira módulo na Kiwify.) Sem perguntas ainda, a não ser que algo esteja muito confuso.
 
 ## Fase 3 — Perguntar só o que falta
 
@@ -43,9 +52,9 @@ Use AskUserQuestion (até 4 perguntas por vez, com opções prontas) para o que 
 - Nome exato do produto e preço.
 - Categoria (ex.: Direito, Educação, Negócios). Pode ficar para depois.
 - Descrição: José costuma dizer "deixo para depois". Se ele não mandar, use 1–2 frases factuais tiradas do material e avise.
-- Área de membros: padrão é a área **"Instituto Formare"** (id `7cf082e8-254d-4dc2-a94b-b65964218ef6`). Confirme só se o produto for de outra marca.
-- Regra de liberação de cada item. Padrão de José (anti-reembolso): metade inicial liberada na hora; resto e bônus com **"Por dias" = 8**. Exemplo real (Servidor 4.0): Vol. 1 e 2 + anexos na hora; Vol. 3 e 4 + anexos e os 3 bônus no 8º dia. Sempre confirme qual volume entra em qual regra.
-- Anexos: dentro do conteúdo do e-book ou num conteúdo separado "Anexos do kit"? (Servidor 4.0: Vol. 1–2 em conteúdo separado; Vol. 3–4 dentro do conteúdo do e-book.)
+- Área de membros (só para o aviso da biblioteca): padrão é a área **"Instituto Formare"** (id `7cf082e8-254d-4dc2-a94b-b65964218ef6`). Confirme só se o produto for de outra marca.
+- Regra de liberação de cada título. Padrão de José (anti-reembolso): metade inicial liberada na hora; resto e bônus com liberação por dias (padrão 8). Em produto novo essa regra **não é feita na Kiwify**: é configurada no painel da biblioteca (Produtos Kiwify → títulos do produto e dias). Pergunte qual título entra em qual regra e deixe escrito no relatório para José configurar.
+- Anexos: vão para o título correspondente na biblioteca (painel, aba Anexos). Não há mais conteúdo de anexo na Kiwify em produto novo.
 - Order bump: tem? Qual produto, preço (padrão de José: R$ 27), regra de liberação dos itens do bump, imagem.
 - Banner do cabeçalho do checkout (imagem pronta, 1 coluna, sem texto).
 - Página de vendas (URL). Se não houver, pergunte; não invente. Se José mandar usar provisório, use o Instagram `https://www.instagram.com/institutoformare.oficial` e anote como pendência.
@@ -95,11 +104,15 @@ Nunca invente id: leia sempre com as ferramentas de listagem. Cada criação no 
 
 **5. Produto.** `products_list` (não duplicar) → `clubs_list` (área Instituto Formare, id conhecido `7cf082e8-254d-4dc2-a94b-b65964218ef6`) → `product_create` com `kind: club`, `club_id`, `name`, `price`, `description` (até 500 caracteres) e `sales_page_url` (nunca inventar; se não houver, deixe de fora e anote pendência). Guarde `product_id`, `club_id` e `checkout_url`. Imagem: `product_image_upload` (PUT). Checkout: `product_checkout_update` com `email_confirmation_required: true`. Confira com `product_get` que a página de obrigado está no padrão da Kiwify.
 
-**6. Módulos e conteúdos.** `club_get` e `course_get` para ver em que curso ficam os módulos dos outros produtos (se houver mais de um curso, pergunte a José). Crie com `course_outline_create` (ou `module_create` + `lesson_create`) seguindo o padrão de nomes da Fase 6. `published`: o conector manda perguntar; confirme uma vez com José se vai ao ar ou fica rascunho. Texto de cada conteúdo com `lesson_update`. Anexos: `lesson_attachment_upload` com `size` e `mime` → PUT do arquivo em `upload.put_url` só com `upload.put_headers` → `lesson_update` com `add_files` (`file_url`, nome, `size`). Até 10 anexos por conteúdo. Liberação "Por dias": se não houver campo no conector, faça pelo Chrome (Fase 6, item 6).
+**6. Aviso da biblioteca (produto novo).** Em produto novo NÃO se criam módulos de e-book, apostila, bônus nem anexos. Crie só **um módulo** "Acesse sua biblioteca" com **um conteúdo** de texto e nenhum arquivo. Se já existir um aviso desses em outro produto, leia com `course_get` e `lesson_get` e copie o mesmo texto. Se não achar, use este e avise José no relatório:
 
-**7. Acesso.** Turma conforme o aviso acima, depois ligar o produto à turma. Se o conector não fizer a ligação, use o Chrome (Fase 7, item 2). Confirme lendo de novo.
+> Seu acesso está na Biblioteca Formare. Clique no link, entre com o e-mail da compra e leia seu material online: https://biblioteca.institutoformare.com.br . Se for seu primeiro acesso, procure no seu e-mail a mensagem com a senha provisória (veja também o spam). Se não chegar, use "Esqueci minha senha" na própria biblioteca.
 
-**8. Order bump.** Crie o produto do bump pelos passos 5 a 7. `product_get` do produto do bump → pegue `links[].id` → `bump_create` no produto principal com `product_link_id`, `call_to_action`, `headline`, `description` e `show_product_image`. Pode ter mais de um bump. Confira com `product_get`.
+Use `club_get` e `course_get` para achar o curso; crie com `module_create` + `lesson_create`; `lesson_update` para o texto. `published`: confirme uma vez com José. Liberação na hora. (Modo antigo, só se José pedir: módulos e conteúdos completos, como na Fase 6 do Chrome, com anexos por `lesson_attachment_upload` e `add_files`.)
+
+**7. Acesso.** Turma só com o módulo do aviso (veja o aviso de turma acima: nunca dê ao comprador os módulos de outro produto), depois ligar o produto à turma. Se o conector não fizer a ligação, use o Chrome (Fase 7, item 2). Confirme lendo de novo.
+
+**8. Order bump.** Crie o produto do bump pelos passos 5 a 7 (mesmo modelo: só o aviso da biblioteca; os títulos do bump vão na biblioteca e são ligados ao produto do bump no painel). `product_get` do produto do bump → pegue `links[].id` → `bump_create` no produto principal com `product_link_id`, `call_to_action`, `headline`, `description` e `show_product_image`. Pode ter mais de um bump. Confira com `product_get`.
 
 **9. Checkout.** O conector não edita o visual do checkout: o banner do cabeçalho é sempre pelo Chrome (Fase 9 abaixo).
 
@@ -116,6 +129,8 @@ Use para os passos que o conector não faz ou em que ele falhar. Os macetes est�
 4. Aba **Links**: anote o link do checkout (`https://pay.kiwify.com.br/XXXX`) e o ID do produto (na URL `/products/edit/<id>`).
 
 ## Fase 6 — Área de membros (módulos e conteúdos)
+
+**Produto novo: crie só o módulo "Acesse sua biblioteca" com um conteúdo de texto (sem arquivo), como no passo 6 do conector. O passo a passo completo abaixo (um módulo por e-book, bônus e apostila, com anexos) é só para o modo antigo, quando José pedir conteúdo dentro da Kiwify.**
 
 Área → `https://dashboard.kiwify.com.br/members-area/<id-da-area>?tab=courses`.
 
@@ -141,7 +156,7 @@ Rascunho não publicado se perde ao navegar: termine cada conteúdo antes de sai
 
 ## Fase 7 — Grupo e acesso
 
-1. Na área → aba **Grupos** → criar grupo com nome do produto (ex.: "Servidor 4.0 - Livro Digital Completo") e marcar só os módulos desse produto.
+1. Na área → aba **Grupos** → criar grupo com nome do produto e marcar só os módulos desse produto (em produto novo, só o módulo do aviso da biblioteca).
 2. A lista de "Ofertas" do modal de grupo pode não mostrar produtos novos. Então ligue pelo produto: Produto → aba **Área de membros** → **Controle de Acesso** → escolha o grupo (select nativo: setter + `change`) → Salvar produto.
 3. Recarregue a página e confirme que o grupo ficou salvo.
 
@@ -149,7 +164,7 @@ Os produtos de José compartilham a mesma área: o grupo é o que impede o compr
 
 ## Fase 8 — Order bump
 
-1. Crie o produto do bump como um produto normal (Fases 5–7): nome com prefixo (ex.: "Servidor 4.0: Combo das 4 Apostilas | IA na Prática da Prefeitura"), preço, imagem própria, módulos, grupo próprio.
+1. Crie o produto do bump como um produto normal (Fases 5–7): nome com prefixo (ex.: "Servidor 4.0: Combo das 4 Apostilas | IA na Prática da Prefeitura"), preço, imagem própria, aviso da biblioteca, grupo próprio.
 2. No produto principal → Configurações → seção **Order bump** → "Adicionar order bump".
 3. No modal: **Produto** e **Oferta** são dropdowns de busca (digite parte do nome e escolha); preencha:
    - Call to action: ex. "Sim, eu quero as 4 apostilas!"
@@ -173,7 +188,7 @@ Os produtos de José compartilham a mesma área: o grupo é o que impede o compr
 ## Fase 10 — Conferência
 
 Confira, sem comprar nada:
-- **Pelo conector:** `product_get` (preço, link, bumps, checkout), `course_get` (módulos e conteúdos publicados) e `classes_list` (a turma só com os módulos do produto).
+- **Pelo conector:** `product_get` (preço, link, bumps, checkout), `course_get` (em produto novo: só o módulo do aviso, com o link da biblioteca) e `classes_list` (a turma só com o módulo do produto).
 - **Visão do aluno:** na área, botão "Pré-visualizar" (abre `members.kiwify.com/...`). Use `read_page` na barra lateral "Aulas" para listar módulos/conteúdos e abra 1–2 conteúdos para ver os anexos. Atenção: a pré-visualização do produtor mostra tudo liberado; os prazos só se confirmam no editor (selo do conteúdo) ou numa compra de teste.
 - **Checkout público:** banner no topo, order bump presente (`find` pelo texto do CTA), preço certo.
 - **Produto:** grupo no Controle de Acesso, página de obrigado desligada, order bump na lista.
@@ -225,7 +240,7 @@ Só depois da Fase 10. Pule se José disse que não vai para a biblioteca, ou se
 ## Fase 13 — Relatório final
 
 Relatório final a José (curto):
-- O que foi publicado (produto, preço, link do checkout, módulos e regras de liberação).
+- O que foi criado (produto, preço, link do checkout, aviso da biblioteca na área de membros e, para José configurar na biblioteca, os títulos e os dias de liberação de cada um). Lembre que o e-mail de acesso da biblioteca só sai com a Liberação automática ligada, e que ele só deve ligar depois de conferir.
 - **Loja do site:** o produto entrou como rascunho. Mande o `link_painel` e diga: "abra, confira e clique em Publicar". Lembre que "Mostrar preço no site", "Mais vendidos" e "Lançamentos" ele marca lá, se quiser.
 - **Biblioteca Formare:** os títulos entraram como rascunho. Para cada um, mande o link `painel` e o roteiro, um passo por linha:
   1) Abra o link do painel.
@@ -236,7 +251,7 @@ Relatório final a José (curto):
   6) Volte em cada título, marque **Publicado** e salve.
   7) Só depois de conferir, ligue a **Liberação automática** do produto em Produtos Kiwify.
 - O que ficou pendente e por quê (descrição, categoria, página de vendas provisória, pixel, loja do site, biblioteca etc.).
-- Oferta de compra de teste com cupom 100% se ele quiser ver o bloqueio dos dias funcionando.
+- Oferta de compra de teste (cupom de percentual alto, nunca 100%: a Kiwify não aceita) se ele quiser ver o fluxo funcionando.
 
 ## Regras fixas
 
@@ -248,6 +263,8 @@ Relatório final a José (curto):
 - Antes de qualquer gravação pelo conector, confirme com `store_get` que a loja é a ZTSOLUÇÕES LTDA.
 - Publicar e salvar no Kiwify faz parte do pedido: não precisa pedir confirmação a cada clique. Mas pare e pergunte diante de: exclusão, mudança em produto antigo/em venda, escopo diferente do combinado, ou material que não bate com o que José descreveu.
 - Mudanças em produtos antigos só com pedido de José.
+- **Nunca publicar, nunca ligar liberação automática e nunca despublicar** nada (biblioteca, loja ou Kiwify). Tudo vai como rascunho. Preço e dados da varredura: só o que José autorizar.
+- Produto novo não tem conteúdo dentro da Kiwify: só o aviso da biblioteca (veja "Modelo de entrega").
 - **Antes de mudar a liberação ("Por dias") de qualquer conteúdo de um grupo de acesso, confira se esse grupo é usado por outro produto que já está vendendo** (olhe o Controle de Acesso de cada produto que reaproveita a mesma área de membros). Se for compartilhado, NUNCA edite a liberação sem perguntar — ou cria um grupo/conteúdo separado para a campanha nova, ou mantém a liberação igual à do produto que já vende. Isso já causou um erro real: alterar a liberação do "Combo das 4 Cartilhas", que era bump de uma campanha já rodando, ao preparar outra campanha nova.
 - Não usar nem apontar para o Formare Play (`play.institutoformare.com.br`): aposentado.
 - **Loja do site:** tudo vai como rascunho; quem publica é José, no painel. Nunca tente marcar "Mostrar preço no site", "Mais vendidos" nem "Lançamentos". Produto que já está na loja só muda com pedido de José (inclusive para só ligar o `kiwify_produto_id` de produtos antigos, como Servidor 4.0 e Biblioteca: com pedido dele, mande só `slug` + `kiwify_produto_id`).
