@@ -33,7 +33,11 @@ Complementa `Registro_de_Decisoes_Biblioteca_Formare.md` (decisões até 04/12) 
 ## 5. Skill de publicação (Cowork)
 - Arquivo: `docs/skills/SKILL-kiwify-publicador-formare.md`. Publica na Kiwify, leva rascunho para a loja (conector `listar_loja` / `publicar_produto`) e para a biblioteca (`listar_catalogo` / `cadastrar_titulo`). Fase 12 = biblioteca, Fase 13 = relatório com roteiro de 7 passos no painel.
 - Os dois conectores respondem (testado em 12/12/2026: biblioteca com 37 títulos, loja com 11 produtos). Na loja, `kiwify_produto_id` está vazio nos 11 produtos, então a sincronização diária de preço não age ainda.
-- A skill só altera produto já existente quando José pedir. As respostas 1 e 2 do Cowork (área de membros da Kiwify segue como entrega principal; mudança em produto existente só sob pedido) NÃO estão escritas na skill.
+- DECISÃO DE JOSÉ (12/12/2026), respostas às perguntas do Cowork. AINDA NÃO escritas na skill, aguardam o "ok" dele para a mudança:
+  1. Produtos novos (exceto os antigos) são LIDOS pela biblioteca. A Kiwify serve só para pagamento e controle do cliente (cancelamento, reembolso). Nenhum conteúdo acessível dentro da Kiwify nos produtos novos. Na área de membros da Kiwify fica um aviso com o link para abrir a biblioteca. O cliente recebe também um e-mail da biblioteca com o acesso (isso exige a liberação automática ligada no produto).
+  2. A skill, ao subir produto novo, sobe também na biblioteca e na loja. Faz varredura de vez em quando para ajustar preço e afins. Nunca publica, nunca libera automaticamente (José sobe e liga) e nunca despublica nada.
+  - Atenção: a skill atual (Fases 5 a 9) monta módulos e aulas na área de membros da Kiwify. Isso muda para produtos novos.
+  - A biblioteca não mostra preço e o conector dela não tem campo de preço. Preço só se atualiza na loja, e hoje `kiwify_produto_id` está vazio nos 11 produtos da loja.
 
 ## 5b. Conferências e correções de 12/12/2026
 - Bônus 2 e 3 CONFERIDOS na página de vendas (land.institutoformare.com.br/livro-servidor-4-0): Bônus 1 = Guia de Prompts com 6 modelos editáveis (Word), Bônus 2 = Mapa "Qual IA para qual tarefa" (PDF), Bônus 3 = Minuta de decreto de uso de IA (Word). Batem com os arquivos carregados. Os mockups antigos do Drive ("50 prompts", "Checklists essenciais") estavam desatualizados. Única diferença: o título do Bônus 1 na biblioteca é "Pacote de modelos prontos", a página chama "Guia de Prompts: 6 modelos prontos". Renomeado em 12/12/2026.
