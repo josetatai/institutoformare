@@ -36,7 +36,7 @@ Complementa `Registro_de_Decisoes_Biblioteca_Formare.md` (decisões até 04/12) 
 - DECISÃO DE JOSÉ (12/12/2026), respostas às perguntas do Cowork. AINDA NÃO escritas na skill, aguardam o "ok" dele para a mudança:
   1. Produtos novos (exceto os antigos) são LIDOS pela biblioteca. A Kiwify serve só para pagamento e controle do cliente (cancelamento, reembolso). Nenhum conteúdo acessível dentro da Kiwify nos produtos novos. Na área de membros da Kiwify fica um aviso com o link para abrir a biblioteca. O cliente recebe também um e-mail da biblioteca com o acesso (isso exige a liberação automática ligada no produto).
   2. A skill, ao subir produto novo, sobe também na biblioteca e na loja. Faz varredura de vez em quando para ajustar preço e afins. Nunca publica, nunca libera automaticamente (José sobe e liga) e nunca despublica nada.
-  - José deu o "ok" e a skill foi reescrita em 12/12/2026 (seção "Modelo de entrega" no topo; passo 6 vira só o aviso da biblioteca; modo antigo só se José pedir; regras fixas de nunca publicar/liberar/despublicar; varredura só sob pedido). O arquivo atualizado precisa ser levado ao Cowork por José.
+  - José deu o "ok" e a skill foi reescrita em 12/12/2026 (seção "Modelo de entrega" no topo; passo 6 vira só o aviso da biblioteca; modo antigo só se José pedir; regras fixas de nunca publicar/liberar/despublicar; varredura só sob pedido). José levou o arquivo ao Cowork em 12/12/2026; a lista de skills já mostra a descrição nova (entrega pela biblioteca, nunca publica/libera/despublica).
   - A biblioteca não mostra preço e o conector dela não tem campo de preço. Preço só se atualiza na loja, e hoje `kiwify_produto_id` está vazio nos 11 produtos da loja.
 
 ## 5b. Conferências e correções de 12/12/2026
