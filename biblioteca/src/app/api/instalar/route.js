@@ -12,6 +12,7 @@ import { sendWelcome } from '@/lib/mail';
 import { aplicarEletrico } from '@/lib/catalogo-eletrico';
 import { aplicarTrilhaLicitacoes } from '@/lib/catalogo-trilha-licitacoes';
 import { aplicarServidor40Avulsas } from '@/lib/catalogo-servidor40-avulsas';
+import { aplicarContratacaoCartilhasAvulsas } from '@/lib/catalogo-contratacao-cartilhas-avulsas';
 import { aplicarServidor40Conteudo } from '@/lib/catalogo-servidor40-conteudo';
 import { applyEvent } from '@/lib/grants';
 
@@ -103,6 +104,7 @@ export async function POST(req) {
     if (catalogo === 'trilha-licitacoes') log.push(...(await aplicarTrilhaLicitacoes(db, { publicar: !!publicar, autoRelease: !!autoRelease })));
     if (catalogo === 'servidor40-conteudo') log.push(...(await aplicarServidor40Conteudo(db, { publicar: !!publicar })));
     if (catalogo === 'servidor40-avulsas') log.push(...(await aplicarServidor40Avulsas(db)));
+    if (catalogo === 'contratacao-cartilhas-avulsas') log.push(...(await aplicarContratacaoCartilhasAvulsas(db)));
     if (testEvent) {
       const r = await applyEvent(testEvent, { sendEmail: false });
       log.push(`teste de evento: ${JSON.stringify(r)}`);
