@@ -16,7 +16,7 @@ Complementa `Registro_de_Decisoes_Biblioteca_Formare.md` (decisões até 04/12) 
 - Servidor 4.0: a Liberação automática dos 3 produtos (Livro Digital Completo + Bônus, Upsell Coleção + 4 Apostilas, Combo das 4 Apostilas) fica DESLIGADA até José conferir e ligar sozinho.
 - Em `/admin/avisos` NÃO clicar em "Reprocessar pendentes (33)": pode liberar acesso e mandar e-mail por avisos antigos.
 - Não clicar em "Reenviar acesso" do cliente de teste: troca a senha provisória.
-- Pedido de teste `9z3bojj` (R$ 5,10) precisa de reembolso pedido por José. Cupons de teste `TESTE-BIB-7QX2` e `TESTEBIB7QX2` podem ser desativados depois.
+- Pedido de teste `9z3bojj` (R$ 5,10): José decidiu em 12/12/2026 NÃO pedir reembolso e deixar como está. Não insistir. Cupons de teste `TESTE-BIB-7QX2` e `TESTEBIB7QX2` podem ser desativados depois.
 
 ## 3. O que foi feito nesta etapa (deploys 13 a 20)
 - Lista de clientes paginada (15 por página) em `/admin/clientes`.
