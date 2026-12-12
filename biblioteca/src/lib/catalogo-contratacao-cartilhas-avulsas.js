@@ -18,7 +18,9 @@ const PRODUCTS = [
 export async function aplicarContratacaoCartilhasAvulsas(db) {
   const log = [];
   const one = async (sql, p) => (await db.execute(sql, p))[0][0];
-  const ref = await one("SELECT auto_release FROM products WHERE platform = 'kiwify' AND kiwify_offer_id = '' AND kiwify_product_id = ?", [COMBO_ENTRADA]);
+  const refRows = (await db.execute("SELECT id, kiwify_offer_id, auto_release FROM products WHERE platform = 'kiwify' AND kiwify_product_id = ?", [COMBO_ENTRADA]))[0];
+  log.push(`debug combo entrada: ${JSON.stringify(refRows)}`);
+  const ref = refRows.find((r) => r.auto_release) || refRows[0];
   for (const p of PRODUCTS) {
     const title = await one('SELECT id FROM titles WHERE slug = ?', [p.slug]);
     if (!title) { log.push(`${p.slug}: título não encontrado, produto não cadastrado`); continue; }
