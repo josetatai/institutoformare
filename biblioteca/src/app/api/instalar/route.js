@@ -111,6 +111,16 @@ export async function POST(req) {
     if (catalogo === 'gestao-publica-em-breve') log.push(...(await aplicarGestaoPublicaEmBreve(db)));
     if (catalogo === 'trilha-contratos-em-breve') log.push(...(await aplicarTrilhaContratosEmBreve(db)));
     if (catalogo === 'trilha-pregoeiro-em-breve') log.push(...(await aplicarTrilhaPregoeiroEmBreve(db)));
+    if (catalogo === 'capas-versao') {
+      // Capas trocadas em 13/12/2026: muda a URL para o navegador e o CDN buscarem a imagem nova.
+      const slugs = ['gestao-ia-vol1-dp-publico', 'gestao-ia-vol2-contabilidade', 'gestao-ia-vol3-controle-interno',
+        'contratos-vol1-fiscal-sem-medo', 'contratos-vol2-gestor-sem-medo', 'contratos-vol3-sancao-sem-medo',
+        'pregoeiro-vol1-edital-sem-medo', 'pregoeiro-vol2-sessao-sem-medo', 'pregoeiro-vol3-recurso-sem-medo'];
+      for (const s of slugs) {
+        await db.execute('UPDATE titles SET cover_path = ? WHERE slug = ?', [`/api/capas/${s}.webp?v=20261213`, s]);
+        log.push(`${s}: capa com versão nova`);
+      }
+    }
     if (testEvent) {
       const r = await applyEvent(testEvent, { sendEmail: false });
       log.push(`teste de evento: ${JSON.stringify(r)}`);
