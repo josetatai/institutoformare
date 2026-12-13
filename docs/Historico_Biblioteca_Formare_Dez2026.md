@@ -113,3 +113,8 @@ Complementa `Registro_de_Decisoes_Biblioteca_Formare.md` (decisões até 04/12) 
 ### 13/12/2026 — Troca de capas: Trilha do Pregoeiro (correção)
 - Os 3 volumes do Pregoeiro também tiveram a capa trocada (correção: antes tinham sido tratados como inalterados). Novas capas gravadas na biblioteca e conferidas byte a byte; total de 9 capas novas (Contratos, Gestão Administrativa, Pregoeiro).
 - Loja: capa dos ids 27 a 29 atualizada como rascunho. Pendência de José: publicar no painel os ids 21 a 29 para as capas novas aparecerem.
+
+### 13/12/2026 — Capas novas não apareciam (cache) — deploy 29
+- As capas novas já estavam no servidor, mas o navegador/CDN mantinham a antiga (cache de 24h na rota de capas).
+- Correção: a URL da capa dos 9 títulos (Gestão Administrativa, Contratos, Pregoeiro) passou a ter versão (?v=20261213), forçando buscar a imagem nova. Scripts de catálogo dessas 3 trilhas ajustados para manter a versão. Deploy 29 (build 01a26d6f), opção de catálogo "capas-versao" executada; sem alteração de dados de clientes.
+- Dica: capa trocada no futuro pelo mesmo nome de arquivo sofre o mesmo cache; mudar o número da versão resolve.
