@@ -109,3 +109,7 @@ Complementa `Registro_de_Decisoes_Biblioteca_Formare.md` (decisões até 04/12) 
 - Novas capas (6 volumes, 1054x1492) gravadas na biblioteca, sobrescrevendo as anteriores: Contratos Vol. 1 a 3 e Gestão Administrativa Vol. 1 a 3. Sem redeploy; arquivos servidos direto (conferido: HTTP 200 nos 6).
 - Loja: capa dos ids 21 a 26 atualizada como rascunho (aponta para a capa da biblioteca). Pendência de José: publicar no painel os ids 21 a 26 para a troca aparecer.
 - As 3 capas do Pregoeiro enviadas junto são as mesmas já em uso; nada alterado.
+
+### 13/12/2026 — Troca de capas: Trilha do Pregoeiro (correção)
+- Os 3 volumes do Pregoeiro também tiveram a capa trocada (correção: antes tinham sido tratados como inalterados). Novas capas gravadas na biblioteca e conferidas byte a byte; total de 9 capas novas (Contratos, Gestão Administrativa, Pregoeiro).
+- Loja: capa dos ids 27 a 29 atualizada como rascunho. Pendência de José: publicar no painel os ids 21 a 29 para as capas novas aparecerem.
