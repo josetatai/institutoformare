@@ -104,3 +104,8 @@ Complementa `Registro_de_Decisoes_Biblioteca_Formare.md` (decisões até 04/12) 
 - José publicou no painel os ids 21 a 29. Conferido na listagem da loja: todos "no ar" a R$ 37 (Gestão Pública na Era da IA, Trilha Contratos Públicos e Trilha do Pregoeiro, 3 volumes cada).
 - Pendência aberta: o item de id 20 (Servidor 4.0) ainda aparece a R$ 87 na loja; aguardando a sincronização diária com a Kiwify.
 - Pendência aberta: combos de R$ 97 por trilha ainda não criados (criar no lançamento de cada trilha, sempre com os avulsos).
+
+### 13/12/2026 — Troca de capas das trilhas Contratos Públicos e Gestão Administrativa
+- Novas capas (6 volumes, 1054x1492) gravadas na biblioteca, sobrescrevendo as anteriores: Contratos Vol. 1 a 3 e Gestão Administrativa Vol. 1 a 3. Sem redeploy; arquivos servidos direto (conferido: HTTP 200 nos 6).
+- Loja: capa dos ids 21 a 26 atualizada como rascunho (aponta para a capa da biblioteca). Pendência de José: publicar no painel os ids 21 a 26 para a troca aparecer.
+- As 3 capas do Pregoeiro enviadas junto são as mesmas já em uso; nada alterado.
