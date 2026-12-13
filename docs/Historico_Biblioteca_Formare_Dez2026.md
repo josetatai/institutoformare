@@ -99,3 +99,8 @@ Complementa `Registro_de_Decisoes_Biblioteca_Formare.md` (decisões até 04/12) 
 - Capa do Vol. 3 (Recurso sem Medo) gravada na biblioteca; os 3 volumes agora têm capa e aparecem como "Em breve".
 - Loja: rascunho do Vol. 3 criado (id 29, R$ 37). Pendência de José: publicar no painel os ids 27, 28 e 29 e as alterações de preço dos ids 21 a 26.
 - Pendência de capa do Vol. 3 resolvida.
+
+### 13/12/2026 — Publicação conferida na loja
+- José publicou no painel os ids 21 a 29. Conferido na listagem da loja: todos "no ar" a R$ 37 (Gestão Pública na Era da IA, Trilha Contratos Públicos e Trilha do Pregoeiro, 3 volumes cada).
+- Pendência aberta: o item de id 20 (Servidor 4.0) ainda aparece a R$ 87 na loja; aguardando a sincronização diária com a Kiwify.
+- Pendência aberta: combos de R$ 97 por trilha ainda não criados (criar no lançamento de cada trilha, sempre com os avulsos).
