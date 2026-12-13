@@ -94,3 +94,8 @@ Complementa `Registro_de_Decisoes_Biblioteca_Formare.md` (decisões até 04/12) 
 - DECISÃO DE PREÇOS de José em 13/12/2026, valendo para tudo que é de trilha (Trilha Licitações, Gestão Pública na Era da IA, Trilha Contratos Públicos, Trilha do Pregoeiro; exceto Elétrico sem Medo): livro avulso R$ 37 e combo da trilha R$ 97; quando houver guias ilustrados (vêm depois), combo dos guias R$ 37 e cada guia avulso R$ 17. Conferido na Kiwify (Trilha Licitações: livros R$ 37, completo R$ 97, guias R$ 17, combo de guias R$ 37). Os R$ 97 de referência que tinham sido postos em cada volume "Em breve" na loja eram um erro de premissa. Gravado na loja (rascunho) R$ 37 nos ids 21 a 28.
   - **PENDENTE (José): publicar no painel da loja as alterações de preço dos ids 21 a 26 (já no ar, ainda com R$ 97) e os rascunhos 27 e 28.**
   - Combos de 3 volumes (R$ 97) por trilha ainda NÃO criados na loja: a loja exige capa para produto novo (preciso de uma imagem de capa de combo) e os produtos de venda na Kiwify ainda não existem; criar quando cada trilha for lançada, sempre com o avulso de cada volume também.
+
+### 13/12/2026 — Trilha do Pregoeiro: Vol. 3 concluído
+- Capa do Vol. 3 (Recurso sem Medo) gravada na biblioteca; os 3 volumes agora têm capa e aparecem como "Em breve".
+- Loja: rascunho do Vol. 3 criado (id 29, R$ 37). Pendência de José: publicar no painel os ids 27, 28 e 29 e as alterações de preço dos ids 21 a 26.
+- Pendência de capa do Vol. 3 resolvida.
