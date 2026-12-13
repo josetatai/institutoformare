@@ -1,4 +1,4 @@
-import { rateLimited } from '@/lib/ratelimit';
+import { rateLimited, reqIp } from '@/lib/ratelimit';
 import { tokenValido, catalogo, cadastrar, KINDS } from '@/lib/publicar';
 
 export const dynamic = 'force-dynamic';
@@ -71,7 +71,7 @@ async function handle(msg) {
 
 export async function POST(req, { params }) {
   const { token } = await params;
-  const ip = req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || 'x';
+  const ip = reqIp(req) || 'x';
   if (rateLimited(`mcp:${ip}`, { limit: 120, windowMs: 10 * 60_000 })) return new Response('muitas chamadas', { status: 429 });
   if (!(await tokenValido(token))) return new Response('não autorizado', { status: 401 });
   const body = await req.json().catch(() => null);

@@ -1,4 +1,4 @@
-import { rateLimited } from '@/lib/ratelimit';
+import { rateLimited, reqIp } from '@/lib/ratelimit';
 import { tokenValido, catalogo, cadastrar } from '@/lib/publicar';
 
 export const dynamic = 'force-dynamic';
@@ -8,7 +8,7 @@ export const dynamic = 'force-dynamic';
  *   GET  -> coleções, produtos e títulos     POST -> cria/atualiza o título (chave: slug)
  */
 const bearer = (req) => (req.headers.get('authorization') || '').replace(/^Bearer\s+/i, '');
-const limit = (req) => rateLimited(`publicar:${req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || 'x'}`, { limit: 60, windowMs: 10 * 60_000 });
+const limit = (req) => rateLimited(`publicar:${reqIp(req) || 'x'}`, { limit: 60, windowMs: 10 * 60_000 });
 
 export async function GET(req) {
   if (limit(req)) return Response.json({ error: 'muitas chamadas' }, { status: 429 });

@@ -1,5 +1,6 @@
 import { currentUser } from '@/lib/auth';
 import { one, q } from '@/lib/db';
+import { reqIp } from '@/lib/ratelimit';
 
 export const dynamic = 'force-dynamic';
 
@@ -13,7 +14,7 @@ export async function POST(req) {
   const t = await one('SELECT id FROM titles WHERE slug = ? AND published = 1 AND coming_soon = 1', [String(slug || '')]);
   if (!t) return Response.json({ error: 'título não encontrado' }, { status: 404 });
   if (on) {
-    const ip = req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || null;
+    const ip = reqIp(req) || null;
     await q('INSERT IGNORE INTO interests (user_id, title_id, consent_text, ip) VALUES (?, ?, ?, ?)', [user.id, t.id, CONSENT, ip]);
   } else {
     await q('DELETE FROM interests WHERE user_id = ? AND title_id = ?', [user.id, t.id]);

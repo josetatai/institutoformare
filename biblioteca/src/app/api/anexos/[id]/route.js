@@ -4,6 +4,7 @@ import { currentUser } from '@/lib/auth';
 import { catalogFor } from '@/lib/access';
 import { one, q } from '@/lib/db';
 import { storageDir } from '@/lib/storage';
+import { reqIp } from '@/lib/ratelimit';
 
 export const dynamic = 'force-dynamic';
 
@@ -18,7 +19,7 @@ export async function GET(req, { params }) {
   if (!info?.available) return new Response('Este anexo ainda não está liberado para você', { status: 403 });
   try {
     const buf = await fs.readFile(path.join(storageDir(), 'anexos', att.slug, att.file_name));
-    const ip = req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || null;
+    const ip = reqIp(req) || null;
     await q('INSERT INTO downloads (user_id, attachment_id, ip) VALUES (?, ?, ?)', [user.id, att.id, ip]);
     return new Response(buf, {
       headers: {

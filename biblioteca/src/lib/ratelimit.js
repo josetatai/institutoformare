@@ -12,7 +12,17 @@ export function rateLimited(key, { limit, windowMs }) {
   return arr.length > limit;
 }
 
+/** IP de origem informado pelo proxy reverso. Usa o X-Real-IP (que o proxy preenche); sem ele, o primeiro de X-Forwarded-For. */
+export function pickIp(xRealIp, xff) {
+  return String(xRealIp || '').trim() || String(xff || '').split(',')[0].trim() || '';
+}
+
+/** Para rotas com acesso ao Request. */
+export function reqIp(req) {
+  return pickIp(req.headers.get('x-real-ip'), req.headers.get('x-forwarded-for'));
+}
+
 export async function clientIp() {
   const h = await headers();
-  return h.get('x-forwarded-for')?.split(',')[0]?.trim() || h.get('x-real-ip') || 'desconhecido';
+  return pickIp(h.get('x-real-ip'), h.get('x-forwarded-for')) || 'desconhecido';
 }

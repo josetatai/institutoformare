@@ -6,6 +6,7 @@ import { canRead } from '@/lib/access';
 import { one, q } from '@/lib/db';
 import { storageDir } from '@/lib/storage';
 import { licenseCode } from '@/lib/license';
+import { reqIp } from '@/lib/ratelimit';
 
 export const dynamic = 'force-dynamic';
 
@@ -32,7 +33,7 @@ export async function GET(req, { params }) {
   doc.setProducer('Instituto Formare - Biblioteca');
   const out = await doc.save();
 
-  const ip = req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || null;
+  const ip = reqIp(req) || null;
   await q('INSERT INTO pdf_downloads (user_id, title_id, code, ip) VALUES (?, ?, ?, ?)', [user.id, t.id, code, ip]);
   const fname = `${t.vol_label} - ${t.name}`.replace(/[\\/:*?"<>|]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 120) + '.pdf';
   return new Response(out, {
