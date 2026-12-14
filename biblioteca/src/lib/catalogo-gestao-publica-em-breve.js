@@ -31,7 +31,7 @@ export async function aplicarGestaoPublicaEmBreve(db) {
   for (const t of TITLES) {
     await db.execute(
       `UPDATE titles SET description = ?, includes_json = ?, cover_path = ?, published = 1, coming_soon = 1 WHERE slug = ?`,
-      [t.desc, JSON.stringify(t.inc), `/api/capas/${t.slug}.webp?v=20261213`, t.slug]
+      [t.desc, JSON.stringify(t.inc), `/api/capas/${t.slug}.webp?v=20261214`, t.slug]
     );
     log.push(`${t.slug}: marcado "Em breve" (published=1, coming_soon=1), capa e descrição gravadas`);
   }

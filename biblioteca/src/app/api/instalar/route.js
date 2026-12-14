@@ -33,7 +33,7 @@ export async function POST(req) {
   if (!token || got.length !== token.length || !crypto.timingSafeEqual(Buffer.from(got), Buffer.from(token))) {
     return Response.json({ error: 'não autorizado' }, { status: 403 });
   }
-  const { adminEmail, adminName, extract, ocultarTodos, catalogo, publicar, autoRelease, testEvent, deleteTestUserEmail } = await req.json().catch(() => ({}));
+  const { adminEmail, adminName, extract, ocultarTodos, catalogo, publicar, autoRelease, testEvent, deleteTestUserEmail, versao } = await req.json().catch(() => ({}));
   const log = [];
   // Arquivos (livros, capas, anexos) enviados como .tar.gz para public_html: extrai para STORAGE_DIR e apaga o pacote.
   if (extract) {
@@ -112,12 +112,13 @@ export async function POST(req) {
     if (catalogo === 'trilha-contratos-em-breve') log.push(...(await aplicarTrilhaContratosEmBreve(db)));
     if (catalogo === 'trilha-pregoeiro-em-breve') log.push(...(await aplicarTrilhaPregoeiroEmBreve(db)));
     if (catalogo === 'capas-versao') {
-      // Capas trocadas em 13/12/2026: muda a URL para o navegador e o CDN buscarem a imagem nova.
+      // Capa trocada: muda a versão na URL para o navegador e o CDN buscarem a imagem nova.
+      const v = /^\d{8}$/.test(String(versao || '')) ? String(versao) : '20261214';
       const slugs = ['gestao-ia-vol1-dp-publico', 'gestao-ia-vol2-contabilidade', 'gestao-ia-vol3-controle-interno',
         'contratos-vol1-fiscal-sem-medo', 'contratos-vol2-gestor-sem-medo', 'contratos-vol3-sancao-sem-medo',
         'pregoeiro-vol1-edital-sem-medo', 'pregoeiro-vol2-sessao-sem-medo', 'pregoeiro-vol3-recurso-sem-medo'];
       for (const s of slugs) {
-        await db.execute('UPDATE titles SET cover_path = ? WHERE slug = ?', [`/api/capas/${s}.webp?v=20261213`, s]);
+        await db.execute('UPDATE titles SET cover_path = ? WHERE slug = ?', [`/api/capas/${s}.webp?v=${v}`, s]);
         log.push(`${s}: capa com versão nova`);
       }
     }

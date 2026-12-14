@@ -38,9 +38,9 @@ export async function aplicarTrilhaPregoeiroEmBreve(db) {
        ON DUPLICATE KEY UPDATE vol_label = VALUES(vol_label), name = VALUES(name), description = VALUES(description),
          includes_json = VALUES(includes_json), collection_id = VALUES(collection_id), sort = VALUES(sort),
          published = 1, coming_soon = 1`,
-      [t.slug, colId, t.vol, t.name, t.desc, JSON.stringify(t.inc), t.hasCover ? `/api/capas/${t.slug}.webp?v=20261213` : null, t.sort]
+      [t.slug, colId, t.vol, t.name, t.desc, JSON.stringify(t.inc), t.hasCover ? `/api/capas/${t.slug}.webp?v=20261214` : null, t.sort]
     );
-    if (t.hasCover) await db.execute('UPDATE titles SET cover_path = ? WHERE slug = ?', [`/api/capas/${t.slug}.webp?v=20261213`, t.slug]);
+    if (t.hasCover) await db.execute('UPDATE titles SET cover_path = ? WHERE slug = ?', [`/api/capas/${t.slug}.webp?v=20261214`, t.slug]);
     log.push(`${t.slug}: "Em breve" (published=1, coming_soon=1)${t.hasCover ? ', capa gravada' : ' — SEM CAPA (ainda não recebida)'}`);
   }
   return log;
