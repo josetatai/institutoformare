@@ -118,3 +118,10 @@ Complementa `Registro_de_Decisoes_Biblioteca_Formare.md` (decisões até 04/12) 
 - As capas novas já estavam no servidor, mas o navegador/CDN mantinham a antiga (cache de 24h na rota de capas).
 - Correção: a URL da capa dos 9 títulos (Gestão Administrativa, Contratos, Pregoeiro) passou a ter versão (?v=20261213), forçando buscar a imagem nova. Scripts de catálogo dessas 3 trilhas ajustados para manter a versão. Deploy 29 (build 01a26d6f), opção de catálogo "capas-versao" executada; sem alteração de dados de clientes.
 - Dica: capa trocada no futuro pelo mesmo nome de arquivo sofre o mesmo cache; mudar o número da versão resolve.
+
+### 14/12/2026 — Novas capas (sem "Volume") nas 3 trilhas — deploy 30
+- José trocou de novo as 9 capas (Contratos Públicos, Gestão Administrativa, Pregoeiro): agora sem "Volume 1/2/3" na arte. A coleção continua; cada livro é vendido separado, sem número de volume (o cliente achava que precisava comprar o 1 e o 2 para levar o 3).
+- Biblioteca: 9 capas novas gravadas e conferidas byte a byte; URL com versão 20261214 para renovar o cache. Deploy 30 (build 01a2723c): a opção "capas-versao" agora aceita a versão na chamada.
+- Loja (ids 21 a 29, ainda rascunho até José publicar): nomes e descrições sem "Volume N"; capas reenviadas; contagens de comandos conferidas com a arte (Gestor sem Medo: 95 comandos, antes 94). Slugs mantidos (só internos).
+- Pendência de José: publicar os ids 21 a 29 no painel da loja.
+- Pendência (decisão de José): na biblioteca o rótulo dos títulos ainda mostra "Volume 1/2/3" e "Vol. 1/2/3" (campo vol_label) e o Gestor sem Medo ainda cita 94 comandos no cadastro; ajustar quando José confirmar.
