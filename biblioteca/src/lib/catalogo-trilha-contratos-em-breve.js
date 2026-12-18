@@ -12,19 +12,19 @@ const TITLES = [
   {
     slug: 'contratos-vol1-fiscal-sem-medo', vol: 'Trilha Contratos Públicos — Vol. 1', name: 'Fiscal sem Medo', sort: 60,
     desc: 'Da designação ao encerramento do contrato: o que o fiscal de contrato precisa fazer, registrar e assinar, explicado em linguagem simples, com e sem inteligência artificial.',
-    inc: ['Kit de 18 Modelos editáveis', 'Pacote de 126 Comandos de IA'],
+    inc: ['Kit de 18 Modelos editáveis', 'Pacote de 126 Comandos de IA', 'Biblioteca de Anexos: 8 modelos + 3 planilhas'],
     hasCover: true,
   },
   {
     slug: 'contratos-vol2-gestor-sem-medo', vol: 'Trilha Contratos Públicos — Vol. 2', name: 'Gestor sem Medo', sort: 61,
     desc: 'Do contrato assinado ao aditivo bem instruído: a gestão do contrato público na prática, explicada em linguagem simples, com e sem inteligência artificial.',
-    inc: ['Kit de 24 Modelos editáveis', 'Pacote de 94 Comandos de IA'],
+    inc: ['Kit de 24 Modelos editáveis', 'Pacote de 94 Comandos de IA', 'Biblioteca de Anexos: 8 modelos + 3 planilhas'],
     hasCover: true,
   },
   {
     slug: 'contratos-vol3-sancao-sem-medo', vol: 'Trilha Contratos Públicos — Vol. 3', name: 'Sanção sem Medo', sort: 62,
     desc: 'Da falha apurada à decisão que se sustenta: o processo sancionador no contrato público, explicado em linguagem simples, com e sem inteligência artificial.',
-    inc: ['Kit de 33 Modelos editáveis', 'Pacote de 86 Comandos de IA', 'Calendário de Prazos do Processo Sancionador'],
+    inc: ['Kit de 33 Modelos editáveis', 'Pacote de 86 Comandos de IA', 'Calendário de Prazos do Processo Sancionador', 'Biblioteca de Anexos: 8 modelos + 3 planilhas'],
     hasCover: true,
   },
 ];
