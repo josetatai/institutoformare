@@ -183,3 +183,9 @@ Complementa `Registro_de_Decisoes_Biblioteca_Formare.md` (decisões até 04/12) 
 - Os PDFs novos (182, 207 e 227 páginas) entram por José no painel; os títulos seguem "Em breve".
 
 - 18/12/2026: José deu como RESOLVIDA a validação especializada do Kit de Modelos da Contabilidade e Patrimônio (o arquivo anexado vinha marcado "pendente de validação"). Anexo mantido como está; nada mudou no sistema.
+
+## 18/12/2026 — Deploy 39: pacotes de comandos e planilhas (Gestão Pública)
+- Contabilidade e Patrimônio (id 23): + Pacote de 135 comandos (.docx) + 5 planilhas Excel (Depreciação, Conciliação, Estoque, Frota, Mínimos saúde/educação). 2 anexos novos.
+- Controle Interno (id 24): + Pacote de 143 comandos (.docx) + 4 planilhas Excel (Matriz de risco, Convênios, Emendas, Recomendações). 2 anexos novos.
+- DP Público: 0 novos (já completo). Kit da Contabilidade: validação dada como resolvida por José.
+- Pendente com José: enviar os 6 PDFs pelo painel (Enviar PDF), conferir possível anexo duplicado na Contabilidade, publicar.
