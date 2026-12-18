@@ -24,7 +24,7 @@ const SECURITY_HEADERS = [
 const nextConfig = {
   poweredByHeader: false,
   images: { unoptimized: true },
-  serverExternalPackages: ['mysql2', 'bcryptjs', 'nodemailer'],
+  serverExternalPackages: ['mysql2', 'bcryptjs', 'nodemailer', '@napi-rs/canvas', 'pdfjs-dist'],
   async headers() {
     return [
       { source: '/:path*', headers: SECURITY_HEADERS },
