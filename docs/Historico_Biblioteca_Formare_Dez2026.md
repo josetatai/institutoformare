@@ -189,3 +189,9 @@ Complementa `Registro_de_Decisoes_Biblioteca_Formare.md` (decisões até 04/12) 
 - Controle Interno (id 24): + Pacote de 143 comandos (.docx) + 4 planilhas Excel (Matriz de risco, Convênios, Emendas, Recomendações). 2 anexos novos.
 - DP Público: 0 novos (já completo). Kit da Contabilidade: validação dada como resolvida por José.
 - Pendente com José: enviar os 6 PDFs pelo painel (Enviar PDF), conferir possível anexo duplicado na Contabilidade, publicar.
+
+## 18/12/2026 — Deploys 40–42: conversão de PDF no servidor
+- Teste de viabilidade (deploy 40/41) passou na hospedagem: @napi-rs/canvas + pdfjs renderizam e geram WebP. Rota temporária de teste removida.
+- Deploy 42: nova lib `converter-pdf` (páginas WebP 1240 px, PDF original para download, texto para o assistente, page_count; capa só se vazia). Ferramentas novas no conector: `converter_pdf` (slug + nome do .pdf enviado por TUS a public_html) e `status_conversao`. Também acessível por `/api/instalar` ({converterPdf} / {statusConversao}). Roda em segundo plano; nunca publica nem muda "Em breve".
+- Convertidos no servidor: Fiscal 265 págs (264 com texto), Gestor 229 (228), Sanção 236 (235), DP Público 182 (181), Contabilidade 207 (206), Controle Interno 227 (226). Páginas conferem com os PDFs. Pico de memória ~550 MB, ~1 min por livro.
+- Os 6 títulos continuam "Em breve" (published=1, coming_soon=1). Pendente com José: conferir no painel, desmarcar "Próximo lançamento" e ligar produto de compra quando quiser publicar.
