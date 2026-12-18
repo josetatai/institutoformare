@@ -26,6 +26,7 @@ export async function POST(req) {
     const { createCanvas } = await import('@napi-rs/canvas');
     out.etapas.push('canvas carregou');
     const pdfjs = await import('pdfjs-dist/legacy/build/pdf.mjs');
+    globalThis.pdfjsWorker = await import('pdfjs-dist/legacy/build/pdf.worker.mjs');
     out.etapas.push('pdfjs carregou');
     const pdf = await pdfjs.getDocument({ data: new Uint8Array(bytes), disableFontFace: true, useSystemFonts: false }).promise;
     const tams = [];
