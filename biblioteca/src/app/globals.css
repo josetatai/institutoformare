@@ -359,3 +359,13 @@ h2.sect small{font-family:var(--body);font-size:13px;color:var(--muted);font-wei
 @media(max-width:560px){.pwa-in{flex-direction:column;align-items:stretch;gap:10px}.pwa-act{justify-content:flex-end}}
 .keep{display:flex;align-items:center;gap:10px;margin:2px 0 16px;font-size:14px;color:#c3cad8;cursor:pointer}
 .keep input{width:18px;height:18px;accent-color:#1B72BE}
+
+/* Pergunte à Biblioteca */
+.pq-botao{padding:9px 16px;font-size:14px;white-space:nowrap}
+.pq-linha{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.pq-resp p{line-height:1.65}
+.pq-resp p:first-child{margin-top:0}
+.cit{color:var(--accent-strong);font-weight:600;white-space:nowrap}
+.pq-fontes{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+.pq-fontes summary{cursor:pointer;color:var(--muted);font-size:14px}
+.acct textarea{min-height:90px}

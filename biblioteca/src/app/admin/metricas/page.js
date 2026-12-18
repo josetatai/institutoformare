@@ -72,6 +72,18 @@ export default async function Metricas({ searchParams }) {
 
   const pequena = n(compradores?.c) < 100;
 
+  // Assistente "Pergunte à Biblioteca". Sem a tabela (antes da instalação), a seção some.
+  let assistente = null;
+  try {
+    assistente = await one(`SELECT COUNT(*) AS total, COUNT(DISTINCT usuario_id) AS pessoas,
+        SUM(status = 'ok') AS ok, SUM(status = 'sem_resultado') AS sem_resultado,
+        SUM(status = 'invalida_sem_citacao') AS invalida_sem_citacao, SUM(status = 'erro_api') AS erro_api,
+        SUM(feedback = 'util') AS util, SUM(feedback = 'naoutil') AS naoutil,
+        SUM(tokens_entrada) AS tokens_entrada, SUM(tokens_saida) AS tokens_saida
+      FROM perguntas_log WHERE criado_em >= ${P} AND (usuario_id IS NULL OR ${NOT_ADMIN.replace('user_id', 'usuario_id')})`);
+    if (!n(assistente?.total)) assistente = null;
+  } catch { /* sem a tabela */ }
+
   // App instalável (PWA). Se a tabela ainda não existir (antes da instalação do banco), a seção some em vez de quebrar a página.
   let pwa = null;
   try {
@@ -120,6 +132,21 @@ export default async function Metricas({ searchParams }) {
         <Kpi valor={pdfs} rotulo="PDFs baixados" />
         <Kpi valor={anexos} rotulo="Anexos baixados" />
       </div>
+
+      {assistente && (
+        <>
+          <h2>Pergunte à Biblioteca (últimos {dias} dias)</h2>
+          <div className="kpis">
+            <Kpi valor={n(assistente.total)} rotulo="Perguntas feitas" nota={`${n(assistente.pessoas)} pessoa(s) diferente(s)`} />
+            <Kpi valor={pct(assistente.ok, assistente.total)} rotulo="Responderam pelos livros" nota={`${n(assistente.ok)} com resposta e citação`} />
+            <Kpi valor={n(assistente.sem_resultado)} rotulo="Sem resposta nos livros dele" nota="assunto não está no que ele comprou" />
+            <Kpi valor={n(assistente.invalida_sem_citacao)} rotulo="Respostas descartadas" nota="sem citação válida; não foram mostradas" />
+            <Kpi valor={n(assistente.erro_api)} rotulo="Falhas técnicas" nota="não consumiram o limite do leitor" />
+            <Kpi valor={`${n(assistente.util)} / ${n(assistente.naoutil)}`} rotulo="Achou útil / não útil" nota="avaliação do próprio leitor" />
+          </div>
+          <p className="adm-help" style={{ marginTop: 10 }}>Tokens no período: {n(assistente.tokens_entrada)} de entrada e {n(assistente.tokens_saida)} de saída. O valor em reais fica no painel da Anthropic.</p>
+        </>
+      )}
 
       {pwa && (
         <>

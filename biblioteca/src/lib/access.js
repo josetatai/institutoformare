@@ -102,5 +102,33 @@ export async function canRead(userId, titleId) {
   return titleStatus(grants).status === 'ok';
 }
 
+/**
+ * Ids dos títulos que o usuário pode LER agora — a mesma regra de canRead(), em lista.
+ * Usado para filtrar no SQL o que o assistente pode consultar: o conteúdo de um livro
+ * não liberado nunca sai do banco.
+ */
+export async function readableTitleIds(userId) {
+  const u = (await q('SELECT is_admin, is_guest, guest_collections_json FROM users WHERE id = ?', [userId]))[0];
+  if (!u) return [];
+  if (u.is_admin) return (await q('SELECT id FROM titles WHERE published = 1')).map((t) => t.id);
+  if (u.is_guest) {
+    const cols = parse(u.guest_collections_json);
+    if (!cols.length) return [];
+    const marks = cols.map(() => '?').join(',');
+    return (await q(`SELECT id FROM titles WHERE published = 1 AND collection_id IN (${marks})`, cols)).map((t) => t.id);
+  }
+  const grants = await q('SELECT * FROM grants WHERE user_id = ?', [userId]);
+  if (!grants.length) return [];
+  const porTitulo = new Map();
+  for (const g of grants) {
+    if (!porTitulo.has(g.title_id)) porTitulo.set(g.title_id, []);
+    porTitulo.get(g.title_id).push(g);
+  }
+  const liberados = [...porTitulo.entries()].filter(([, gs]) => titleStatus(gs).status === 'ok').map(([id]) => id);
+  if (!liberados.length) return [];
+  const marks = liberados.map(() => '?').join(',');
+  return (await q(`SELECT id FROM titles WHERE published = 1 AND id IN (${marks})`, liberados)).map((t) => t.id);
+}
+
 /** Serializa datas para passar a componentes de cliente. */
 export const toClient = (items) => JSON.parse(JSON.stringify(items));

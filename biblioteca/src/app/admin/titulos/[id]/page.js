@@ -1,6 +1,6 @@
 import { notFound } from 'next/navigation';
 import { q, one } from '@/lib/db';
-import { ActionForm, CoverUpload, PdfUpload, AttachmentUpload } from '@/components/admin/AdminClient';
+import { ActionForm, CoverUpload, PdfUpload, TextoUpload, AttachmentUpload } from '@/components/admin/AdminClient';
 import { saveTitle, updateAttachment, deleteAttachment, notifyInterested } from '../../actions';
 
 const arr = (v) => (v == null ? [] : typeof v === 'string' ? JSON.parse(v) : v);
@@ -15,6 +15,7 @@ export default async function EditTitle({ params }) {
   const atts = await q('SELECT * FROM attachments WHERE title_id = ? ORDER BY sort, id', [t.id]);
   const ints = (await q('SELECT COUNT(*) AS total, SUM(notified_at IS NULL) AS pending FROM interests WHERE title_id = ?', [t.id]))[0] || {};
   const sold = await q('SELECT p.name, pt.release_days FROM product_titles pt JOIN products p ON p.id = pt.product_id WHERE pt.title_id = ?', [t.id]);
+  const idx = await one('SELECT COUNT(*) AS c FROM conteudo_paginas WHERE volume_id = ?', [t.id]).catch(() => null);
   return (
     <>
       <p><a href="/admin/titulos" className="adm-back">← Todos os títulos</a></p>
@@ -30,6 +31,8 @@ export default async function EditTitle({ params }) {
           <p>{t.page_count ? <>{t.page_count} páginas publicadas. <a href={`/ler/${t.slug}`} target="_blank">Abrir no leitor</a></> : 'Nenhum PDF enviado ainda.'}</p>
           <p className="adm-help" style={{ margin: '4px 0 10px' }}>{t.pdf_file ? 'PDF original guardado: o leitor pode baixar o PDF com marca d\'água (e-mail + código).' : 'PDF para download: ainda não enviado. Envie o PDF abaixo e ele também fica disponível para baixar.'}</p>
           <PdfUpload titleId={t.id} pageCount={t.page_count} hasCover={!!t.cover_path} />
+          <h2 style={{ marginTop: 24 }}>Texto para o assistente</h2>
+          <TextoUpload titleId={t.id} indexadas={Number(idx?.c) || 0} />
           <h2 style={{ marginTop: 24 }}>Interessados</h2>
           <p className="adm-help">{Number(ints.total) || 0} pessoa(s) pediram aviso no lançamento; {Number(ints.pending) || 0} ainda não foram avisadas. Para avisar: desmarque "Próximo lançamento", publique o título e use o botão.</p>
           {!t.coming_soon && !!t.published && Number(ints.pending) > 0 && (

@@ -287,3 +287,41 @@ CREATE TABLE IF NOT EXISTS pwa_events (
   INDEX idx_user_type (user_id, type),
   FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE SET NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Texto dos livros, página por página, para o assistente "Pergunte à Biblioteca".
+-- Preenchido no envio do PDF (o texto sai do próprio PDF, no navegador do administrador).
+CREATE TABLE IF NOT EXISTS conteudo_paginas (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  produto_id INT UNSIGNED NULL,          -- produto que vende o volume (informativo)
+  volume_id INT UNSIGNED NOT NULL,       -- titles.id: a mesma unidade de acesso do flipbook
+  pagina INT UNSIGNED NOT NULL,          -- mesma numeração do flipbook e do PDF
+  titulo_secao VARCHAR(255) NULL,
+  texto MEDIUMTEXT NOT NULL,
+  palavras_chave TEXT NULL,
+  origem VARCHAR(10) NOT NULL DEFAULT 'pdf',  -- pdf | manual | ocr
+  atualizado_em DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  UNIQUE KEY uq_volume_pagina (volume_id, pagina),
+  FULLTEXT KEY ft_conteudo (titulo_secao, texto, palavras_chave),
+  FOREIGN KEY (volume_id) REFERENCES titles(id) ON DELETE CASCADE,
+  FOREIGN KEY (produto_id) REFERENCES products(id) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Registro de cada pergunta feita ao assistente (sem IP e sem dados pessoais no que vai à IA)
+CREATE TABLE IF NOT EXISTS perguntas_log (
+  id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  usuario_id INT UNSIGNED NULL,
+  criado_em DATETIME NOT NULL,           -- sempre em UTC
+  pergunta TEXT NOT NULL,
+  termos_busca TEXT NULL,                -- JSON com os termos da chamada 1
+  produtos_consultados TEXT NULL,        -- JSON com os volumes que entraram na consulta
+  passagens_enviadas TEXT NULL,          -- JSON com volume+página de cada passagem
+  resposta MEDIUMTEXT NULL,
+  feedback VARCHAR(10) NULL,             -- util | naoutil | NULL
+  status VARCHAR(24) NOT NULL,           -- ok | sem_resultado | invalida_sem_citacao | erro_api | limite
+  tokens_entrada INT NULL,
+  tokens_saida INT NULL,
+  duracao_ms INT NULL,
+  INDEX idx_usuario_tempo (usuario_id, criado_em),
+  INDEX idx_status_tempo (status, criado_em),
+  FOREIGN KEY (usuario_id) REFERENCES users(id) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

@@ -203,7 +203,7 @@ export default function Library({ items, firstName, isAdmin, asCustomer, invite 
             <button className="avatar" aria-label="Minha conta" aria-expanded={menu} onClick={() => setMenu(!menu)}>
               <span className="nm">Olá, {firstName}</span><span className="ini">{firstName[0]?.toUpperCase()}</span>
             </button>
-            {menu && <div className="dd">{isAdmin && <a href="/admin">Painel administrativo</a>}{isAdmin && <a href={asCustomer ? '/' : '/?cliente=1'}>{asCustomer ? 'Voltar à visão de administrador' : 'Ver como cliente'}</a>}<a href="/conta">Minha conta</a><a href="/guia">Guia da Biblioteca</a><a href="/suporte">Fale conosco</a><a href="/sair">Sair</a></div>}
+            {menu && <div className="dd">{isAdmin && <a href="/admin">Painel administrativo</a>}{isAdmin && <a href={asCustomer ? '/' : '/?cliente=1'}>{asCustomer ? 'Voltar à visão de administrador' : 'Ver como cliente'}</a>}<a href="/pergunte">Pergunte à Biblioteca</a><a href="/conta">Minha conta</a><a href="/guia">Guia da Biblioteca</a><a href="/suporte">Fale conosco</a><a href="/sair">Sair</a></div>}
           </div>
         </div>
       </header>
@@ -250,6 +250,7 @@ export default function Library({ items, firstName, isAdmin, asCustomer, invite 
             <button key={k} role="tab" aria-selected={tab === k && !q} onClick={() => { setTab(k); setQuery(''); }}>{l}{k === 'meus' && <small>{mine.length}</small>}</button>
           ))}
           <div className="srch"><input id="busca" type="search" aria-label="Buscar na biblioteca" placeholder="Buscar por título ou assunto" value={query} onChange={(e) => setQuery(e.target.value)} /></div>
+          <a className="btn sec pq-botao" href="/pergunte">{I.info} Pergunte à Biblioteca</a>
         </div>
 
         {q ? (

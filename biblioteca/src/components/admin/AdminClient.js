@@ -47,6 +47,98 @@ export function CoverUpload({ titleId, cover }) {
   );
 }
 
+/**
+ * Texto de uma página do PDF, já em linhas, mais um palpite do título da seção
+ * (a linha de letra bem maior que as outras). Usado pelo assistente "Pergunte à Biblioteca".
+ */
+async function textoDaPagina(page) {
+  const tc = await page.getTextContent();
+  const linhas = new Map();
+  for (const it of tc.items || []) {
+    if (typeof it.str !== 'string' || !it.str.trim()) continue;
+    const y = Math.round(it.transform?.[5] ?? 0);
+    const altura = Math.abs(it.transform?.[3] ?? 0) || it.height || 0;
+    const chave = Math.round(y / 3); // itens da mesma linha variam alguns pontos
+    const l = linhas.get(chave) || { y, altura: 0, partes: [] };
+    l.partes.push(it.str);
+    l.altura = Math.max(l.altura, altura);
+    linhas.set(chave, l);
+  }
+  const ordenadas = [...linhas.values()]
+    .sort((a, b) => b.y - a.y)
+    .map((l) => ({ t: l.partes.join(' ').replace(/\s+/g, ' ').trim(), altura: l.altura }))
+    .filter((l) => l.t);
+  const alturas = ordenadas.map((l) => l.altura).filter(Boolean).sort((a, b) => a - b);
+  const mediana = alturas.length ? alturas[Math.floor(alturas.length / 2)] : 0;
+  const titulo = ordenadas.find((l) => mediana && l.altura > mediana * 1.35 && l.t.length >= 3 && l.t.length <= 90);
+  return { texto: ordenadas.map((l) => l.t).join('\n'), secao: titulo?.t || '' };
+}
+
+/** Manda o texto em lotes para o índice do assistente. Devolve quantas páginas tinham texto. */
+async function enviarTexto(titleId, paginas, total, aviso) {
+  let comTexto = 0;
+  for (let i = 0; i < paginas.length; i += 20) {
+    const lote = paginas.slice(i, i + 20).filter((p) => p.texto.trim());
+    comTexto += lote.length;
+    const ultimo = i + 20 >= paginas.length;
+    if (!lote.length && !ultimo) continue;
+    aviso?.(`Guardando o texto para o assistente… ${Math.min(i + 20, paginas.length)} de ${paginas.length}`);
+    const r = await fetch('/api/admin/indexar', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ titleId, paginas: lote, total: ultimo ? total : undefined }),
+    });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(j.error || 'falha ao guardar o texto');
+  }
+  return comTexto;
+}
+
+/** Lê só o texto de um PDF e indexa, sem mexer no flipbook (para livros já publicados). */
+export function TextoUpload({ titleId, indexadas }) {
+  const [msg, setMsg] = useState('');
+  const [busy, setBusy] = useState(false);
+  const router = useRouter();
+  const onChange = async (e) => {
+    const file = e.target.files?.[0]; if (!file) return;
+    setBusy(true);
+    try {
+      setMsg('Lendo o PDF…');
+      const pdfjs = await import('pdfjs-dist');
+      pdfjs.GlobalWorkerOptions.workerSrc = '/pdf.worker.min.mjs';
+      const doc = await pdfjs.getDocument({ data: await file.arrayBuffer() }).promise;
+      const total = doc.numPages;
+      const paginas = [];
+      for (let i = 1; i <= total; i++) {
+        setMsg(`Lendo o texto da página ${i} de ${total}…`);
+        const page = await doc.getPage(i);
+        const { texto, secao } = await textoDaPagina(page);
+        paginas.push({ pagina: i, texto, secao });
+        page.cleanup();
+      }
+      const comTexto = await enviarTexto(titleId, paginas, total, setMsg);
+      setMsg(comTexto
+        ? `Pronto: ${comTexto} de ${total} páginas com texto no índice do assistente.${comTexto < total ? ' As demais são imagem e ficaram de fora.' : ''}`
+        : 'Nenhuma página tinha texto: este PDF parece ser só imagem. O assistente não consegue indexar livro digitalizado.');
+      router.refresh();
+    } catch (err) {
+      setMsg(`Não foi possível indexar: ${err.message}`);
+    } finally { setBusy(false); e.target.value = ''; }
+  };
+  return (
+    <div>
+      <p className="adm-help" style={{ margin: '0 0 8px' }}>
+        {indexadas ? `${indexadas} página(s) no índice do assistente.` : 'Nenhuma página indexada: o assistente ainda não enxerga este livro.'}
+      </p>
+      <label className={`btn sec ${busy ? 'disabled' : ''}`} style={{ cursor: busy ? 'default' : 'pointer' }}>
+        {indexadas ? 'Reindexar o texto (enviar PDF)' : 'Indexar o texto (enviar PDF)'}
+        <input type="file" accept="application/pdf" hidden disabled={busy} onChange={onChange} />
+      </label>
+      <p className="adm-help">Lê só o texto do PDF, sem refazer o flipbook. Use nos livros que já estão publicados. Quando você envia um PDF novo acima, a indexação já acontece junto.</p>
+      {msg && <p className="adm-help" role="status">{msg}</p>}
+    </div>
+  );
+}
+
 /** Converte o PDF em páginas WebP no navegador e envia uma a uma. */
 export function PdfUpload({ titleId, pageCount, hasCover }) {
   const [msg, setMsg] = useState('');
@@ -63,9 +155,12 @@ export function PdfUpload({ titleId, pageCount, hasCover }) {
       pdfjs.GlobalWorkerOptions.workerSrc = '/pdf.worker.min.mjs';
       const doc = await pdfjs.getDocument({ data: await file.arrayBuffer() }).promise;
       const total = doc.numPages;
+      const textos = [];
       for (let i = 1; i <= total; i++) {
         setMsg(`Convertendo e enviando página ${i} de ${total}…`);
         const page = await doc.getPage(i);
+        // o texto da página vai para o índice do assistente, com o mesmo número de página
+        try { const { texto, secao } = await textoDaPagina(page); textos.push({ pagina: i, texto, secao }); } catch { /* página sem texto */ }
         const vp1 = page.getViewport({ scale: 1 });
         const vp = page.getViewport({ scale: 1240 / vp1.width });
         const canvas = document.createElement('canvas');
@@ -99,6 +194,12 @@ export function PdfUpload({ titleId, pageCount, hasCover }) {
         setMsg(`Pronto: ${j.pages} páginas no flipbook e PDF para download guardado.`);
       } catch (err) {
         setMsg(`Flipbook publicado (${j.pages} páginas), mas o PDF para download não foi guardado: ${err.message}. Envie o PDF de novo.`);
+      }
+      try {
+        const comTexto = await enviarTexto(titleId, textos, total, setMsg);
+        setMsg((m) => `${m} Texto para o assistente: ${comTexto} de ${total} páginas${comTexto < total ? ' (as demais são imagem)' : ''}.`);
+      } catch (err) {
+        setMsg((m) => `${m} O texto para o assistente não foi guardado: ${err.message}.`);
       }
       router.refresh();
     } catch (err) {
