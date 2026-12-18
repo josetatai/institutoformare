@@ -19,6 +19,7 @@ import { aplicarTrilhaPregoeiroEmBreve } from '@/lib/catalogo-trilha-pregoeiro-e
 import { aplicarTrilhaContratosAnexos, aplicarGestaoPublicaAnexos } from '@/lib/catalogo-trilha-contratos-anexos';
 import { aplicarServidor40Conteudo } from '@/lib/catalogo-servidor40-conteudo';
 import { applyEvent } from '@/lib/grants';
+import { iniciarConversao, statusConversao } from '@/lib/converter-pdf';
 
 export const dynamic = 'force-dynamic';
 
@@ -34,8 +35,11 @@ export async function POST(req) {
   if (!token || got.length !== token.length || !crypto.timingSafeEqual(Buffer.from(got), Buffer.from(token))) {
     return Response.json({ error: 'não autorizado' }, { status: 403 });
   }
+  const body0 = await req.clone().json().catch(() => ({}));
   const { adminEmail, adminName, extract, ocultarTodos, catalogo, publicar, autoRelease, testEvent, deleteTestUserEmail, versao } = await req.json().catch(() => ({}));
   const log = [];
+  if (body0?.converterPdf) { const r = await iniciarConversao(body0.converterPdf.slug, body0.converterPdf.arquivo); return Response.json(r.body, { status: r.status }); }
+  if (body0?.statusConversao) return Response.json(await statusConversao(body0.statusConversao));
   // Arquivos (livros, capas, anexos) enviados como .tar.gz para public_html: extrai para STORAGE_DIR e apaga o pacote.
   if (extract) {
     if (!/^[\w.-]+\.tar\.gz$/.test(extract)) return Response.json({ error: 'nome de pacote inválido' }, { status: 400 });
