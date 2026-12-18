@@ -138,3 +138,4 @@ Complementa `Registro_de_Decisoes_Biblioteca_Formare.md` (decisões até 04/12) 
 ### 18/12/2026 — Ícones do app trocados pelo símbolo em alta resolução — deploy 32
 - José enviou o símbolo (celular com livro e folhas, versão do logo Formare Play; só o símbolo foi usado, sem o texto). Ícones 192/512/maskable/apple-touch, `icon.png` e `favicon.ico` refeitos a partir dele, sobre fundo branco.
 - Cache do service worker subiu para "formare-shell-v2" para os aparelhos que já tinham o ícone antigo trocarem.
+- Publicado (build 01a2896c) e conferido ao vivo.
