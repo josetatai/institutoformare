@@ -104,7 +104,7 @@ export function TextoUpload({ titleId, indexadas }) {
     try {
       setMsg('Lendo o PDF…');
       const pdfjs = await import('pdfjs-dist');
-      pdfjs.GlobalWorkerOptions.workerSrc = '/pdf.worker.min.mjs';
+      pdfjs.GlobalWorkerOptions.workerSrc = '/pdf.worker.min.js';
       const doc = await pdfjs.getDocument({ data: await file.arrayBuffer() }).promise;
       const total = doc.numPages;
       const paginas = [];
@@ -152,7 +152,7 @@ export function PdfUpload({ titleId, pageCount, hasCover }) {
     try {
       setMsg('Lendo o PDF…');
       const pdfjs = await import('pdfjs-dist');
-      pdfjs.GlobalWorkerOptions.workerSrc = '/pdf.worker.min.mjs';
+      pdfjs.GlobalWorkerOptions.workerSrc = '/pdf.worker.min.js';
       const doc = await pdfjs.getDocument({ data: await file.arrayBuffer() }).promise;
       const total = doc.numPages;
       const textos = [];
