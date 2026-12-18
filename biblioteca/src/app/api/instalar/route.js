@@ -74,6 +74,9 @@ export async function POST(req) {
       ['users', 'cpf', 'VARCHAR(14) NULL'],
       ['users', 'address', 'VARCHAR(255) NULL'],
       ['users', 'guest_collections_json', 'JSON NULL'],
+      ['sessions', 'persistent', 'TINYINT(1) NOT NULL DEFAULT 0'],
+      ['sessions', 'last_used_at', 'DATETIME NULL'],
+      ['sessions', 'user_agent', 'VARCHAR(255) NULL'],
     ]) {
       const [[has]] = await db.query('SELECT COUNT(*) AS n FROM information_schema.columns WHERE table_schema = DATABASE() AND table_name = ? AND column_name = ?', [table, col]);
       if (!has.n) { await db.query(`ALTER TABLE ${table} ADD COLUMN ${col} ${ddl}`); log.push(`coluna ${table}.${col} criada`); }

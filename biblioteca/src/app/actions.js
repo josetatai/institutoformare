@@ -2,7 +2,7 @@
 import { redirect } from 'next/navigation';
 import { revalidatePath } from 'next/cache';
 import { q, one, tx } from '@/lib/db';
-import { createSession, destroySession, checkPassword, hashPassword, currentUser } from '@/lib/auth';
+import { createSession, destroySession, destroyAllSessions, renewSessionsAfterPasswordChange, checkPassword, hashPassword, currentUser } from '@/lib/auth';
 import { sha256, randomToken } from '@/lib/crypto';
 import { sendPasswordReset, sendTicketToSupport } from '@/lib/mail';
 import { REASONS } from '@/lib/tickets';
@@ -14,18 +14,19 @@ const TOO_MANY = 'Muitas tentativas seguidas. Aguarde alguns minutos e tente de 
 export async function loginAction(_prev, form) {
   const email = String(form.get('email') || '').trim().toLowerCase();
   const password = String(form.get('password') || '');
+  const manter = form.get('manter') === 'on'; // "Manter conectado neste aparelho"
   const ip = await clientIp();
   if (rateLimited(`login:${ip}`, { limit: 20, windowMs: 10 * 60_000 }) || (email && rateLimited(`login:${email}`, { limit: 8, windowMs: 10 * 60_000 }))) {
-    return { email, error: TOO_MANY };
+    return { email, manter, error: TOO_MANY };
   }
   const user = email && (await one('SELECT id, password_hash, must_change_password FROM users WHERE email = ?', [email]));
   // copiar a senha do e-mail pode trazer espaço/caractere invisível nas pontas: tenta como veio e limpa
   const limpa = password.replace(/^[\s\u200B-\u200D\uFEFF\u00A0]+|[\s\u200B-\u200D\uFEFF\u00A0]+$/g, '');
   const ok = user && ((await checkPassword(password, user.password_hash)) || (limpa !== password && (await checkPassword(limpa, user.password_hash))));
   if (!ok) {
-    return { email, error: 'E-mail ou senha não conferem. Confira a senha do e-mail de boas-vindas ou use "Esqueci minha senha".' };
+    return { email, manter, error: 'E-mail ou senha não conferem. Confira a senha do e-mail de boas-vindas ou use "Esqueci minha senha".' };
   }
-  await createSession(user.id);
+  await createSession(user.id, { persistent: manter });
   redirect(user.must_change_password ? '/primeiro-acesso' : '/');
 }
 
@@ -36,6 +37,7 @@ export async function setPasswordAction(_prev, form) {
   if (a.length < MIN) return { error: `A senha precisa ter pelo menos ${MIN} caracteres.` };
   if (a !== b) return { error: 'As duas senhas não são iguais.' };
   await q('UPDATE users SET password_hash = ?, must_change_password = 0 WHERE id = ?', [await hashPassword(a), user.id]);
+  await renewSessionsAfterPasswordChange(user); // a senha mudou: sessões de outros aparelhos deixam de valer
   redirect('/');
 }
 
@@ -48,7 +50,8 @@ export async function changePasswordAction(_prev, form) {
   if (a.length < MIN) return { error: `A nova senha precisa ter pelo menos ${MIN} caracteres.` };
   if (a !== b) return { error: 'As duas senhas novas não são iguais.' };
   await q('UPDATE users SET password_hash = ? WHERE id = ?', [await hashPassword(a), user.id]);
-  return { ok: 'Senha alterada.' };
+  await renewSessionsAfterPasswordChange(user); // a senha mudou: sessões de outros aparelhos deixam de valer
+  return { ok: 'Senha alterada. Os outros aparelhos conectados foram desconectados.' };
 }
 
 export async function forgotAction(_prev, form) {
@@ -146,5 +149,11 @@ export async function signupGuestAction(_prev, form) {
 
 export async function logoutAction() {
   await destroySession();
+  redirect('/entrar');
+}
+
+export async function logoutAllAction() {
+  const user = await currentUser();
+  if (user) await destroyAllSessions(user.id);
   redirect('/entrar');
 }

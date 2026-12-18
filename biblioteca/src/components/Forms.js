@@ -20,6 +20,7 @@ export function LoginForm() {
       <div className="hint">Primeiro acesso? A senha provisória de 8 caracteres está no e-mail de boas-vindas.</div>
       <div className="fld"><label htmlFor="email">E-mail da compra</label><input id="email" name="email" type="email" autoComplete="email" required defaultValue={state?.email || ''} key={state?.email || 'e'} /></div>
       <div className="fld"><label htmlFor="password">Senha</label><input id="password" name="password" type="password" autoComplete="current-password" required /></div>
+      <label className="keep"><input type="checkbox" name="manter" key={state ? 'm' + Number(!!state.manter) : 'm'} defaultChecked={state ? !!state.manter : true} /> Manter conectado neste aparelho</label>
       <Submit pending={pending}>Entrar</Submit>
       <a className="lk" href="/esqueci-senha">Esqueci minha senha</a>
     </form>

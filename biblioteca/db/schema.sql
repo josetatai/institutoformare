@@ -36,6 +36,9 @@ CREATE TABLE IF NOT EXISTS sessions (
   user_id INT UNSIGNED NOT NULL,
   expires_at DATETIME NOT NULL,
   created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  persistent TINYINT(1) NOT NULL DEFAULT 0,  -- 1 = "manter conectado neste aparelho" (90 dias, renova a cada uso)
+  last_used_at DATETIME NULL,                -- UTC
+  user_agent VARCHAR(255) NULL,
   INDEX (user_id),
   FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
@@ -271,4 +274,16 @@ CREATE TABLE IF NOT EXISTS events (
   INDEX idx_user_time (user_id, created_at),
   INDEX idx_title_type (title_id, type),
   FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- App instalável (PWA): instalações aceitas/recusadas e acessos pelo ícone (sem IP nem user agent)
+CREATE TABLE IF NOT EXISTS pwa_events (
+  id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  user_id INT UNSIGNED NULL,
+  type VARCHAR(20) NOT NULL,             -- instalou | recusou | dispensou | abriu | abriu_sem_login
+  platform VARCHAR(10) NULL,             -- android | ios | outro
+  created_at DATETIME NOT NULL,          -- sempre em UTC
+  INDEX idx_type_time (type, created_at),
+  INDEX idx_user_type (user_id, type),
+  FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE SET NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

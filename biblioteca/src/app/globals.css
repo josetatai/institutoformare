@@ -341,3 +341,21 @@ h2.sect small{font-family:var(--body);font-size:13px;color:var(--muted);font-wei
 .recado-text{margin-top:14px;font-size:15px;line-height:1.5;white-space:pre-wrap}
 .recado-close{position:absolute;top:-14px;right:-14px;width:32px;height:32px;border-radius:50%;background:var(--surface);border:1px solid var(--line);font-size:20px;line-height:1;display:flex;align-items:center;justify-content:center}
 .recado-close:hover{background:var(--surface2)}
+
+/* convite para instalar o app (PWA): faixa discreta no topo da estante, fora do fluxo dos livros */
+.pwa-invite{background:var(--surface);border-bottom:1px solid var(--line);border-left:4px solid #1B72BE;position:relative}
+.pwa-invite::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:linear-gradient(90deg,#1B72BE 0 34%,#4BAE33 34% 67%,#F5A623 67% 100%)}
+.pwa-in{display:flex;align-items:center;gap:16px;padding-block:12px;max-width:980px;margin:0 auto}
+.pwa-txt{flex:1;display:flex;flex-direction:column;gap:3px;font-size:14px;color:var(--muted)}
+.pwa-txt>b{color:var(--fg);font-size:15px}
+.pwa-act{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.pwa-act .btn.buy{background:#1B72BE;padding:9px 18px}
+.pwa-x{color:var(--muted);font-size:14px;padding:8px 10px;border-radius:8px}
+.pwa-x:hover{background:rgba(255,255,255,.08);color:var(--fg)}
+.pwa-steps{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:8px;color:var(--fg)}
+.pwa-steps li{display:flex;align-items:center;gap:10px}
+.pwa-ico{color:#F5A623;flex-shrink:0}
+.pwa-ok{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:6px;background:#4BAE33;color:#fff;font-size:11px;flex-shrink:0}
+@media(max-width:560px){.pwa-in{flex-direction:column;align-items:stretch;gap:10px}.pwa-act{justify-content:flex-end}}
+.keep{display:flex;align-items:center;gap:10px;margin:2px 0 16px;font-size:14px;color:#c3cad8;cursor:pointer}
+.keep input{width:18px;height:18px;accent-color:#1B72BE}

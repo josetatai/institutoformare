@@ -2,6 +2,7 @@ import { requireUser } from '@/lib/auth';
 import { catalogFor } from '@/lib/access';
 import { br } from '@/lib/dates';
 import { ChangePasswordForm } from '@/components/Forms';
+import { logoutAllAction } from '@/app/actions';
 import Footer from '@/components/Footer';
 
 export const dynamic = 'force-dynamic';
@@ -32,6 +33,11 @@ export default async function Conta() {
         <p className="adm-help">Os PDFs baixados desta biblioteca são marcados com o seu e-mail e um código de licença, para proteger o conteúdo contra cópia e compartilhamento.</p>
         <h2 style={{ fontFamily: 'var(--display)', fontSize: 19 }}>Trocar senha</h2>
         <div className="box"><ChangePasswordForm /></div>
+        <h2 style={{ fontFamily: 'var(--display)', fontSize: 19 }}>Aparelhos conectados</h2>
+        <div className="box">
+          <p style={{ marginTop: 0 }}>Se você marcou "Manter conectado neste aparelho", a biblioteca abre direto, sem pedir senha. Perdeu o celular ou entrou num aparelho de outra pessoa? Saia de todos de uma vez.</p>
+          <form action={logoutAllAction}><button className="btn sec" type="submit">Sair de todos os aparelhos</button></form>
+        </div>
       </main>
       <Footer />
     </>

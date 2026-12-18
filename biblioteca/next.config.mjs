@@ -26,7 +26,12 @@ const nextConfig = {
   images: { unoptimized: true },
   serverExternalPackages: ['mysql2', 'bcryptjs', 'nodemailer'],
   async headers() {
-    return [{ source: '/:path*', headers: SECURITY_HEADERS }];
+    return [
+      { source: '/:path*', headers: SECURITY_HEADERS },
+      // o navegador confere o service worker e o manifesto a cada visita: nada de cache velho
+      { source: '/service-worker.js', headers: [{ key: 'Cache-Control', value: 'no-cache, max-age=0' }, { key: 'Content-Type', value: 'text/javascript; charset=utf-8' }] },
+      { source: '/manifest.json', headers: [{ key: 'Content-Type', value: 'application/manifest+json; charset=utf-8' }, { key: 'Cache-Control', value: 'public, max-age=0, must-revalidate' }] },
+    ];
   },
 };
 export default nextConfig;

@@ -72,6 +72,16 @@ export default async function Metricas({ searchParams }) {
 
   const pequena = n(compradores?.c) < 100;
 
+  // App instalável (PWA). Se a tabela ainda não existir (antes da instalação do banco), a seção some em vez de quebrar a página.
+  let pwa = null;
+  try {
+    const rows = await q(`SELECT type, COUNT(*) AS total, COUNT(DISTINCT user_id) AS pessoas FROM pwa_events
+                           WHERE created_at >= ${P} AND (user_id IS NULL OR user_id IN (SELECT id FROM users WHERE is_admin = 0)) GROUP BY type`);
+    const by = Object.fromEntries(rows.map((r) => [r.type, r]));
+    const inst = await one(`SELECT COUNT(DISTINCT user_id) AS c FROM pwa_events WHERE type IN ('instalou', 'abriu') AND ${NOT_ADMIN}`);
+    pwa = { by, instalaram: n(inst?.c) };
+  } catch { /* sem a tabela */ }
+
   return (
     <>
       <h1>Métricas</h1>
@@ -110,6 +120,21 @@ export default async function Metricas({ searchParams }) {
         <Kpi valor={pdfs} rotulo="PDFs baixados" />
         <Kpi valor={anexos} rotulo="Anexos baixados" />
       </div>
+
+      {pwa && (
+        <>
+          <h2>App no celular (últimos {dias} dias)</h2>
+          <div className="kpis">
+            <Kpi valor={pwa.instalaram} rotulo="Compradores com o app instalado" nota={`${pct(pwa.instalaram, compradores?.c)} dos ${n(compradores?.c)} compradores, desde o início`} />
+            <Kpi valor={n(pwa.by.abriu?.total)} rotulo="Acessos pelo ícone" nota={`${n(pwa.by.abriu?.pessoas)} pessoa(s) diferente(s)`} />
+            <Kpi valor={n(pwa.by.instalou?.total)} rotulo="Instalações aceitas" nota="pelo botão Instalar (Android)" />
+            <Kpi valor={n(pwa.by.recusou?.total)} rotulo="Instalações recusadas" nota="fecharam a janela do sistema" />
+            <Kpi valor={n(pwa.by.dispensou?.total)} rotulo="Avisos dispensados" nota="clicaram em Agora não / Entendi" />
+            <Kpi valor={n(pwa.by.abriu_sem_login?.total)} rotulo="Ícone que caiu no login" nota="a sessão não estava mais ativa" />
+          </div>
+          <p className="adm-help" style={{ marginTop: 10 }}>Quem instalou é contado quando aceita o convite (Android) ou quando abre o app pelo ícone pela primeira vez (iPhone, que não avisa a instalação). Os acessos pelo ícone contam uma vez a cada 10 minutos por pessoa.</p>
+        </>
+      )}
 
       <h2>Por título (últimos {dias} dias)</h2>
       <div className="adm-table">

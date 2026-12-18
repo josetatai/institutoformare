@@ -140,7 +140,7 @@ function Detail({ t, onClose, onBuy, onInterest }) {
 
 const norm = (v) => String(v || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 
-export default function Library({ items, firstName, isAdmin, asCustomer }) {
+export default function Library({ items, firstName, isAdmin, asCustomer, invite = null }) {
   const [list, setList] = useState(items);
   const [openId, setOpenId] = useState(null);
   const [toast, setToast] = useState('');
@@ -207,6 +207,7 @@ export default function Library({ items, firstName, isAdmin, asCustomer }) {
           </div>
         </div>
       </header>
+      {invite}
 
       <section className="wrap" style={{ paddingTop: 24 }}>
         <div style={{ maxWidth: 820, margin: '0 auto' }}>
