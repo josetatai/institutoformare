@@ -4,7 +4,7 @@
  * O CONTEÚDO PAGO NUNCA FICA NO APARELHO: só o "casco" do app (CSS, JS, logo, ícones) é guardado.
  * Qualquer coisa que não esteja na lista de permissão abaixo vai direto para a rede, sem passar por cache.
  */
-const CACHE = 'formare-shell-v1';
+const CACHE = 'formare-shell-v2';
 const OFFLINE_URL = '/offline.html';
 const MAX_ENTRIES = 80; // teto do cache de arquivos do app (os nomes mudam a cada versão do site)
 

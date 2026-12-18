@@ -134,3 +134,7 @@ Complementa `Registro_de_Decisoes_Biblioteca_Formare.md` (decisões até 04/12) 
 - Métricas: tabela `pwa_events` (instalou, recusou, dispensou, abriu, abriu_sem_login; plataforma sem IP nem user agent) e bloco "App no celular" em Admin > Métricas. Colunas novas em `sessions` criadas pela instalação do banco (`/api/instalar`).
 - Removido o `apple-icon.png` automático do Next (a tag apple-touch-icon agora é explícita, apontando para `/icons/apple-touch-icon.png`, mesmo desenho).
 - Não tocados: checkout, liberação de produto, leitor de flipbook, cadeado dos volumes, e-mail de acesso. Testado localmente com MariaDB (login com e sem "manter", renovação, troca de senha, sair de todos, convite Android/iOS, service worker).
+
+### 18/12/2026 — Ícones do app trocados pelo símbolo em alta resolução — deploy 32
+- José enviou o símbolo (celular com livro e folhas, versão do logo Formare Play; só o símbolo foi usado, sem o texto). Ícones 192/512/maskable/apple-touch, `icon.png` e `favicon.ico` refeitos a partir dele, sobre fundo branco.
+- Cache do service worker subiu para "formare-shell-v2" para os aparelhos que já tinham o ícone antigo trocarem.
