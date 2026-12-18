@@ -119,7 +119,8 @@ export async function POST(req) {
       const v = /^\d{8}$/.test(String(versao || '')) ? String(versao) : '20261214';
       const slugs = ['gestao-ia-vol1-dp-publico', 'gestao-ia-vol2-contabilidade', 'gestao-ia-vol3-controle-interno',
         'contratos-vol1-fiscal-sem-medo', 'contratos-vol2-gestor-sem-medo', 'contratos-vol3-sancao-sem-medo',
-        'pregoeiro-vol1-edital-sem-medo', 'pregoeiro-vol2-sessao-sem-medo', 'pregoeiro-vol3-recurso-sem-medo'];
+        'pregoeiro-vol1-edital-sem-medo', 'pregoeiro-vol2-sessao-sem-medo', 'pregoeiro-vol3-recurso-sem-medo',
+        'trilha-vol1-fase-preparatoria', 'trilha-vol2-contratacao-direta', 'trilha-vol3-adesao-ata'];
       for (const s of slugs) {
         await db.execute('UPDATE titles SET cover_path = ? WHERE slug = ?', [`/api/capas/${s}.webp?v=${v}`, s]);
         log.push(`${s}: capa com versão nova`);
