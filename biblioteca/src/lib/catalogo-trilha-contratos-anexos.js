@@ -97,6 +97,8 @@ const TITULOS_GESTAO = {
       ['Planilha: calendário fiscal e de prestação de contas', 'Planilha-Contabilidade-Calendario-fiscal-e-de-prestacao-de-contas.xlsx'],
       ['Checklist do encerramento do exercício', 'Checklist-Contabilidade-Encerramento-do-exercicio.docx'],
       ['Guia da Transição de Mandato 2028', 'Guia-da-Transicao-de-Mandato-2028.pdf'],
+      ['Pacote de 135 Comandos de IA (Contabilidade e Patrimônio Público)', 'Pacote-de-Comandos-Contabilidade-e-Patrimonio.docx'],
+      ['5 Planilhas Excel (depreciação, conciliação patrimônio x contabilidade, estoque, frota, mínimos de saúde e educação)', 'Planilhas-Excel-Contabilidade-e-Patrimonio.zip'],
     ],
   },
   'gestao-ia-vol3-controle-interno': {
@@ -107,6 +109,8 @@ const TITULOS_GESTAO = {
       ['Planilha: amostra reproduzível', 'Planilha-Controle-Interno-Amostra-reproduzivel.xlsx'],
       ['Checklist da execução do convênio', 'Checklist-Controle-Interno-Execucao-do-convenio.docx'],
       ['Guia das transferências e convênios no ano eleitoral de 2028', 'Guia-das-transferencias-e-convenios-no-ano-eleitoral-de-2028.pdf'],
+      ['Pacote de 143 Comandos de IA (Controle Interno, Convênios e Emendas)', 'Pacote-de-Comandos-Controle-Interno.docx'],
+      ['4 Planilhas Excel (matriz de risco, convênios, emendas, recomendações)', 'Planilhas-Excel-Controle-Interno.zip'],
     ],
   },
 };
