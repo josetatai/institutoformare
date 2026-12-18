@@ -17,7 +17,7 @@ const MIME = {
 
 const BIB = 'Biblioteca de Anexos: 8 modelos + 3 planilhas';
 
-const TITULOS = {
+const TITULOS_CONTRATOS = {
   'contratos-vol1-fiscal-sem-medo': {
     inc: ['Kit de 18 Modelos editáveis', 'Pacote de 126 Comandos de IA', BIB],
     anexos: [
@@ -45,7 +45,7 @@ const TITULOS = {
   },
 };
 
-export async function aplicarTrilhaContratosAnexos(db) {
+async function aplicar(db, TITULOS) {
   const log = [];
   for (const [slug, cfg] of Object.entries(TITULOS)) {
     const [[t]] = await db.execute('SELECT id FROM titles WHERE slug = ?', [slug]);
@@ -68,3 +68,46 @@ export async function aplicarTrilhaContratosAnexos(db) {
   }
   return log;
 }
+
+export const aplicarTrilhaContratosAnexos = (db) => aplicar(db, TITULOS_CONTRATOS);
+
+/*
+ * Bônus da Coleção "Gestão Pública na Era da IA" (DP Público, Contabilidade e Patrimônio, Controle Interno).
+ * Falta, a pedido de José (18/12/2026): Pacote de Comandos e parte das planilhas de Contabilidade e Controle Interno
+ * ainda não foram recebidos; entram quando ele mandar os arquivos.
+ */
+const GLOS = ['Glossário', 'Fontes citadas', 'Mapa'];
+const TITULOS_GESTAO = {
+  'gestao-ia-vol1-dp-publico': {
+    inc: [...GLOS, 'Kit de 9 Modelos editáveis em Word', '4 Planilhas Excel', 'Pacote de 88 Comandos de IA', 'Biblioteca de 108 Prompts', 'Checklists do DP', 'Guia de Pessoal na Transição de Mandato 2028'],
+    anexos: [
+      ['Kit de 9 Modelos editáveis em Word (DP Público)', 'Kit-de-Modelos-DP-Publico.zip'],
+      ['4 Planilhas Excel do DP (calendário, férias e licenças, despesa com pessoal e LRF, calculadora de verbas)', 'Planilhas-Excel-DP-Publico.zip'],
+      ['Pacote de 88 Comandos de IA (DP Público)', 'Pacote-de-Comandos-DP-Publico.docx'],
+      ['Biblioteca de 108 Prompts (DP Público)', 'Biblioteca-de-Prompts-DP-Publico.docx'],
+      ['Checklists do DP', 'Checklists-do-DP.docx'],
+      ['Guia de Pessoal na Transição de Mandato 2028', 'Guia-de-Pessoal-na-Transicao-de-Mandato-2028.pdf'],
+    ],
+  },
+  'gestao-ia-vol2-contabilidade': {
+    inc: [...GLOS, 'Kit de 13 Modelos editáveis em Word', '6 Planilhas Excel', 'Pacote de 135 Comandos de IA', 'Biblioteca de 182 Prompts', 'Checklist do encerramento do exercício', 'Guia da Transição 2028'],
+    anexos: [
+      ['Kit de 13 Modelos editáveis em Word (Contabilidade e Patrimônio Público)', 'Kit-de-Modelos-Contabilidade-e-Patrimonio.zip'],
+      ['Biblioteca de 182 Prompts (Contabilidade e Patrimônio Público)', 'Biblioteca-de-Prompts-Contabilidade-e-Patrimonio.docx'],
+      ['Planilha: calendário fiscal e de prestação de contas', 'Planilha-Contabilidade-Calendario-fiscal-e-de-prestacao-de-contas.xlsx'],
+      ['Checklist do encerramento do exercício', 'Checklist-Contabilidade-Encerramento-do-exercicio.docx'],
+      ['Guia da Transição de Mandato 2028', 'Guia-da-Transicao-de-Mandato-2028.pdf'],
+    ],
+  },
+  'gestao-ia-vol3-controle-interno': {
+    inc: [...GLOS, 'Kit de 13 Modelos editáveis em Word', '5 Planilhas Excel', 'Pacote de 143 Comandos de IA', 'Biblioteca de 182 Prompts', 'Checklist da execução do convênio', 'Guia das transferências e convênios no ano eleitoral de 2028'],
+    anexos: [
+      ['Kit de 13 Modelos editáveis em Word (Controle Interno, Convênios e Emendas)', 'Kit-de-Modelos-Controle-Interno.zip'],
+      ['Biblioteca de 182 Prompts (Controle Interno, Convênios e Emendas)', 'Biblioteca-de-Prompts-Controle-Interno.docx'],
+      ['Planilha: amostra reproduzível', 'Planilha-Controle-Interno-Amostra-reproduzivel.xlsx'],
+      ['Checklist da execução do convênio', 'Checklist-Controle-Interno-Execucao-do-convenio.docx'],
+      ['Guia das transferências e convênios no ano eleitoral de 2028', 'Guia-das-transferencias-e-convenios-no-ano-eleitoral-de-2028.pdf'],
+    ],
+  },
+};
+export const aplicarGestaoPublicaAnexos = (db) => aplicar(db, TITULOS_GESTAO);

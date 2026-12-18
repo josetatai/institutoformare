@@ -16,7 +16,7 @@ import { aplicarContratacaoCartilhasAvulsas } from '@/lib/catalogo-contratacao-c
 import { aplicarGestaoPublicaEmBreve } from '@/lib/catalogo-gestao-publica-em-breve';
 import { aplicarTrilhaContratosEmBreve } from '@/lib/catalogo-trilha-contratos-em-breve';
 import { aplicarTrilhaPregoeiroEmBreve } from '@/lib/catalogo-trilha-pregoeiro-em-breve';
-import { aplicarTrilhaContratosAnexos } from '@/lib/catalogo-trilha-contratos-anexos';
+import { aplicarTrilhaContratosAnexos, aplicarGestaoPublicaAnexos } from '@/lib/catalogo-trilha-contratos-anexos';
 import { aplicarServidor40Conteudo } from '@/lib/catalogo-servidor40-conteudo';
 import { applyEvent } from '@/lib/grants';
 
@@ -115,6 +115,7 @@ export async function POST(req) {
     if (catalogo === 'gestao-publica-em-breve') log.push(...(await aplicarGestaoPublicaEmBreve(db)));
     if (catalogo === 'trilha-contratos-em-breve') log.push(...(await aplicarTrilhaContratosEmBreve(db)));
     if (catalogo === 'trilha-pregoeiro-em-breve') log.push(...(await aplicarTrilhaPregoeiroEmBreve(db)));
+    if (catalogo === 'gestao-publica-anexos') log.push(...(await aplicarGestaoPublicaAnexos(db)));
     if (catalogo === 'trilha-contratos-anexos') log.push(...(await aplicarTrilhaContratosAnexos(db)));
     if (catalogo === 'capas-versao') {
       // Capa trocada: muda a versão na URL para o navegador e o CDN buscarem a imagem nova.
