@@ -162,3 +162,8 @@ Complementa `Registro_de_Decisoes_Biblioteca_Formare.md` (decisões até 04/12) 
 - Lição: teste local com `next start` serve `.mjs` com o tipo certo e não pega esse problema; arquivo estático novo em `public/` deve ser conferido com `curl -I` em produção.
 - Primeiro livro indexado: DP Público (título 22), 181 de 182 páginas com texto; a página restante é imagem.
 - Pendente: José testar uma pergunta de verdade e conferir a página citada no PDF; indexar os demais livros; avaliar o custo real pelo bloco do assistente em Admin > Métricas e pelo painel da Anthropic.
+
+### 18/12/2026 — Deploy 36: capas novas da Trilha Licitações
+- Conferência a pedido de José: nomes, ordem, coleção e páginas (262/231/228) da Trilha Licitações estavam certos; só a capa era a antiga ("VOLUME 1/2/3", ícone igual nos três). Os PDFs "capa nova" trazem a arte nova (preta e amarela, sem "Volume N").
+- Capas novas tiradas da página 1 dos 3 PDFs (WebP 1055 px), enviadas em pacote .tar.gz para `capas/` do armazenamento e `capas-versao` (20261218) estendido aos 3 slugs `trilha-vol1-fase-preparatoria`, `trilha-vol2-contratacao-direta`, `trilha-vol3-adesao-ata`. Conferido em produção: arquivos idênticos aos gerados.
+- Pendente: não foi possível conferir (exige login) se a página 1 dentro do leitor também está com a capa antiga; se estiver, José reenvia o PDF pelo admin (a capa do catálogo já está trocada).
