@@ -1,4 +1,5 @@
 import { q } from '@/lib/db';
+import { IDIOMAS } from '@/lib/idiomas';
 import { ActionForm } from '@/components/admin/AdminClient';
 import { saveProduct, createProduct } from '../actions';
 import { platformList, getPlatform } from '@/lib/platforms';
@@ -24,6 +25,7 @@ export default async function Produtos() {
                 <div className="fld"><label htmlFor={`n${p.id}`}>Nome</label><input id={`n${p.id}`} name="name" defaultValue={p.name} /></div>
                 <div className="fld"><label htmlFor={`c${p.id}`}>Link do checkout (botão Adquirir)</label><input id={`c${p.id}`} name="checkout_url" defaultValue={p.checkout_url || ''} placeholder="https://pay.kiwify.com.br/..." /></div>
                 <div className="fld"><label htmlFor={`v${p.id}`}>Valor pago que identifica esta regra (R$, opcional)</label><input id={`v${p.id}`} name="price" defaultValue={p.kiwify_price_cents ? (p.kiwify_price_cents / 100).toFixed(2).replace('.', ',') : ''} placeholder="Ex.: 67,00" /></div>
+                <div className="fld"><label htmlFor={`l${p.id}`}>Idioma (define o idioma de quem compra)</label><select id={`l${p.id}`} name="lang" defaultValue={p.lang || 'pt-BR'}>{Object.entries(IDIOMAS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></div>
                 <div className="fld"><label htmlFor={`a${p.id}`}>Dias de acesso</label><input id={`a${p.id}`} name="access_days" type="number" min="1" defaultValue={p.access_days} /></div>
               </div>
               <label className="adm-check"><input type="checkbox" name="auto_release" defaultChecked={!!p.auto_release} /> Liberação automática: as compras novas deste produto entram na biblioteca e o cliente recebe o acesso por e-mail</label>

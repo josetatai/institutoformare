@@ -33,6 +33,7 @@ const TOOLS = [
         buy_product: { type: 'string', description: 'Id ou parte do nome do produto que o botão Adquirir abre (veja listar_catalogo).' },
         coming_soon: { type: 'boolean', description: 'true para aparecer em "Próximos lançamentos" (sem venda).' },
         sort: { type: 'integer', description: 'Ordem na fileira.' },
+        lang: { type: 'string', enum: ['pt-BR', 'es', 'en'], description: 'Idioma do título (padrão pt-BR). O cliente só vê títulos do idioma dele.' },
       },
       additionalProperties: false,
     },

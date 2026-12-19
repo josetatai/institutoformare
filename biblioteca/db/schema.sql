@@ -12,6 +12,7 @@ CREATE TABLE IF NOT EXISTS users (
   phone VARCHAR(30) NULL,
   cpf VARCHAR(14) NULL,
   address VARCHAR(255) NULL,
+  lang VARCHAR(10) NOT NULL DEFAULT 'pt-BR',       -- idioma fixo do cliente (vem do primeiro produto comprado)
   guest_collections_json JSON NULL,                -- coleções liberadas para a convidada (ids), definidas no código usado
   created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
   last_login_at DATETIME NULL
@@ -75,6 +76,7 @@ CREATE TABLE IF NOT EXISTS products (
   access_days INT NOT NULL DEFAULT 365,
   auto_release TINYINT(1) NOT NULL DEFAULT 0,          -- 1 = compras deste produto entram sozinhas na biblioteca (e o cliente recebe e-mail)
   kiwify_price_cents INT NULL,                         -- identifica a oferta pelo valor pago, quando a Kiwify não manda a oferta
+  lang VARCHAR(10) NOT NULL DEFAULT 'pt-BR',           -- idioma do produto: define o idioma de quem compra
   UNIQUE KEY uq_prod_offer (platform, kiwify_product_id, kiwify_offer_id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
@@ -98,6 +100,7 @@ CREATE TABLE IF NOT EXISTS titles (
   sample_pages INT NOT NULL DEFAULT 0,   -- primeiras páginas que qualquer leitor logado pode folhear antes de comprar
   coming_soon TINYINT(1) NOT NULL DEFAULT 0,  -- 1 = aparece em 'Próximos lançamentos' (sem venda), com 'Avise-me'
   kind VARCHAR(10) NOT NULL DEFAULT 'livro',  -- livro | apostila | bonus (bônus não vai à vitrine)
+  lang VARCHAR(10) NOT NULL DEFAULT 'pt-BR',  -- idioma do título; o cliente só vê títulos do idioma dele
   FOREIGN KEY (collection_id) REFERENCES collections(id),
   FOREIGN KEY (buy_product_id) REFERENCES products(id) ON DELETE SET NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

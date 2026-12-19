@@ -26,7 +26,7 @@ const min = (a) => new Date(Math.min(...a.map((d) => +new Date(d))));
 /** Catálogo completo com a situação de cada título para o usuário. */
 export async function catalogFor(userId, { asCustomer = false } = {}) {
   const now = new Date();
-  const u = (await q('SELECT is_admin, is_guest, guest_collections_json FROM users WHERE id = ?', [userId]))[0] || {};
+  const u = (await q('SELECT is_admin, is_guest, guest_collections_json, lang FROM users WHERE id = ?', [userId]))[0] || {};
   // administrador vê e lê tudo, para conferir o conteúdo
   const isAdmin = !asCustomer && !!u.is_admin;
   const isGuest = !!u.is_guest;
@@ -41,7 +41,10 @@ export async function catalogFor(userId, { asCustomer = false } = {}) {
       ORDER BY c.sort, t.sort, t.id`
   );
   // convidada só vê as coleções liberadas no código de convite que ela usou
-  const titles = isGuest ? allTitles.filter((t) => guestCollections.includes(t.collection_id)) : allTitles;
+  // cada cliente só vê os títulos do idioma dele; o administrador vê todos (a menos que esteja "vendo como cliente")
+  const idioma = u.lang || 'pt-BR';
+  const doIdioma = isAdmin ? allTitles : allTitles.filter((t) => (t.lang || 'pt-BR') === idioma);
+  const titles = isGuest ? doIdioma.filter((t) => guestCollections.includes(t.collection_id)) : doIdioma;
   const grants = await q('SELECT * FROM grants WHERE user_id = ?', [userId]);
   const progress = await q('SELECT title_id, page, updated_at FROM reading_progress WHERE user_id = ?', [userId]);
   const atts = await q('SELECT * FROM attachments ORDER BY sort, id');
@@ -91,13 +94,12 @@ export async function catalogFor(userId, { asCustomer = false } = {}) {
 
 /** Acesso de leitura a um título (para servir páginas e anexos). */
 export async function canRead(userId, titleId) {
-  const u = (await q('SELECT is_admin, is_guest, guest_collections_json FROM users WHERE id = ?', [userId]))[0];
+  const u = (await q('SELECT is_admin, is_guest, guest_collections_json, lang FROM users WHERE id = ?', [userId]))[0];
   if (!u) return false;
   if (u.is_admin) return true;
-  if (u.is_guest) {
-    const t = (await q('SELECT collection_id FROM titles WHERE id = ?', [titleId]))[0];
-    return !!(t && parse(u.guest_collections_json).includes(t.collection_id));
-  }
+  const t = (await q('SELECT collection_id, lang FROM titles WHERE id = ?', [titleId]))[0];
+  if (!t || (t.lang || 'pt-BR') !== (u.lang || 'pt-BR')) return false; // outro idioma: nunca
+  if (u.is_guest) return parse(u.guest_collections_json).includes(t.collection_id);
   const grants = await q('SELECT * FROM grants WHERE user_id = ? AND title_id = ?', [userId, titleId]);
   return titleStatus(grants).status === 'ok';
 }
@@ -108,14 +110,15 @@ export async function canRead(userId, titleId) {
  * não liberado nunca sai do banco.
  */
 export async function readableTitleIds(userId) {
-  const u = (await q('SELECT is_admin, is_guest, guest_collections_json FROM users WHERE id = ?', [userId]))[0];
+  const u = (await q('SELECT is_admin, is_guest, guest_collections_json, lang FROM users WHERE id = ?', [userId]))[0];
   if (!u) return [];
+  const idioma = u.lang || 'pt-BR';
   if (u.is_admin) return (await q('SELECT id FROM titles WHERE published = 1')).map((t) => t.id);
   if (u.is_guest) {
     const cols = parse(u.guest_collections_json);
     if (!cols.length) return [];
     const marks = cols.map(() => '?').join(',');
-    return (await q(`SELECT id FROM titles WHERE published = 1 AND collection_id IN (${marks})`, cols)).map((t) => t.id);
+    return (await q(`SELECT id FROM titles WHERE published = 1 AND lang = ? AND collection_id IN (${marks})`, [idioma, ...cols])).map((t) => t.id);
   }
   const grants = await q('SELECT * FROM grants WHERE user_id = ?', [userId]);
   if (!grants.length) return [];
@@ -127,7 +130,7 @@ export async function readableTitleIds(userId) {
   const liberados = [...porTitulo.entries()].filter(([, gs]) => titleStatus(gs).status === 'ok').map(([id]) => id);
   if (!liberados.length) return [];
   const marks = liberados.map(() => '?').join(',');
-  return (await q(`SELECT id FROM titles WHERE published = 1 AND id IN (${marks})`, liberados)).map((t) => t.id);
+  return (await q(`SELECT id FROM titles WHERE published = 1 AND lang = ? AND id IN (${marks})`, [idioma, ...liberados])).map((t) => t.id);
 }
 
 /** Serializa datas para passar a componentes de cliente. */

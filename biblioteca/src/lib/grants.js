@@ -39,12 +39,15 @@ export async function applyEvent(ev, { sendEmail = true } = {}) {
   const expiresAt = addDays(startsAt, product.access_days);
 
   const liberar = async (c) => {
-    let user = (await c.q('SELECT id, name FROM users WHERE email = ? FOR UPDATE', [ev.email]))[0];
+    let user = (await c.q('SELECT id, name, lang FROM users WHERE email = ? FOR UPDATE', [ev.email]))[0];
+    if (user && (user.lang || 'pt-BR') !== (product.lang || 'pt-BR')) {
+      return { conflitoIdioma: { cliente: user.lang || 'pt-BR', produto: product.lang || 'pt-BR' } };
+    }
     let temp = null;
     if (!user) {
       temp = tempPassword();
-      const r = await c.q('INSERT INTO users (email, name, password_hash, must_change_password) VALUES (?, ?, ?, 1)', [ev.email, ev.name, await hashPassword(temp)]);
-      user = { id: r.insertId, name: ev.name };
+      const r = await c.q('INSERT INTO users (email, name, password_hash, must_change_password, lang) VALUES (?, ?, ?, 1, ?)', [ev.email, ev.name, await hashPassword(temp), product.lang || 'pt-BR']);
+      user = { id: r.insertId, name: ev.name, lang: product.lang || 'pt-BR' };
     } else if (!user.name && ev.name) {
       await c.q('UPDATE users SET name = ? WHERE id = ?', [ev.name, user.id]);
     }
@@ -68,6 +71,10 @@ export async function applyEvent(ev, { sendEmail = true } = {}) {
     else throw e;
   }
 
+  if (result.conflitoIdioma) {
+    const { cliente, produto } = result.conflitoIdioma;
+    return { ok: false, note: `IDIOMA DIFERENTE: o cliente é do idioma ${cliente} e o produto ${product.name} é ${produto}; nada foi liberado (decida caso a caso)` };
+  }
   if (result.created === 0) return { ok: true, note: 'pedido já processado antes' };
 
   const note = `${result.created} título(s) liberado(s)${result.temp ? ', conta nova' : ''}`;

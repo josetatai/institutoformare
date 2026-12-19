@@ -1,4 +1,5 @@
 import { notFound } from 'next/navigation';
+import { IDIOMAS } from '@/lib/idiomas';
 import { q, one } from '@/lib/db';
 import { ActionForm, CoverUpload, PdfUpload, TextoUpload, AttachmentUpload } from '@/components/admin/AdminClient';
 import { saveTitle, updateAttachment, deleteAttachment, notifyInterested } from '../../actions';
@@ -63,6 +64,7 @@ export default async function EditTitle({ params }) {
           <div className="adm-grid3">
             <div className="fld"><label htmlFor="buy">Botão “Adquirir” abre o checkout de</label><select id="buy" name="buy_product_id" defaultValue={t.buy_product_id || ''}><option value="">— nenhum —</option>{prods.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}</select></div>
             <div className="fld"><label htmlFor="kind">Tipo</label><select id="kind" name="kind" defaultValue={t.kind || 'livro'}><option value="livro">Livro / produto (vendido)</option><option value="apostila">Apostila / cartilha (vendida)</option><option value="bonus">Bônus (não é vendido à parte, não aparece na vitrine)</option></select></div>
+            <div className="fld"><label htmlFor="lang">Idioma do título (o cliente só vê títulos do idioma dele)</label><select id="lang" name="lang" defaultValue={t.lang || 'pt-BR'}>{Object.entries(IDIOMAS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></div>
             <div className="fld"><label htmlFor="sort">Ordem na fileira</label><input id="sort" name="sort" type="number" defaultValue={t.sort} /></div>
             <div className="fld"><label className="adm-check"><input type="checkbox" name="published" defaultChecked={!!t.published} /> Publicado (aparece na biblioteca)</label></div>
             <div className="fld"><label className="adm-check"><input type="checkbox" name="pdf_enabled" defaultChecked={t.pdf_enabled === undefined || t.pdf_enabled === null ? true : !!t.pdf_enabled} /> Mostrar o botão "Baixar PDF" (marca d'água com e-mail + código)</label></div>

@@ -6,6 +6,7 @@ import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
 import { requireAdmin, slugify } from '@/lib/admin';
 import { q, one, tx } from '@/lib/db';
+import { idiomaValido } from '@/lib/idiomas';
 import { storageDir } from '@/lib/storage';
 import { addDays } from '@/lib/dates';
 import { tempPassword } from '@/lib/crypto';
@@ -35,9 +36,10 @@ export async function saveTitle(_prev, form) {
     Math.max(0, int(form.get('sample_pages'))),
     form.get('coming_soon') ? 1 : 0,
     ['livro', 'apostila', 'bonus'].includes(String(form.get('kind'))) ? String(form.get('kind')) : 'livro',
+    idiomaValido(String(form.get('lang'))) || 'pt-BR',
   ];
   if (!data[0] || !data[1]) return { error: 'Preencha o rótulo (ex.: Cartilha Vol. 1) e o nome.' };
-  await q(`UPDATE titles SET vol_label=?, name=?, description=?, includes_json=?, toc_json=?, collection_id=?, buy_product_id=?, sort=?, published=?, pdf_enabled=?, sample_pages=?, coming_soon=?, kind=? WHERE id=?`, [...data, id]);
+  await q(`UPDATE titles SET vol_label=?, name=?, description=?, includes_json=?, toc_json=?, collection_id=?, buy_product_id=?, sort=?, published=?, pdf_enabled=?, sample_pages=?, coming_soon=?, kind=?, lang=? WHERE id=?`, [...data, id]);
   revalidatePath('/admin/titulos');
   return { ok: 'Título salvo.' };
 }
@@ -79,8 +81,8 @@ export async function saveProduct(_prev, form) {
   const id = int(form.get('id'));
   await tx(async (c) => {
     const reais = parseFloat(String(form.get('price') || '').replace(',', '.'));
-    await c.q('UPDATE products SET name = ?, checkout_url = ?, access_days = ?, kiwify_price_cents = ?, auto_release = ? WHERE id = ?',
-      [String(form.get('name') || '').trim(), String(form.get('checkout_url') || '').trim() || null, Math.max(1, int(form.get('access_days'), 365)), Number.isFinite(reais) && reais > 0 ? Math.round(reais * 100) : null, form.get('auto_release') ? 1 : 0, id]);
+    await c.q('UPDATE products SET name = ?, checkout_url = ?, access_days = ?, kiwify_price_cents = ?, auto_release = ?, lang = ? WHERE id = ?',
+      [String(form.get('name') || '').trim(), String(form.get('checkout_url') || '').trim() || null, Math.max(1, int(form.get('access_days'), 365)), Number.isFinite(reais) && reais > 0 ? Math.round(reais * 100) : null, form.get('auto_release') ? 1 : 0, idiomaValido(String(form.get('lang'))) || 'pt-BR', id]);
     await c.q('DELETE FROM product_titles WHERE product_id = ?', [id]);
     for (const tid of form.getAll('title')) {
       await c.q('INSERT INTO product_titles (product_id, title_id, release_days) VALUES (?, ?, ?)', [id, int(tid), Math.max(0, int(form.get(`days_${tid}`)))]);

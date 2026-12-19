@@ -1,6 +1,7 @@
 import crypto from 'node:crypto';
 import { q, one } from '@/lib/db';
 import { slugify } from '@/lib/admin';
+import { idiomaValido } from '@/lib/idiomas';
 
 export const KINDS = ['livro', 'apostila', 'bonus'];
 const sha = (s) => crypto.createHash('sha256').update(s).digest('hex');
@@ -77,6 +78,7 @@ export async function cadastrar(b) {
   if (b.sample_pages !== undefined) put('sample_pages', Math.max(0, parseInt(b.sample_pages, 10) || 0));
   if (b.coming_soon !== undefined) put('coming_soon', b.coming_soon ? 1 : 0);
   if (b.sort !== undefined) put('sort', parseInt(b.sort, 10) || 0);
+  if (b.lang !== undefined) { const l = idiomaValido(String(b.lang)); if (!l) return { status: 400, body: { error: 'lang deve ser: pt-BR, es ou en' } }; put('lang', l); }
   if (sets.length) await q(`UPDATE titles SET ${sets.join(', ')} WHERE id = ?`, [...vals, existing.id]);
 
   return { status: 200, body: {
