@@ -244,4 +244,6 @@ Combos R$ 97:
 - Trilha Contratos Públicos, Livro Digital Completo + Bônus: https://pay.kiwify.com.br/0ZtvFDM (id 24ba7c90-fbc0-11f1-ad2f-494848d5a151)
 - Gestão Pública na Era da IA, Livro Digital Completo + Bônus: https://pay.kiwify.com.br/fpTIniV (id 2572a900-fbc0-11f1-bf84-75c5589e4715)
 
-Pendências: imagem 6:5 dos produtos; banner do checkout (só pelo Chrome); página de vendas; ligar cada produto na biblioteca (Produtos Kiwify + títulos) com liberação automática desligada até José conferir; loja do site só se José pedir; conferir se a turma padrão "Vol. 1" da área não libera a Cartilha Vol. 1 aos compradores (mesma dúvida dos produtos da Trilha Licitações, que também não têm turma própria).
+Imagem 6:5 (capa inteira sobre fundo desfocado; combos com as 3 capas lado a lado) enviada e gravada nos 8 produtos em 19/12/2026.
+
+Pendências: banner do checkout (só pelo Chrome); página de vendas; ligar cada produto na biblioteca (Produtos Kiwify + títulos) com liberação automática desligada até José conferir; loja do site só se José pedir; conferir se a turma padrão "Vol. 1" da área não libera a Cartilha Vol. 1 aos compradores (mesma dúvida dos produtos da Trilha Licitações, que também não têm turma própria).
