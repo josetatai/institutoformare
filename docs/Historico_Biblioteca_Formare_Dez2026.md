@@ -247,3 +247,8 @@ Combos R$ 97:
 Imagem 6:5 (capa inteira sobre fundo desfocado; combos com as 3 capas lado a lado) enviada e gravada nos 8 produtos em 19/12/2026.
 
 Pendências: banner do checkout (só pelo Chrome); página de vendas; ligar cada produto na biblioteca (Produtos Kiwify + títulos) com liberação automática desligada até José conferir; loja do site só se José pedir; conferir se a turma padrão "Vol. 1" da área não libera a Cartilha Vol. 1 aos compradores (mesma dúvida dos produtos da Trilha Licitações, que também não têm turma própria).
+
+### 19/12/2026 — Turma dos 8 produtos novos (Kiwify)
+
+Criada a turma "Biblioteca Formare (acesso pela biblioteca)" (id 33c02130-b332-4ba9-94e0-e1785fe6872f) na área Instituto Formare, com UM único módulo, "Acesse sua biblioteca", com um conteúdo de texto apontando para a biblioteca (publicado, liberação na hora). Os 8 produtos novos (6 avulsos + 2 combos) agora entram nessa turma, em vez da turma padrão "Vol. 1" (que tem a Cartilha Vol. 1). Uma turma só, e não uma por produto: a Kiwify dá a toda turma nova todos os módulos do curso, então cada turma extra exigiria remover a turma de 21 módulos. Conferido com classes_list: as demais turmas ficaram iguais.
+Atenção: os produtos antigos da Trilha Licitações (Vol. 1 a 3, guias e combos) continuam sem turma própria (caem na turma padrão "Vol. 1"); só mexer com pedido de José.
