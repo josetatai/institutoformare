@@ -227,3 +227,21 @@ Nada abaixo foi feito ainda, exceto o item 0.
 8. Ligar o produto na plataforma de venda e o aviso de compra no endereço certo.
 Pendências de fundo (fora do código): GDPR/imposto para vender na Europa (contador/advogado); tradução da interface (botões/e-mails) só quando houver o primeiro livro no idioma.
 Migração futura do Brasil para o .com: ver plano acima (redirecionamento permanente, aviso, Kiwify, esquentar e-mail).
+
+## 19/12/2026 — Produtos de compra criados na Kiwify (Contratos e Gestão)
+
+Criados na Kiwify (área "Instituto Formare", loja ZTSOLUÇÕES), mesmo molde dos produtos da Trilha Licitações (sem módulo dentro da Kiwify, "repetir e-mail" ligado, sem página de vendas, sem imagem). Nada foi ligado à biblioteca nem à loja do site.
+
+Avulsos R$ 37 (checkout):
+- Contratos Vol. 1 Fiscal sem Medo: https://pay.kiwify.com.br/2k61U0l (id 200e3290-fbc0-11f1-bf84-75c5589e4715)
+- Contratos Vol. 2 Gestor sem Medo: https://pay.kiwify.com.br/JLdHHBD (id 20f78120-fbc0-11f1-bf84-75c5589e4715)
+- Contratos Vol. 3 Sanção sem Medo: https://pay.kiwify.com.br/1Jq8RP4 (id 21a4d820-fbc0-11f1-bf84-75c5589e4715)
+- Gestão Vol. 1 DP Público: https://pay.kiwify.com.br/dbnyIxj (id 22918210-fbc0-11f1-9823-d1cc27371ebd)
+- Gestão Vol. 2 Contabilidade e Patrimônio: https://pay.kiwify.com.br/luEv4S1 (id 234c94b0-fbc0-11f1-9531-37235410e0fa)
+- Gestão Vol. 3 Controle Interno: https://pay.kiwify.com.br/Hu7O8ZT (id 24086aa0-fbc0-11f1-8ae5-9941b88d8d52)
+
+Combos R$ 97:
+- Trilha Contratos Públicos, Livro Digital Completo + Bônus: https://pay.kiwify.com.br/0ZtvFDM (id 24ba7c90-fbc0-11f1-ad2f-494848d5a151)
+- Gestão Pública na Era da IA, Livro Digital Completo + Bônus: https://pay.kiwify.com.br/fpTIniV (id 2572a900-fbc0-11f1-bf84-75c5589e4715)
+
+Pendências: imagem 6:5 dos produtos; banner do checkout (só pelo Chrome); página de vendas; ligar cada produto na biblioteca (Produtos Kiwify + títulos) com liberação automática desligada até José conferir; loja do site só se José pedir; conferir se a turma padrão "Vol. 1" da área não libera a Cartilha Vol. 1 aos compradores (mesma dúvida dos produtos da Trilha Licitações, que também não têm turma própria).
