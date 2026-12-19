@@ -98,7 +98,10 @@ export async function canRead(userId, titleId) {
   if (!u) return false;
   if (u.is_admin) return true;
   const t = (await q('SELECT collection_id, lang FROM titles WHERE id = ?', [titleId]))[0];
-  if (!t || (t.lang || 'pt-BR') !== (u.lang || 'pt-BR')) return false; // outro idioma: nunca
+  if (!t) return false;
+  // idioma que o cliente nunca comprou: nunca (o idioma do título tem de estar na lista dele)
+  const meus = (await q('SELECT lang FROM user_langs WHERE user_id = ?', [userId])).map((r) => r.lang);
+  if (!meus.includes(t.lang || 'pt-BR') && (t.lang || 'pt-BR') !== (u.lang || 'pt-BR')) return false;
   if (u.is_guest) return parse(u.guest_collections_json).includes(t.collection_id);
   const grants = await q('SELECT * FROM grants WHERE user_id = ? AND title_id = ?', [userId, titleId]);
   return titleStatus(grants).status === 'ok';
@@ -135,3 +138,12 @@ export async function readableTitleIds(userId) {
 
 /** Serializa datas para passar a componentes de cliente. */
 export const toClient = (items) => JSON.parse(JSON.stringify(items));
+
+/** Idiomas liberados do cliente e o ativo (o que a biblioteca mostra agora). */
+export async function idiomasDoCliente(userId) {
+  const u = (await q('SELECT lang FROM users WHERE id = ?', [userId]))[0];
+  const ativo = u?.lang || 'pt-BR';
+  const lista = (await q('SELECT lang FROM user_langs WHERE user_id = ?', [userId])).map((r) => r.lang);
+  if (!lista.includes(ativo)) lista.push(ativo);
+  return { ativo, lista };
+}

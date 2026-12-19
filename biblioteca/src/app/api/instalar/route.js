@@ -89,6 +89,8 @@ export async function POST(req) {
       const [[has]] = await db.query('SELECT COUNT(*) AS n FROM information_schema.columns WHERE table_schema = DATABASE() AND table_name = ? AND column_name = ?', [table, col]);
       if (!has.n) { await db.query(`ALTER TABLE ${table} ADD COLUMN ${col} ${ddl}`); log.push(`coluna ${table}.${col} criada`); }
     }
+    // todo cliente tem ao menos o idioma ativo na lista de idiomas liberados (idempotente)
+    await db.query('INSERT IGNORE INTO user_langs (user_id, lang) SELECT id, lang FROM users');
     // tipo do título: o que já era bônus (pelo nome) e apostilas ganham a categoria certa, uma vez
     const [kb] = await db.query("UPDATE titles SET kind = 'bonus' WHERE kind = 'livro' AND (slug LIKE '%bonus%' OR vol_label LIKE 'Bônus%')");
     if (kb.affectedRows) log.push(`${kb.affectedRows} título(s) marcado(s) como bônus`);

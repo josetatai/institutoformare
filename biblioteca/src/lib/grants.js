@@ -40,9 +40,6 @@ export async function applyEvent(ev, { sendEmail = true } = {}) {
 
   const liberar = async (c) => {
     let user = (await c.q('SELECT id, name, lang FROM users WHERE email = ? FOR UPDATE', [ev.email]))[0];
-    if (user && (user.lang || 'pt-BR') !== (product.lang || 'pt-BR')) {
-      return { conflitoIdioma: { cliente: user.lang || 'pt-BR', produto: product.lang || 'pt-BR' } };
-    }
     let temp = null;
     if (!user) {
       temp = tempPassword();
@@ -51,6 +48,8 @@ export async function applyEvent(ev, { sendEmail = true } = {}) {
     } else if (!user.name && ev.name) {
       await c.q('UPDATE users SET name = ? WHERE id = ?', [ev.name, user.id]);
     }
+    // o idioma do produto comprado entra na lista de idiomas do cliente (o ativo continua o do primeiro produto)
+    await c.q('INSERT IGNORE INTO user_langs (user_id, lang) VALUES (?, ?)', [user.id, product.lang || 'pt-BR']);
     let created = 0;
     for (const it of items) {
       const r = await c.q(
@@ -71,10 +70,6 @@ export async function applyEvent(ev, { sendEmail = true } = {}) {
     else throw e;
   }
 
-  if (result.conflitoIdioma) {
-    const { cliente, produto } = result.conflitoIdioma;
-    return { ok: false, note: `IDIOMA DIFERENTE: o cliente é do idioma ${cliente} e o produto ${product.name} é ${produto}; nada foi liberado (decida caso a caso)` };
-  }
   if (result.created === 0) return { ok: true, note: 'pedido já processado antes' };
 
   const note = `${result.created} título(s) liberado(s)${result.temp ? ', conta nova' : ''}`;

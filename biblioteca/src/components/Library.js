@@ -1,4 +1,5 @@
 'use client';
+import { trocarIdiomaAction } from '@/app/actions';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { br, brShort } from '@/lib/dates';
 import { I } from './icons';
@@ -140,7 +141,7 @@ function Detail({ t, onClose, onBuy, onInterest }) {
 
 const norm = (v) => String(v || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 
-export default function Library({ items, firstName, isAdmin, asCustomer, invite = null }) {
+export default function Library({ items, firstName, isAdmin, asCustomer, invite = null, idiomas = [], idiomaAtivo = '' }) {
   const [list, setList] = useState(items);
   const [openId, setOpenId] = useState(null);
   const [toast, setToast] = useState('');
@@ -199,6 +200,13 @@ export default function Library({ items, firstName, isAdmin, asCustomer, invite 
           <img className="logo logo-big" src="/logo-biblioteca-branca.webp" alt="Biblioteca Formare" />
           <nav><b>Início</b></nav>
           <div className="sp" />
+          {idiomas.length > 1 && (
+            <form action={trocarIdiomaAction} style={{ marginRight: 12 }}>
+              <select name="lang" defaultValue={idiomaAtivo} aria-label="Idioma" onChange={(e) => e.target.form.requestSubmit()} style={{ padding: '6px 8px', borderRadius: 8 }}>
+                {idiomas.map((i) => <option key={i.code} value={i.code}>{i.label}</option>)}
+              </select>
+            </form>
+          )}
           <div className="menu">
             <button className="avatar" aria-label="Minha conta" aria-expanded={menu} onClick={() => setMenu(!menu)}>
               <span className="nm">Olá, {firstName}</span><span className="ini">{firstName[0]?.toUpperCase()}</span>

@@ -129,6 +129,14 @@ CREATE TABLE IF NOT EXISTS attachments (
 
 -- Acesso ---------------------------------------------------------------------
 
+-- Idiomas que o cliente tem liberados (um por idioma de produto comprado); users.lang é o idioma ativo
+CREATE TABLE IF NOT EXISTS user_langs (
+  user_id INT UNSIGNED NOT NULL,
+  lang VARCHAR(10) NOT NULL,
+  PRIMARY KEY (user_id, lang),
+  FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
 CREATE TABLE IF NOT EXISTS grants (
   id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
   user_id INT UNSIGNED NOT NULL,

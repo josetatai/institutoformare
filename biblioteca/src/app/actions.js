@@ -157,3 +157,14 @@ export async function logoutAllAction() {
   if (user) await destroyAllSessions(user.id);
   redirect('/entrar');
 }
+
+/** Troca o idioma ativo da biblioteca, só entre os idiomas que o cliente já tem liberados. */
+export async function trocarIdiomaAction(form) {
+  const user = await currentUser();
+  if (!user) redirect('/entrar');
+  const lang = String(form.get('lang') || '');
+  const ok = await one('SELECT 1 AS ok FROM user_langs WHERE user_id = ? AND lang = ?', [user.id, lang]);
+  if (ok) await q('UPDATE users SET lang = ? WHERE id = ?', [lang, user.id]);
+  revalidatePath('/');
+  redirect('/');
+}
