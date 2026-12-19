@@ -195,3 +195,10 @@ Complementa `Registro_de_Decisoes_Biblioteca_Formare.md` (decisões até 04/12) 
 - Deploy 42: nova lib `converter-pdf` (páginas WebP 1240 px, PDF original para download, texto para o assistente, page_count; capa só se vazia). Ferramentas novas no conector: `converter_pdf` (slug + nome do .pdf enviado por TUS a public_html) e `status_conversao`. Também acessível por `/api/instalar` ({converterPdf} / {statusConversao}). Roda em segundo plano; nunca publica nem muda "Em breve".
 - Convertidos no servidor: Fiscal 265 págs (264 com texto), Gestor 229 (228), Sanção 236 (235), DP Público 182 (181), Contabilidade 207 (206), Controle Interno 227 (226). Páginas conferem com os PDFs. Pico de memória ~550 MB, ~1 min por livro.
 - Os 6 títulos continuam "Em breve" (published=1, coming_soon=1). Pendente com José: conferir no painel, desmarcar "Próximo lançamento" e ligar produto de compra quando quiser publicar.
+
+## 19/12/2026 — Deploy 43: idioma por título, produto e cliente (base para multi-idioma)
+- Decisão de José: cada cliente tem UM idioma fixo (o do primeiro produto que comprou, por plataforma/país); só vê títulos desse idioma; sem troca pelo cliente. Brasil só vê português; espanhol/inglês só veem os deles. Nada dos livros atuais foi traduzido ou alterado.
+- Colunas novas `lang` (padrão pt-BR) em `titles`, `products` e `users`; todos os 43 títulos e 32 produtos atuais ficaram pt-BR. Idiomas aceitos: pt-BR, es, en (`src/lib/idiomas.js`; para abrir outro idioma, acrescentar lá).
+- Compra nova: conta nova nasce com o idioma do produto. Cliente existente comprando produto de OUTRO idioma: nada é liberado e o aviso fica como falha em /admin/avisos ("IDIOMA DIFERENTE"), para decisão caso a caso (pendente decidir a regra final).
+- Biblioteca, leitura e assistente filtram pelo idioma do cliente. Administrador continua vendo todos. Admin: idioma no cadastro de título e de produto; conector aceita `lang` em `cadastrar_titulo`.
+- Pendente (só quando houver o primeiro livro em outro idioma): textos da interface (botões, e-mails, avisos) em es/en; assistente por idioma; vitrine/checkout por país.
