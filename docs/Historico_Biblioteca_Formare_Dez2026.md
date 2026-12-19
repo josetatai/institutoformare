@@ -213,3 +213,17 @@ Complementa `Registro_de_Decisoes_Biblioteca_Formare.md` (decisões até 04/12) 
 - Biblioteca Brasil permanece em biblioteca.institutoformare.com.br, intocada. Um segundo domínio .com (nome global, sem "instituto") será registrado por José no hPanel; ainda não escolhido. Consulta de disponibilidade (19/12): formare.com e formare.net/.org/.io/.co/.online ocupados; livres: institutoformare.com, myformare.com, formarelearning.com, formarehub.com, formarebooks.com, formarepress.com. José gostou de myformare.com e vai pensar; checar de novo antes de comprar. Sem pesquisa de marca feita (EUIPO/EUA/Itália) nem de exigências GDPR/imposto para venda na Europa.
 - Arquitetura combinada: UM sistema (mesmo código, banco e painel), dois endereços ("duas portas"). .com.br só português; .com atende os demais idiomas (idioma pela compra, lista de idiomas + seletor). Nada é copiado. Pendente quando houver o primeiro produto fora: ligar domínio + SSL, travar idioma por endereço, marca/logo do domínio novo, e-mail (SPF/DKIM/DMARC) e links por idioma, produto de teste em inglês.
 - Migração futura do Brasil para o .com (opcional): manter .com.br renovado, redirecionamento permanente com caminho; avisar clientes (login e app instalado não acompanham); religar aviso da Kiwify; esquentar e-mail do domínio novo aos poucos.
+
+## 19/12/2026 — CHECKLIST único: abrir a biblioteca em outro domínio/idioma (só executar quando José decidir o nome e registrar o domínio)
+Nada abaixo foi feito ainda, exceto o item 0.
+0. FEITO: campos de idioma (títulos, produtos, clientes), lista de idiomas do cliente e seletor (deploys 43–44). Brasil inalterado.
+1. José: escolher o nome, checar marca (EUIPO/EUA/Itália), registrar o domínio no hPanel; me passar: e-mail de suporte do domínio, nome e logo da biblioteca lá fora.
+2. Claude: ligar o domínio à mesma biblioteca (mesmo código/banco/painel) + SSL.
+3. Claude: o endereço dos links (e-mails de acesso, redefinição, "Sair", conector) passa a vir do domínio de entrada, não do valor fixo APP_URL (hoje fixo em mail.js, sair/route.js, admin/actions.js, configuracoes, publicar.js).
+4. Claude: marca por domínio (nome, logo, e-mail de suporte hoje fixo "suporte@institutoformare.com.br" em AuthBox.js e Library.js).
+5. Claude: travar idioma por endereço (.com.br só pt-BR; .com só os outros idiomas).
+6. Claude: e-mail do domínio novo (caixa, SPF/DKIM/DMARC) e teste de entrega.
+7. Teste de ponta a ponta com produto de teste em inglês e e-mail de teste ANTES de vender (compra → e-mail → login → só o idioma certo → seletor).
+8. Ligar o produto na plataforma de venda e o aviso de compra no endereço certo.
+Pendências de fundo (fora do código): GDPR/imposto para vender na Europa (contador/advogado); tradução da interface (botões/e-mails) só quando houver o primeiro livro no idioma.
+Migração futura do Brasil para o .com: ver plano acima (redirecionamento permanente, aviso, Kiwify, esquentar e-mail).
