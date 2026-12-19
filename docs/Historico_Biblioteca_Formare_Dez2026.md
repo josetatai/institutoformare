@@ -202,3 +202,9 @@ Complementa `Registro_de_Decisoes_Biblioteca_Formare.md` (decisões até 04/12) 
 - Compra nova: conta nova nasce com o idioma do produto. Cliente existente comprando produto de OUTRO idioma: nada é liberado e o aviso fica como falha em /admin/avisos ("IDIOMA DIFERENTE"), para decisão caso a caso (pendente decidir a regra final).
 - Biblioteca, leitura e assistente filtram pelo idioma do cliente. Administrador continua vendo todos. Admin: idioma no cadastro de título e de produto; conector aceita `lang` em `cadastrar_titulo`.
 - Pendente (só quando houver o primeiro livro em outro idioma): textos da interface (botões, e-mails, avisos) em es/en; assistente por idioma; vitrine/checkout por país.
+
+## 19/12/2026 — Deploy 44: lista de idiomas do cliente (substitui a regra do deploy 43)
+- Decisão de José: idioma NÃO é nacionalidade; vale o idioma do produto comprado. Cada compra acrescenta o idioma do produto à lista de idiomas liberados do cliente (tabela `user_langs`); `users.lang` é o idioma ativo (nasce do primeiro produto). Sem conflito de idioma: comprar produto de outro idioma libera normalmente e acrescenta o idioma.
+- Biblioteca mostra só o idioma ativo; seletor de idioma no alto, só aparece com 2+ idiomas e só lista os já comprados. Idioma nunca comprado não aparece nem como vitrine. Leitura (canRead) exige idioma do título na lista do cliente. Administrador vê todos.
+- Backfill: todos os clientes atuais ficaram com pt-BR na lista. Removido o bloqueio "IDIOMA DIFERENTE".
+- Pendente: textos da interface em es/en (só com o primeiro livro nesses idiomas); assistente respondendo no idioma ativo; testar o fluxo de ponta a ponta com um produto de teste em outro idioma antes de vender.
