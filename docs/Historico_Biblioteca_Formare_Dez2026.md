@@ -300,3 +300,5 @@ Só order bump (criados em 21/12 por José, nunca divulgados):
 Regra confirmada por José (21/12/2026): nesta coleção os combos NÃO são para vender, são só order bump. Nenhum combo vai para a loja do site nem para landing page; o link de checkout existe porque a Kiwify sempre cria um, mas não se divulga.
 
 Pendência: os dois produtos "Livro Digital Completo + Bônus" de R$ 97 (Trilha Contratos 24ba7c90-fbc0-11f1-ad2f-494848d5a151 e Gestão Pública 2572a900-fbc0-11f1-bf84-75c5589e4715) estão ativos mas não são usados como order bump em nenhum checkout nem são divulgados. Decidir com José se viram bump de alguma coisa ou se saem do ar. Nunca excluir sem o pedido dele.
+
+Resposta de José (21/12/2026): os três volumes da Gestão Pública na Era da IA TÊM guia de bônus; os títulos ainda não estão cadastrados na biblioteca. Fica para quando ele for publicar essa coleção — não mexer antes.
