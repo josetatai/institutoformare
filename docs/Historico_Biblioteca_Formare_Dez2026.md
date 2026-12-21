@@ -308,3 +308,13 @@ Atualização (21/12/2026): José excluiu na Kiwify os dois produtos "Livro Digi
 Conferência das turmas (21/12/2026): os 6 produtos de order bump da Trilha Contratos estão todos na turma "Biblioteca Formare (acesso pela biblioteca)" (33c02130-b332-4ba9-94e0-e1785fe6872f). Não há o problema de turma sem módulo que apareceu nas apostilas do Servidor 4.0.
 
 Ponto em aberto (21/12/2026): os 3 produtos "Livro + Guia" de R$ 37 criados em 21/12 são cópias dos 3 volumes já vendidos, mesmo preço e mesmo conteúdo. O order bump poderia apontar para o produto original, o que tiraria 3 produtos da conta e, mais importante, evitaria ter de cadastrar o mesmo livro duas vezes em Produtos Kiwify na biblioteca (risco de o comprador do bump não receber nada). Proposta levada a José: trocar os 3 bumps para os produtos originais e depois pausar as 3 cópias. Aguardando decisão.
+
+Faxina executada (21/12/2026, autorizada por José): os 6 order bumps que apontavam para as cópias foram trocados para os produtos originais, com bump_update. Agora:
+- Checkout do Fiscal (2k61U0l): bumps Gestor (JLdHHBD), Sanção (1Jq8RP4) e Gestor+Sanção R$ 57 (H5yocsI).
+- Checkout do Gestor (JLdHHBD): bumps Fiscal (2k61U0l), Sanção (1Jq8RP4) e Fiscal+Sanção R$ 57 (EvAHSbN).
+- Checkout do Sanção (1Jq8RP4): bumps Fiscal (2k61U0l), Gestor (JLdHHBD) e Fiscal+Gestor R$ 57 (hIlaT7A).
+Conferido com product_get nos três: títulos, textos e botões dos bumps não mudaram, o pixel continua gravado e a turma segue a mesma. Só o produto para o qual o bump aponta mudou.
+
+Com isso, as 3 cópias "Livro + Guia" de R$ 37 (b6bd7ce0-fd3d-11f1-848b-51a5152e16dd, 7bfcbc00-fd39-11f1-8f95-1b9425bc66fb, 7ca94fb0-fd39-11f1-afc8-59cc439885b9) ficaram sem uso e podem ser pausadas ou excluídas por José. A Trilha Contratos passa então a ter 6 produtos: os 3 volumes avulsos (R$ 37) e as 3 duplas (R$ 57).
+
+Regra para as próximas trilhas (21/12/2026): não criar produto novo para um volume que já existe. O order bump aponta para o produto original. Só se cria produto novo para a combinação que não existe (as duplas). Combo da trilha inteira não precisa existir.
