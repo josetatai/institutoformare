@@ -302,3 +302,9 @@ Regra confirmada por José (21/12/2026): nesta coleção os combos NÃO são par
 Pendência: os dois produtos "Livro Digital Completo + Bônus" de R$ 97 (Trilha Contratos 24ba7c90-fbc0-11f1-ad2f-494848d5a151 e Gestão Pública 2572a900-fbc0-11f1-bf84-75c5589e4715) estão ativos mas não são usados como order bump em nenhum checkout nem são divulgados. Decidir com José se viram bump de alguma coisa ou se saem do ar. Nunca excluir sem o pedido dele.
 
 Resposta de José (21/12/2026): os três volumes da Gestão Pública na Era da IA TÊM guia de bônus; os títulos ainda não estão cadastrados na biblioteca. Fica para quando ele for publicar essa coleção — não mexer antes.
+
+Atualização (21/12/2026): José excluiu na Kiwify os dois produtos "Livro Digital Completo + Bônus" de R$ 97 (Trilha Contratos e Gestão Pública), que estavam ativos sem uso. Conferido com products_list: a loja passou de 45 para 43 produtos e nada mais mudou — os 3 volumes vendidos, os 6 produtos de order bump e os produtos antigos continuam ativos e intactos. Nenhum bump apontava para os excluídos, então nenhum checkout quebrou.
+
+Conferência das turmas (21/12/2026): os 6 produtos de order bump da Trilha Contratos estão todos na turma "Biblioteca Formare (acesso pela biblioteca)" (33c02130-b332-4ba9-94e0-e1785fe6872f). Não há o problema de turma sem módulo que apareceu nas apostilas do Servidor 4.0.
+
+Ponto em aberto (21/12/2026): os 3 produtos "Livro + Guia" de R$ 37 criados em 21/12 são cópias dos 3 volumes já vendidos, mesmo preço e mesmo conteúdo. O order bump poderia apontar para o produto original, o que tiraria 3 produtos da conta e, mais importante, evitaria ter de cadastrar o mesmo livro duas vezes em Produtos Kiwify na biblioteca (risco de o comprador do bump não receber nada). Proposta levada a José: trocar os 3 bumps para os produtos originais e depois pausar as 3 cópias. Aguardando decisão.
