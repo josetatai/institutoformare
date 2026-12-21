@@ -256,3 +256,24 @@ Atenção: os produtos antigos da Trilha Licitações (Vol. 1 a 3, guias e combo
 Atualização (19/12/2026, a pedido de José): os 9 produtos da Trilha Licitações (Vol. 1 a 3, Guias Ilustrados Vol. 1 a 4, Combo dos 4 Guias e Livro Digital Completo + Bônus) também foram movidos para a turma "Biblioteca Formare (acesso pela biblioteca)". Só a oferta de cada produto foi alterada (turma de entrada); preço, checkout e bump não mudaram. Compradores antigos que já estavam na turma "Vol. 1" não foram mexidos. Fora desse ajuste ficam os 4 produtos Servidor 4.0 Apostila Vol. 1 a 4 (turmas próprias, algumas sem módulo) — conferir com José.
 
 Correção (19/12/2026): as turmas "Servidor 4.0 - Apostila Vol. 3 (avulsa)" e "Vol. 4 (avulsa)" estavam sem módulo, então quem comprasse a Apostila Vol. 3 ou Vol. 4 avulsa não receberia nada dentro da Kiwify. Ligados o módulo da Apostila Vol. 3 à turma Vol. 3 (avulsa) e o da Vol. 4 à turma Vol. 4 (avulsa); as outras turmas desses módulos (Combo 4 Apostilas e Upsell) não mudaram. Vendas dos dois produtos de 11/12 a 19/12/2026: nenhuma (orders_list vazio), então ninguém ficou sem acesso. Apostilas Vol. 1 e 2 já estavam certas.
+
+## 21/12/2026 — Varredura Meta Ads ↔ Kiwify ↔ Biblioteca (3 campanhas da Trilha Contratos)
+
+José subiu 3 campanhas no Meta (Fiscal, Gestor e Sanção sem Medo), R$ 30/dia cada, 9 anúncios, e pediu a varredura de ponta a ponta.
+
+Conferido e OK:
+- 9 anúncios ACTIVE, em análise (PENDING_REVIEW), nenhum reprovado.
+- Os 3 conjuntos otimizam por Compra (OFFSITE_CONVERSIONS / PURCHASE) no pixel 1098378299639742, destino site, janela 7 dias clique / 1 dia visualização.
+- Criativos apontam para land.institutoformare.com.br/fiscal-sem-medo/, /gestor-sem-medo/ e /sancao-sem-medo/ — as três respondem HTTP 200 e têm o pixel instalado (PageView e ViewContent).
+- O botão de compra de cada landing leva ao checkout certo: Fiscal 2k61U0l, Gestor JLdHHBD, Sanção 1Jq8RP4.
+- O pixel está recebendo Purchase normalmente (vindo dos produtos antigos).
+
+Falha encontrada e corrigida (21/12/2026, autorizada por José):
+- Os 3 produtos anunciados estavam com `tracking.facebook` vazio: nenhum pixel no checkout da Kiwify. As campanhas otimizavam por Compra sem que o evento pudesse chegar. Gravado o pixel 1098378299639742 (sem domínio verificado, sem API de conversões) nos três, copiando a configuração do produto antigo "Trilha Licitações: Livro Digital Completo + Bônus", que já funciona. Nada mais foi alterado (preço, checkout, bumps e turma intactos). Gatilhos de boleto/Pix seguem desligados, como nos demais produtos.
+
+Pendências levantadas na varredura (de José, no painel):
+- Conferir em Produtos Kiwify da biblioteca se os 3 produtos estão mapeados com o id certo (Fiscal 200e3290-fbc0-11f1-bf84-75c5589e4715, Gestor 20f78120-fbc0-11f1-bf84-75c5589e4715, Sanção 21a4d820-fbc0-11f1-bf84-75c5589e4715). Sem isso o comprador paga e não recebe o livro.
+- Os 3 títulos (ids 90, 91, 92) ainda estão como "Em breve" (coming_soon = 1).
+- `sales_page_url` em branco nos 3 produtos da Kiwify — agora existe landing page e pode ser preenchido.
+- Cupom desligado (`discount_coupons: false`) nos 3: o gerador de cupom não funciona neles sem ligar antes.
+- Os outros 5 produtos novos (Gestão Pública Vol. 1 a 3 e os 2 combos) também estão sem pixel; ainda não anunciados.
