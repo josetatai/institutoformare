@@ -281,3 +281,22 @@ Pendências levantadas na varredura (de José, no painel):
 Complemento (21/12/2026, autorizado por José): o mesmo pixel 1098378299639742 foi gravado nos outros 5 produtos novos — Gestão Pública Vol. 1 (22918210-fbc0-11f1-9823-d1cc27371ebd), Vol. 2 (234c94b0-fbc0-11f1-9531-37235410e0fa), Vol. 3 (24086aa0-fbc0-11f1-8ae5-9941b88d8d52), Combo Trilha Contratos (24ba7c90-fbc0-11f1-ad2f-494848d5a151) e Combo Gestão Pública (2572a900-fbc0-11f1-bf84-75c5589e4715). Todos estavam com tracking vazio antes; nada mais foi alterado. Os 8 produtos novos estão agora com o pixel. Observação: os 2 combos (R$ 97) estão sem nenhum order bump, ao contrário dos 6 avulsos, que têm 3 cada — decidir com José se é proposital.
 
 Lembrete de José (21/12/2026): na Trilha Contratos Públicos cada livro vem com o seu Guia Rápido Ilustrado de bônus. Portanto, no painel da biblioteca, em Produtos Kiwify, cada produto avulso tem de liberar DOIS títulos: o livro e o guia correspondente — Fiscal: 90 (contratos-vol1-fiscal-sem-medo) + 104 (contratos-guia-vol1-fiscal-sem-medo); Gestor: 91 (contratos-vol2-gestor-sem-medo) + 102 (contratos-guia-vol2-gestor-sem-medo); Sanção: 92 (contratos-vol3-sancao-sem-medo) + 103 (contratos-guia-vol3-sancao-sem-medo). O Combo Trilha Contratos libera os 6 títulos. Os 3 volumes da Gestão Pública na Era da IA (22, 23, 24) não têm guia no catálogo. A descrição do Combo Trilha Contratos na Kiwify não cita os 3 guias — conferir com José.
+
+Mapa real dos produtos da Trilha Contratos na Kiwify (levantado em 21/12/2026 com products_list):
+
+Vendidos (criados em 19/12, são os que os anúncios usam):
+- Vol. 1 — Fiscal sem Medo — R$ 37 — 200e3290-fbc0-11f1-bf84-75c5589e4715 — pay.kiwify.com.br/2k61U0l
+- Vol. 2 — Gestor sem Medo — R$ 37 — 20f78120-fbc0-11f1-bf84-75c5589e4715 — pay.kiwify.com.br/JLdHHBD
+- Vol. 3 — Sanção sem Medo — R$ 37 — 21a4d820-fbc0-11f1-bf84-75c5589e4715 — pay.kiwify.com.br/1Jq8RP4
+
+Só order bump (criados em 21/12 por José, nunca divulgados):
+- Fiscal sem Medo: Livro + Guia — R$ 37 — b6bd7ce0-fd3d-11f1-848b-51a5152e16dd — link blg1Dcn
+- Gestor sem Medo: Livro + Guia — R$ 37 — 7bfcbc00-fd39-11f1-8f95-1b9425bc66fb — link 4PTg5Yq
+- Sanção sem Medo: Livro + Guia — R$ 37 — 7ca94fb0-fd39-11f1-afc8-59cc439885b9 — link 2jUUjHA
+- Fiscal + Gestor — R$ 57 — 10bb42e0-fd43-11f1-bb1d-f58bd74f2b3e — link hIlaT7A
+- Fiscal + Sanção — R$ 57 — b776bac0-fd3d-11f1-9698-f773daa7c4a7 — link EvAHSbN
+- Gestor + Sanção — R$ 57 — 7d506520-fd39-11f1-848b-51a5152e16dd — link H5yocsI
+
+Regra confirmada por José (21/12/2026): nesta coleção os combos NÃO são para vender, são só order bump. Nenhum combo vai para a loja do site nem para landing page; o link de checkout existe porque a Kiwify sempre cria um, mas não se divulga.
+
+Pendência: os dois produtos "Livro Digital Completo + Bônus" de R$ 97 (Trilha Contratos 24ba7c90-fbc0-11f1-ad2f-494848d5a151 e Gestão Pública 2572a900-fbc0-11f1-bf84-75c5589e4715) estão ativos mas não são usados como order bump em nenhum checkout nem são divulgados. Decidir com José se viram bump de alguma coisa ou se saem do ar. Nunca excluir sem o pedido dele.
