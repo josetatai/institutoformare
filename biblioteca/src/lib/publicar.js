@@ -19,7 +19,10 @@ export async function tokenValido(got) {
 export async function catalogo() {
   const collections = await q('SELECT slug, name FROM collections ORDER BY sort, id');
   const products = await q('SELECT id, name FROM products ORDER BY name');
-  const titles = await q('SELECT t.id, t.slug, t.vol_label, t.name, t.kind, t.published, c.slug AS collection FROM titles t JOIN collections c ON c.id = t.collection_id ORDER BY c.sort, t.sort, t.id');
+  const titles = await q(`SELECT t.id, t.slug, t.vol_label, t.name, t.kind, t.published, t.coming_soon, t.buy_product_id, p.name AS buy_product, c.slug AS collection
+                            FROM titles t JOIN collections c ON c.id = t.collection_id
+                            LEFT JOIN products p ON p.id = t.buy_product_id
+                           ORDER BY c.sort, t.sort, t.id`);
   return { kinds: KINDS, collections, products, titles };
 }
 
