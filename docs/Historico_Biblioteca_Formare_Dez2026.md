@@ -318,3 +318,42 @@ Conferido com product_get nos três: títulos, textos e botões dos bumps não m
 Com isso, as 3 cópias "Livro + Guia" de R$ 37 (b6bd7ce0-fd3d-11f1-848b-51a5152e16dd, 7bfcbc00-fd39-11f1-8f95-1b9425bc66fb, 7ca94fb0-fd39-11f1-afc8-59cc439885b9) ficaram sem uso e podem ser pausadas ou excluídas por José. A Trilha Contratos passa então a ter 6 produtos: os 3 volumes avulsos (R$ 37) e as 3 duplas (R$ 57).
 
 Regra para as próximas trilhas (21/12/2026): não criar produto novo para um volume que já existe. O order bump aponta para o produto original. Só se cria produto novo para a combinação que não existe (as duplas). Combo da trilha inteira não precisa existir.
+
+## 21/12/2026 — Deploy 45b (leitura) e levantamento dos títulos sem checkout
+
+**Deploy 45b** (coluna "Checkout" no painel de títulos + campo `buy_product` no `listar_catalogo`).
+Erro meu no primeiro build: `hosting_nodejs_start-build` sem `app_type`, `build_script` e
+`output_directory` — o build não rodou `next build` e o site ficou fora do ar (HTTP 503) por cerca
+de 6 minutos. Segundo build falhou em 1s porque o `deploy45.zip` já tinha sido consumido. Corrigido
+com novo upload (`deploy45b.zip`) e build completo. Estado final conferido: `/` → 307 `/entrar`,
+`/entrar` → 200, `/api/saude` → 200.
+
+**Lição registrada:** o pacote enviado é consumido pelo build. Para refazer um build é preciso novo
+upload com outro nome. E todo `start-build` precisa dos campos
+`node_version, app_type, package_manager, runtime, build_script, output_directory, source_type, source_options`.
+
+**Títulos publicados sem checkout (`buy_product_id` nulo) — levantamento pedido por José:**
+
+| id | slug | coming_soon | é bônus? |
+|---|---|---|---|
+| 104 | contratos-guia-vol1-fiscal-sem-medo | 0 | SIM |
+| 102 | contratos-guia-vol2-gestor-sem-medo | 0 | SIM |
+| 103 | contratos-guia-vol3-sancao-sem-medo | 0 | SIM |
+| 22 | gestao-ia-vol1-dp-publico | 1 | não (livro Em breve) |
+| 23 | gestao-ia-vol2-contabilidade | 1 | não (livro Em breve) |
+| 24 | gestao-ia-vol3-controle-interno | 1 | não (livro Em breve) |
+| 93 | pregoeiro-vol1-edital-sem-medo | 1 | não (livro Em breve) |
+| 94 | pregoeiro-vol2-sessao-sem-medo | 1 | não (livro Em breve) |
+| 95 | pregoeiro-vol3-recurso-sem-medo | 1 | não (livro Em breve) |
+
+Conclusão: 9 títulos sem checkout, só 3 são bônus. Os outros 6 estão como "Em breve"
+(`coming_soon = 1`) e já têm render próprio na vitrine ("Ver detalhes" / "Avise-me"), sem botão
+"Adquirir" — então hoje a regra "bloqueado e sem checkout" atingiria exatamente os 3 guias.
+Continua frágil para o futuro: um livro publicado e tirado de "Em breve" antes de ligar o produto
+apareceria como bônus e perderia a venda em silêncio. Proposta levada a José: criar campo próprio
+de bônus no cadastro do título. Aguardando decisão dele antes de mexer em `Library.js` e `access.js`.
+
+**Correção de fato:** os 3 títulos da Trilha Contratos NÃO estão mais "Em breve" — `coming_soon = 0`
+e com checkout ligado: 90 → produto 85 (Contratos Vol. 1: Fiscal sem Medo), 91 → produto 89
+(Contratos: Gestor sem Medo — Entrada + Guia), 92 → produto 92 (Contratos: Sanção sem Medo —
+Entrada + Guia). Conferir se os produtos 89 e 92 ("Entrada") apontam para os ids certos da Kiwify.
