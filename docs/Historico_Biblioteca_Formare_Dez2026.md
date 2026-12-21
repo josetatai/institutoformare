@@ -277,3 +277,5 @@ Pendências levantadas na varredura (de José, no painel):
 - `sales_page_url` em branco nos 3 produtos da Kiwify — agora existe landing page e pode ser preenchido.
 - Cupom desligado (`discount_coupons: false`) nos 3: o gerador de cupom não funciona neles sem ligar antes.
 - Os outros 5 produtos novos (Gestão Pública Vol. 1 a 3 e os 2 combos) também estão sem pixel; ainda não anunciados.
+
+Complemento (21/12/2026, autorizado por José): o mesmo pixel 1098378299639742 foi gravado nos outros 5 produtos novos — Gestão Pública Vol. 1 (22918210-fbc0-11f1-9823-d1cc27371ebd), Vol. 2 (234c94b0-fbc0-11f1-9531-37235410e0fa), Vol. 3 (24086aa0-fbc0-11f1-8ae5-9941b88d8d52), Combo Trilha Contratos (24ba7c90-fbc0-11f1-ad2f-494848d5a151) e Combo Gestão Pública (2572a900-fbc0-11f1-bf84-75c5589e4715). Todos estavam com tracking vazio antes; nada mais foi alterado. Os 8 produtos novos estão agora com o pixel. Observação: os 2 combos (R$ 97) estão sem nenhum order bump, ao contrário dos 6 avulsos, que têm 3 cada — decidir com José se é proposital.
