@@ -37,9 +37,10 @@ export async function saveTitle(_prev, form) {
     form.get('coming_soon') ? 1 : 0,
     ['livro', 'apostila', 'bonus'].includes(String(form.get('kind'))) ? String(form.get('kind')) : 'livro',
     idiomaValido(String(form.get('lang'))) || 'pt-BR',
+    form.get('bonus_do_livro') ? 1 : 0,
   ];
   if (!data[0] || !data[1]) return { error: 'Preencha o rótulo (ex.: Cartilha Vol. 1) e o nome.' };
-  await q(`UPDATE titles SET vol_label=?, name=?, description=?, includes_json=?, toc_json=?, collection_id=?, buy_product_id=?, sort=?, published=?, pdf_enabled=?, sample_pages=?, coming_soon=?, kind=?, lang=? WHERE id=?`, [...data, id]);
+  await q(`UPDATE titles SET vol_label=?, name=?, description=?, includes_json=?, toc_json=?, collection_id=?, buy_product_id=?, sort=?, published=?, pdf_enabled=?, sample_pages=?, coming_soon=?, kind=?, lang=?, bonus_do_livro=? WHERE id=?`, [...data, id]);
   revalidatePath('/admin/titulos');
   return { ok: 'Título salvo.' };
 }

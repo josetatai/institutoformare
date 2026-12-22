@@ -83,6 +83,8 @@ export async function catalogFor(userId, { asCustomer = false } = {}) {
       checkoutUrl: t.checkout_url,
       // bônus não é vendido à parte: vem junto com o produto principal
       bonus: t.kind === 'bonus',
+      // guia/título que é bônus de outro livro (não é bônus na taxonomia de kind, mas não se vende à parte)
+      bonusDoLivro: !!t.bonus_do_livro,
       status: st.status, expiresAt: st.expiresAt || null, releaseAt: st.releaseAt || null, expiredAt: st.expiredAt || null,
       progressPage: pr?.page || 0, progressAt: pr?.updated_at || null,
       anexos,

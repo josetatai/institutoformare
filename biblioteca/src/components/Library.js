@@ -37,13 +37,19 @@ function Card({ t, onOpen, onBuy, onInterest }) {
       <div className="t">{t.vol}: {t.name}</div>
       {t.status === 'ok' && <>{pct > 0 && <div className="prog"><i style={{ width: pct + '%' }} /></div>}<div className="s"><span className="st ok">{I.unlock} Acessar material</span>{pct > 0 ? ` · ${pct}% lido` : ''} · {until(t)}</div></>}
       {t.status === 'wait' && <div className="s wait">Liberação programada: {br(t.releaseAt)}</div>}
-      {(t.status === 'lock' || t.status === 'expired') && <div className="s"><span className="st no">{I.lock} {t.status === 'expired' ? 'Acesso vencido' : 'Bloqueado'}</span></div>}
+      {(t.status === 'lock' || t.status === 'expired') && (
+        <div className="s">
+          <span className="st no">{I.lock} {t.status === 'expired' ? 'Acesso vencido' : 'Bloqueado'}</span>
+          {t.bonusDoLivro && <span className="pill" style={{ marginLeft: 6 }}>Bônus do livro</span>}
+        </div>
+      )}
       {(t.status === 'lock' || t.status === 'expired') && (
         <div className="acts">
           <button className="info" onClick={() => onOpen(t)}>Conhecer conteúdo</button>
-          {!t.bonus && <button className="get" onClick={() => onBuy(t)}>{t.status === 'expired' ? 'Renovar' : 'Adquirir'}</button>}
+          {!t.bonus && !t.bonusDoLivro && <button className="get" onClick={() => onBuy(t)}>{t.status === 'expired' ? 'Renovar' : 'Adquirir'}</button>}
         </div>
       )}
+      {(t.status === 'lock' || t.status === 'expired') && t.bonusDoLivro && <div className="s" style={{ marginTop: 2 }}><small style={{ opacity: 0.75 }}>Incluído na compra do livro</small></div>}
       {t.status === 'soon' && (
         <div className="acts">
           <button className="info" onClick={() => onOpen(t)}>Ver detalhes</button>
@@ -96,13 +102,14 @@ function Detail({ t, onClose, onBuy, onInterest }) {
             {t.description && <p className="desc">{t.description}</p>}
             {t.status === 'soon' && <p className="adm-help" style={{ margin: '0 0 12px' }}>Ao clicar em "Avise-me", você autoriza o Instituto Formare a enviar um e-mail quando este título for lançado. Você pode cancelar aqui mesmo, quando quiser.</p>}
             {t.status === 'ok' && t.pdfAvailable && <p className="adm-help" style={{ margin: '0 0 12px' }}>O PDF sai marcado com o seu e-mail e um código de licença, para proteger o conteúdo.</p>}
+            {(t.status === 'lock' || t.status === 'expired') && t.bonusDoLivro && <p className="adm-help" style={{ margin: '0 0 12px' }}>{I.gift} Este título é um bônus incluído na compra do livro — não é vendido separadamente.</p>}
             <div className="btns">
               {t.status === 'ok' && t.pageCount > 0 && <a className="btn pri" href={`/ler/${t.slug}`}>{I.play} {t.progressPage ? 'Continuar lendo' : 'Começar a ler'}</a>}
               {t.status === 'ok' && t.pdfAvailable && <a className="btn sec" href={`/api/pdf/${t.slug}`}>{I.dl} Baixar PDF</a>}
               {t.status === 'ok' && kitOnly && <button className="btn pri" onClick={() => setTab('anexos')}>{I.dl} Baixar arquivos</button>}
               {t.status === 'ok' && !t.pageCount && !kitOnly && <span className="btn sec" style={{ cursor: 'default' }}>Conteúdo em preparação</span>}
               {t.status === 'wait' && <span className="btn sec" style={{ cursor: 'default', opacity: 0.85 }}>{I.clock} Disponível em {br(t.releaseAt)}</span>}
-              {!t.bonus && (t.status === 'lock' || t.status === 'expired') && <button className="btn buy" onClick={() => onBuy(t)}>{I.cart} {t.status === 'expired' ? 'Renovar acesso' : 'Adquirir'}</button>}
+              {!t.bonus && !t.bonusDoLivro && (t.status === 'lock' || t.status === 'expired') && <button className="btn buy" onClick={() => onBuy(t)}>{I.cart} {t.status === 'expired' ? 'Renovar acesso' : 'Adquirir'}</button>}
               {(t.status === 'lock' || t.status === 'expired') && t.samplePages > 0 && <a className="btn sec" href={`/amostra/${t.slug}`}>{I.book} Folhear amostra</a>}
               {t.status === 'soon' && <button className={t.interested ? 'btn sec' : 'btn buy'} onClick={() => onInterest(t)}>{I.clock} {t.interested ? 'Cancelar aviso' : 'Avise-me no lançamento'}</button>}
             </div>
@@ -243,7 +250,9 @@ export default function Library({ items, firstName, isAdmin, asCustomer, invite 
                   ? <a className="btn pri" href={`/ler/${hero.slug}`}>{I.play} {hero.progressPage ? 'Continuar lendo' : 'Começar a ler'}</a>
                   : hero.status === 'soon'
                     ? <button className={hero.interested ? 'btn sec' : 'btn buy'} onClick={() => interest(hero)}>{I.clock} {hero.interested ? 'Aviso ativado' : 'Avise-me no lançamento'}</button>
-                    : <button className="btn buy" onClick={() => buy(hero)}>{I.cart} Adquirir</button>}
+                    : (hero.bonus || hero.bonusDoLivro)
+                      ? null
+                      : <button className="btn buy" onClick={() => buy(hero)}>{I.cart} Adquirir</button>}
                 <button className="btn sec" onClick={() => setOpenId(hero.id)}>{I.info} {hero.status === 'ok' ? 'Detalhes e anexos' : 'Conhecer conteúdo'}</button>
               </div>
             </div>

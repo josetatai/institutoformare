@@ -101,6 +101,7 @@ CREATE TABLE IF NOT EXISTS titles (
   coming_soon TINYINT(1) NOT NULL DEFAULT 0,  -- 1 = aparece em 'Próximos lançamentos' (sem venda), com 'Avise-me'
   kind VARCHAR(10) NOT NULL DEFAULT 'livro',  -- livro | apostila | bonus (bônus não vai à vitrine)
   lang VARCHAR(10) NOT NULL DEFAULT 'pt-BR',  -- idioma do título; o cliente só vê títulos do idioma dele
+  bonus_do_livro TINYINT(1) NOT NULL DEFAULT 0,  -- guia/apostila que é bônus de outro livro: sem "Adquirir", selo "Bônus do livro"
   FOREIGN KEY (collection_id) REFERENCES collections(id),
   FOREIGN KEY (buy_product_id) REFERENCES products(id) ON DELETE SET NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

@@ -70,6 +70,7 @@ export default async function EditTitle({ params }) {
             <div className="fld"><label className="adm-check"><input type="checkbox" name="pdf_enabled" defaultChecked={t.pdf_enabled === undefined || t.pdf_enabled === null ? true : !!t.pdf_enabled} /> Mostrar o botão "Baixar PDF" (marca d'água com e-mail + código)</label></div>
             <div className="fld"><label htmlFor="sample">Páginas de amostra (as primeiras, visíveis a quem ainda não comprou)</label><input id="sample" name="sample_pages" type="number" min="0" defaultValue={t.sample_pages || 0} /></div>
             <div className="fld"><label className="adm-check"><input type="checkbox" name="coming_soon" defaultChecked={!!t.coming_soon} /> Próximo lançamento (aparece em "Próximos lançamentos" com "Avise-me", sem venda)</label></div>
+            <div className="fld"><label className="adm-check"><input type="checkbox" name="bonus_do_livro" defaultChecked={!!t.bonus_do_livro} /> É bônus de outro livro (incluído na compra; não mostra "Adquirir", mostra o selo "Bônus do livro")</label></div>
           </div>
         </ActionForm>
       </section>

@@ -85,6 +85,7 @@ export async function POST(req) {
       ['sessions', 'persistent', 'TINYINT(1) NOT NULL DEFAULT 0'],
       ['sessions', 'last_used_at', 'DATETIME NULL'],
       ['sessions', 'user_agent', 'VARCHAR(255) NULL'],
+      ['titles', 'bonus_do_livro', 'TINYINT(1) NOT NULL DEFAULT 0'],
     ]) {
       const [[has]] = await db.query('SELECT COUNT(*) AS n FROM information_schema.columns WHERE table_schema = DATABASE() AND table_name = ? AND column_name = ?', [table, col]);
       if (!has.n) { await db.query(`ALTER TABLE ${table} ADD COLUMN ${col} ${ddl}`); log.push(`coluna ${table}.${col} criada`); }
@@ -96,6 +97,9 @@ export async function POST(req) {
     if (kb.affectedRows) log.push(`${kb.affectedRows} título(s) marcado(s) como bônus`);
     const [ka] = await db.query("UPDATE titles SET kind = 'apostila' WHERE kind = 'livro' AND slug LIKE '%apostila%'");
     if (ka.affectedRows) log.push(`${ka.affectedRows} título(s) marcado(s) como apostila`);
+    // guias ilustrados da Trilha Contratos Públicos são bônus do respectivo livro "sem Medo": sem venda avulsa
+    const [kbdl] = await db.query("UPDATE titles SET bonus_do_livro = 1 WHERE slug IN ('contratos-guia-vol1-fiscal-sem-medo', 'contratos-guia-vol2-gestor-sem-medo', 'contratos-guia-vol3-sancao-sem-medo') AND bonus_do_livro = 0");
+    if (kbdl.affectedRows) log.push(`${kbdl.affectedRows} guia(s) marcado(s) como bônus de outro livro`);
     // ajuste dos dados já carregados: upsell do Servidor 4.0 (R$ 67) identificado pelo valor
     const [pr] = await db.query("UPDATE products SET kiwify_price_cents = 6700 WHERE kiwify_product_id = 'ade05fe0-d7ed-11f1-94de-a55929c22af7' AND kiwify_offer_id = 'c26eba88-8376-4199-8e43-2bf0d8bea393' AND kiwify_price_cents IS NULL");
     if (pr.affectedRows) log.push('upsell do Servidor 4.0 ligado ao valor R$ 67');
