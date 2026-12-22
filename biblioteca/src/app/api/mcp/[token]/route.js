@@ -1,5 +1,5 @@
 import { rateLimited, reqIp } from '@/lib/ratelimit';
-import { tokenValido, catalogo, cadastrar, KINDS } from '@/lib/publicar';
+import { tokenValido, catalogo, cadastrar, ligarProduto, KINDS } from '@/lib/publicar';
 import { iniciarConversao, statusConversao } from '@/lib/converter-pdf';
 
 export const dynamic = 'force-dynamic';
@@ -35,6 +35,37 @@ const TOOLS = [
         sort: { type: 'integer', description: 'Ordem na fileira.' },
         lang: { type: 'string', enum: ['pt-BR', 'es', 'en'], description: 'Idioma do título (padrão pt-BR). O cliente só vê títulos do idioma dele.' },
       },
+      additionalProperties: false,
+    },
+  },
+  {
+    name: 'ligar_produto_kiwify',
+    description: 'Cria ou atualiza um produto de venda (Kiwify ou outra plataforma) e troca a lista de títulos que ele libera na compra, com os dias de liberação de cada um. Equivale à tela Produtos do painel. NUNCA liga a liberação automática (isso o José faz no painel, depois de conferir).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        platform: { type: 'string', description: 'Plataforma de venda (padrão kiwify).' },
+        kiwify_product_id: { type: 'string', description: 'ID do produto na plataforma.' },
+        kiwify_offer_id: { type: 'string', description: 'ID da oferta, só se ela entregar algo diferente do produto padrão.' },
+        name: { type: 'string', description: 'Nome do produto.' },
+        checkout_url: { type: 'string', description: 'Link do checkout (botão Adquirir).' },
+        access_days: { type: 'integer', description: 'Por quantos dias o acesso fica liberado (padrão 365).' },
+        lang: { type: 'string', enum: ['pt-BR', 'es', 'en'], description: 'Idioma do produto (define o idioma de quem compra).' },
+        titles: {
+          type: 'array',
+          description: 'Títulos que este produto libera. Substitui a lista inteira a cada chamada.',
+          items: {
+            type: 'object',
+            properties: {
+              slug: { type: 'string', description: 'Slug do título (veja listar_catalogo).' },
+              release_days: { type: 'integer', description: 'Dias após a compra até liberar (0 = na hora).' },
+            },
+            required: ['slug'],
+            additionalProperties: false,
+          },
+        },
+      },
+      required: ['kiwify_product_id', 'name', 'titles'],
       additionalProperties: false,
     },
   },
@@ -84,6 +115,10 @@ async function handle(msg) {
       if (name === 'status_conversao') return rpc(id, text(await statusConversao(args.slug)));
       if (name === 'cadastrar_titulo') {
         const r = await cadastrar(args);
+        return rpc(id, text(r.body, r.status >= 400));
+      }
+      if (name === 'ligar_produto_kiwify') {
+        const r = await ligarProduto(args);
         return rpc(id, text(r.body, r.status >= 400));
       }
     } catch (e) {

@@ -1,5 +1,5 @@
 import crypto from 'node:crypto';
-import { q, one } from '@/lib/db';
+import { q, one, tx } from '@/lib/db';
 import { slugify } from '@/lib/admin';
 import { idiomaValido } from '@/lib/idiomas';
 
@@ -88,5 +88,73 @@ export async function cadastrar(b) {
     ok: true, id: existing.id, slug: existing.slug, publicado: !!existing.published,
     painel: `${app}/admin/titulos/${existing.id}`,
     proximo_passo: 'Abra o link do painel, anexe o PDF (o flip é gerado no navegador), confira e marque Publicado.',
+  } };
+}
+
+/**
+ * Cria ou atualiza um produto de venda (ex.: Kiwify) e troca a lista de títulos que ele libera.
+ * Nunca liga a liberação automática: isso é feito pelo José no painel (Produtos).
+ * Devolve { status, body }.
+ */
+export async function ligarProduto(b) {
+  if (!b || typeof b !== 'object') return { status: 400, body: { error: 'corpo JSON inválido' } };
+  const app = process.env.APP_URL || 'https://biblioteca.institutoformare.com.br';
+  const platform = String(b.platform || 'kiwify').toLowerCase().trim() || 'kiwify';
+  const kid = String(b.kiwify_product_id || '').trim();
+  const offer = String(b.kiwify_offer_id || '').trim();
+  const name = String(b.name || '').trim();
+  if (!kid || !name) return { status: 400, body: { error: 'kiwify_product_id e name são obrigatórios' } };
+
+  const titlesIn = Array.isArray(b.titles) ? b.titles : [];
+  if (!titlesIn.length) return { status: 400, body: { error: 'informe titles: lista de { slug, release_days } (veja listar_catalogo para os slugs)' } };
+
+  const resolved = [];
+  for (const t of titlesIn) {
+    const slug = String(t?.slug || '').trim();
+    if (!slug) return { status: 400, body: { error: 'cada item de titles precisa de slug' } };
+    const row = await one('SELECT id, name, vol_label FROM titles WHERE slug = ?', [slug]);
+    if (!row) return { status: 400, body: { error: `título "${slug}" não encontrado (veja listar_catalogo)` } };
+    resolved.push({ id: row.id, slug, label: `${row.vol_label}: ${row.name}`, release_days: Math.max(0, parseInt(t.release_days, 10) || 0) });
+  }
+
+  let lang;
+  if (b.lang !== undefined) {
+    lang = idiomaValido(String(b.lang));
+    if (!lang) return { status: 400, body: { error: 'lang deve ser: pt-BR, es ou en' } };
+  }
+  const checkout_url = b.checkout_url !== undefined ? (String(b.checkout_url).trim() || null) : undefined;
+  const access_days = b.access_days !== undefined ? Math.max(1, parseInt(b.access_days, 10) || 365) : undefined;
+
+  let product = await one('SELECT * FROM products WHERE platform = ? AND kiwify_product_id = ? AND kiwify_offer_id = ?', [platform, kid, offer]);
+  let created = false;
+  if (!product) {
+    const r = await q(
+      'INSERT INTO products (platform, kiwify_product_id, kiwify_offer_id, name, checkout_url, access_days, lang) VALUES (?, ?, ?, ?, ?, ?, ?)',
+      [platform, kid, offer, name, checkout_url ?? null, access_days ?? 365, lang || 'pt-BR']
+    );
+    product = await one('SELECT * FROM products WHERE id = ?', [r.insertId]);
+    created = true;
+  } else {
+    const sets = ['name = ?'], vals = [name];
+    if (checkout_url !== undefined) { sets.push('checkout_url = ?'); vals.push(checkout_url); }
+    if (access_days !== undefined) { sets.push('access_days = ?'); vals.push(access_days); }
+    if (lang !== undefined) { sets.push('lang = ?'); vals.push(lang); }
+    await q(`UPDATE products SET ${sets.join(', ')} WHERE id = ?`, [...vals, product.id]);
+    product = await one('SELECT * FROM products WHERE id = ?', [product.id]);
+  }
+
+  await tx(async (c) => {
+    await c.q('DELETE FROM product_titles WHERE product_id = ?', [product.id]);
+    for (const t of resolved) await c.q('INSERT INTO product_titles (product_id, title_id, release_days) VALUES (?, ?, ?)', [product.id, t.id, t.release_days]);
+  });
+
+  return { status: 200, body: {
+    ok: true, id: product.id, criado: created,
+    libera: resolved.map((t) => `${t.label} em ${t.release_days} dia(s)`),
+    liberacao_automatica: !!product.auto_release,
+    painel: `${app}/admin/produtos`,
+    proximo_passo: product.auto_release
+      ? 'Já está tudo ligado no painel; confira e está pronto.'
+      : 'Confira no painel e, quando quiser que as compras entrem sozinhas, marque "Liberação automática".',
   } };
 }
