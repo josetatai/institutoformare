@@ -27,7 +27,7 @@ export class ErroApi extends Error {
  * Uma chamada à API. Devolve { texto, tokensEntrada, tokensSaida }.
  * Lança ErroApi em falha, tempo esgotado ou resposta fora do formato.
  */
-export async function pedirAoClaude({ modelo, system, pergunta, maxTokens = 1024, temperature = 0 }) {
+export async function pedirAoClaude({ modelo, system, pergunta, maxTokens = 1024 }) {
   const chave = (process.env.ANTHROPIC_API_KEY || '').trim();
   if (!chave) throw new ErroApi('ANTHROPIC_API_KEY não configurada');
 
@@ -46,7 +46,6 @@ export async function pedirAoClaude({ modelo, system, pergunta, maxTokens = 1024
       body: JSON.stringify({
         model: modelo,
         max_tokens: maxTokens,
-        temperature,
         system,
         messages: [{ role: 'user', content: pergunta }],
       }),
