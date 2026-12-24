@@ -357,3 +357,57 @@ de bônus no cadastro do título. Aguardando decisão dele antes de mexer em `Li
 e com checkout ligado: 90 → produto 85 (Contratos Vol. 1: Fiscal sem Medo), 91 → produto 89
 (Contratos: Gestor sem Medo — Entrada + Guia), 92 → produto 92 (Contratos: Sanção sem Medo —
 Entrada + Guia). Conferir se os produtos 89 e 92 ("Entrada") apontam para os ids certos da Kiwify.
+
+## 22-24/12/2026 — Deploy quebrado na Hostinger, novo método, 3 produtos Kiwify, 3 guias de bônus, pixel e bug do assistente
+
+**1. Deploy pela API/TUS confirmado quebrado (bug do lado da Hostinger).** O caminho antigo
+(`git archive` → `hosting_files_start-upload` TUS → `hosting_nodejs_start-build`) passou a falhar
+sempre, instantaneamente, 0 linhas de log. Testei a hipótese do suporte Hostinger (Ivan) de que o
+conteúdo do zip era o problema (zip gerado com `zip` padrão em vez de `git archive`) — falhou igual,
+refutando a hipótese. Reportei a ele. Sugestão final dele (ligar deploy via GitHub no hPanel) não
+tinha botão visível na tela que José acessou.
+
+**Novo método confirmado funcional:** gerar o zip (de qualquer forma, `git archive` ou `zip`,
+indiferente) e fazer o upload **manualmente pelo navegador**, em **Implantações → Configurações →
+"Carregar novos arquivos"** do hPanel, clicando **"Salvar e reimplantar"**. Isso contorna o bug da
+API. Usado com sucesso 2 vezes nesta janela (22/12 e 24/12). Pendência: comunicar a Hostinger que o
+bug no caminho de upload via API continua ativo (eles disseram que era bug do lado deles).
+
+**2. Três produtos Kiwify da Gestão Pública na Era da IA cadastrados por José numa conversa nova**
+(a ferramenta `ligar_produto_kiwify`, implementada e deployada antes, não aparecia nesta sessão por
+cache de conexão MCP). Não confirmado nesta sessão se o cadastro na conversa nova foi concluído —
+conferir com José.
+
+**3. Três Guias Práticos Ilustrados de bônus da Gestão Pública na Era da IA cadastrados e
+processados**, completando os que faltavam da coleção:
+- `gestao-ia-guia-vol1-dp-publico` (id 105) — já existia, só atualizei a `description`.
+- `gestao-ia-guia-vol2-contabilidade` (id 106) — criado.
+- `gestao-ia-guia-vol3-controle-interno` (id 107) — criado.
+Todos `kind: bonus`, `collection: gestao-publica-era-ia`, `sample_pages: 0`, `published: false`
+(rascunho). PDFs convertidos com sucesso (DP Público 45/45 págs, Contabilidade 28/28, Controle
+Interno 45/45). **Erro meu durante o upload TUS:** usei tamanhos aproximados (não o `wc -c` exato)
+no parâmetro `size`, corrompendo os 3 PDFs (2 com "Invalid PDF structure.", 1 "arquivo não
+encontrado"). Corrigido pegando o tamanho exato em bytes de cada arquivo e reenviando com
+`curl -X PATCH --data-binary @arquivo`, conferindo que o header `upload-offset` da resposta batia
+exatamente com o `size` declarado. **Lição:** nunca estimar `size` no `hosting_files_start-upload`
+de um binário — sempre `wc -c` no arquivo real. Pendente: José subir a capa de cada um e publicar.
+
+**4. Pixel do Facebook (`1098378299639742`) confirmado configurado** nos 3 produtos Kiwify da
+campanha de Gestão Pública (DP Público, Contabilidade, Controle Interno), mas sem o token da API de
+Conversões (CAPI) — campo sensível, só José pode colar no Dashboard da Kiwify (Produtos →
+Configurações → Pixels de conversão). O conector nunca lê nem grava esse token. José estava
+seguindo orientação do Cowork para configurá-lo; ficou de avisar quando terminar nos 3.
+
+**5. Bug corrigido: assistente "Pergunte à Biblioteca" retornando sempre "indisponível".**
+Causa real, achada nos runtime logs da Hostinger (`hosting_nodejs_runtime-logs`): a API da Anthropic
+passou a rejeitar o parâmetro `temperature` para o modelo usado (`HTTP 400: temperature is
+deprecated for this model`), derrubando toda pergunta desde 23/12. Não era variável de ambiente nem
+modelo desativado (hipóteses descartadas). Corrigido em `biblioteca/src/lib/anthropic.js`: removido
+o parâmetro `temperature` da chamada (não era necessário, só usávamos o padrão 0). Commit
+`a9416d1`, push na branch, deploy pelo método manual (item 1), restart da aplicação. Confirmado:
+logs sem erro novo após o restart. **Lição:** quando o cliente só mostra uma mensagem genérica de
+erro, ler sempre `hosting_nodejs_runtime-logs` (ERROR, período 1d) antes de formular hipótese — a
+causa real raramente é a mais óbvia.
+
+**Regra de José (24/12/2026):** registrar o histórico só ao final de cada execução completa de um
+serviço/fase, não a cada ação isolada dentro dela.
