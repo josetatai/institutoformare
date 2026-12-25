@@ -411,3 +411,11 @@ causa real raramente é a mais óbvia.
 
 **Regra de José (24/12/2026):** registrar o histórico só ao final de cada execução completa de um
 serviço/fase, não a cada ação isolada dentro dela.
+
+### 25/12/2026 — Compradores sem achar o livro: atendimento, página de obrigado e Kiwify
+- Causa das reclamações: o comprador caía na área da Kiwify, só com aviso genérico, e não entendia que o livro está na Biblioteca, com senha em outro e-mail. No cruzamento por horário e quantidade, não apareceu comprador pago desde 19/12 sem acesso (combos Fiscal+Gestor e Fiscal+Sanção e a oferta de R$ 47 da Fase Preparatória sem venda no período: não confirmados).
+- O provedor UOL recusou os e-mails de acesso@ (554 5.7.1). SPF, DKIM e DMARC conferidos e válidos; o bloqueio é do provedor (pedir liberação em postmaster.uol.com.br).
+- Atendimento, direto no banco por SSH ligado só durante a operação e desligado em seguida (status conferido): uma troca de produto (liberação manual do novo livro + guia e bloqueio do anterior) e uma senha provisória para cliente que não recebia e-mail. Liberação manual não fica ligada ao pedido da Kiwify: em reembolso, bloquear à mão.
+- Página de obrigado publicada: https://land.institutoformare.com.br/checkout/obrigado/biblioteca/ (repositório josetatai/checkout, noindex, Pixel só PageView).
+- Kiwify: `approved_url` gravado e conferido com essa página em 12 produtos (Fiscal, Gestor, Sanção, DP Público, Contabilidade, Controle Interno, os 3 de Licitações e os 3 combos de Contratos). `boleto_url` segue padrão. Todo produto novo entregue pela Biblioteca deve receber o mesmo endereço.
+- Pendentes: compra de teste no Pix + reembolso; novo texto da aula "Acesse sua biblioteca" na Kiwify; assunto do e-mail da senha; botão "gerar senha e mostrar na tela" no painel (pacote entregue a José, ainda não publicado).
