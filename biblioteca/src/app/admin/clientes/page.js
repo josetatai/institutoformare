@@ -2,7 +2,7 @@ import { q, one } from '@/lib/db';
 import { br } from '@/lib/dates';
 import { titleStatus } from '@/lib/access';
 import { ActionForm } from '@/components/admin/AdminClient';
-import { grantManual, resendAccess, revokeGrant, extendGrant } from '../actions';
+import { grantManual, resendAccess, showTempPassword, revokeGrant, extendGrant } from '../actions';
 
 const ST = { ok: 'Liberado', wait: 'Programado', expired: 'Vencido', lock: '—' };
 
@@ -58,6 +58,7 @@ export default async function Clientes({ searchParams }) {
           <h2>{u.email}{u.name ? ` · ${u.name}` : ''}</h2>
           <p className="adm-help">Conta criada em {br(u.created_at)} · último acesso: {u.last_login_at ? br(u.last_login_at) : 'nunca'}{u.must_change_password ? ' · ainda com senha provisória' : ''}</p>
           <form action={resendAccess} style={{ marginBottom: 14 }}><input type="hidden" name="user_id" value={u.id} /><button className="btn sec" type="submit">Reenviar acesso (nova senha provisória por e-mail)</button></form>
+          <ActionForm action={showTempPassword} submit="Gerar senha e mostrar aqui (para WhatsApp)" confirmText="Gerar uma senha nova? A senha atual deste cliente deixa de valer."><input type="hidden" name="user_id" value={u.id} /></ActionForm>
           <div className="adm-table"><table>
             <thead><tr><th>Título</th><th>Produto / pedido</th><th>Compra</th><th>Libera</th><th>Vence</th><th>Situação</th><th>Leitura</th><th>PDF</th><th></th></tr></thead>
             <tbody>{grants.filter((g) => g.user_id === u.id).map((g) => {

@@ -158,8 +158,19 @@ export async function resendAccess(form) {
   const temp = tempPassword();
   await q('UPDATE users SET password_hash = ?, must_change_password = 1 WHERE id = ?', [await hashPassword(temp), u.id]);
   await q('DELETE FROM sessions WHERE user_id = ?', [u.id]);
-  await sendWelcome({ to: u.email, name: u.name, tempPassword: temp, productName: 'seus títulos da Biblioteca Formare' });
+  await sendWelcome({ to: u.email, name: u.name, tempPassword: temp });
   revalidatePath('/admin/clientes');
+}
+
+/** Gera senha provisória e mostra na tela, para mandar por WhatsApp quando o e-mail não chega. Não envia e-mail. */
+export async function showTempPassword(_prev, form) {
+  await requireAdmin();
+  const u = await one('SELECT id, email FROM users WHERE id = ? AND is_admin = 0', [int(form.get('user_id'))]);
+  if (!u) return { error: 'Cliente não encontrado.' };
+  const temp = tempPassword();
+  await q('UPDATE users SET password_hash = ?, must_change_password = 1 WHERE id = ?', [await hashPassword(temp), u.id]);
+  await q('DELETE FROM sessions WHERE user_id = ?', [u.id]);
+  return { ok: `Senha provisória de ${u.email}: ${temp}\nCopie agora: ela não aparece de novo. No primeiro acesso o cliente cria a dele.` };
 }
 
 export async function revokeGrant(form) {

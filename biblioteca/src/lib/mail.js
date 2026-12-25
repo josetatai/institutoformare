@@ -46,32 +46,38 @@ export async function sendTest(to) {
   await send(to, 'Teste de envio · Biblioteca Formare', layout('Teste de envio', '<p>Se você recebeu esta mensagem, o envio de e-mails da biblioteca está funcionando.</p>'), 'O envio de e-mails da biblioteca está funcionando.');
 }
 
-/** Cliente novo: link + senha provisória. */
+/** Nome do produto para o cliente: tira a anotação interna do fim, ex. "(Entrada + Guia)". */
+const nomeLivro = (s) => String(s || '').replace(/\s*\([^)]*\)\s*$/, '').trim();
+
+/** Cliente novo: link + senha provisória. Sem productName (reenvio), o texto fica genérico. */
 export async function sendWelcome({ to, name, tempPassword, productName }) {
   await prep();
   const link = `${APP()}/entrar`;
-  const html = layout('Seu acesso à Biblioteca Formare', `
+  const livro = nomeLivro(productName);
+  const html = layout('Sua senha da Biblioteca Formare', `
 <p>Olá${name ? ', ' + esc(name.split(' ')[0]) : ''}!</p>
-<p>Sua compra de <b>${esc(productName)}</b> foi aprovada. O conteúdo já está na sua biblioteca.</p>
+<p>${livro ? `Sua compra de <b>${esc(livro)}</b> foi aprovada. O livro já está na sua Biblioteca Formare.` : 'Aqui está a sua nova senha provisória da Biblioteca Formare.'}</p>
 <table cellpadding="0" cellspacing="0" style="background:#f1f5fd;border-radius:8px;width:100%"><tr><td style="padding:14px 18px;font-size:15px">
 E-mail: <b>${esc(to)}</b><br>Senha provisória: <b style="font-family:Consolas,monospace;font-size:18px;letter-spacing:1px">${esc(tempPassword)}</b>
 </td></tr></table>
 ${button(link, 'Entrar na biblioteca')}
 <p style="font-size:14px">No primeiro acesso, você vai criar uma senha só sua.</p>`);
-  const text = `Sua compra de ${productName} foi aprovada.\nEntre em ${link}\nE-mail: ${to}\nSenha provisória: ${tempPassword}\nNo primeiro acesso você cria uma senha sua.`;
-  await send(to, 'Seu acesso à Biblioteca Formare', html, text);
+  const text = `${livro ? `Sua compra de ${livro} foi aprovada.` : 'Aqui está a sua nova senha provisória.'}\nEntre em ${link}\nE-mail: ${to}\nSenha provisória: ${tempPassword}\nNo primeiro acesso você cria uma senha sua.`;
+  await send(to, livro ? `Sua senha da Biblioteca Formare: ${livro}` : 'Sua senha da Biblioteca Formare', html, text);
 }
 
 /** Cliente que já tem conta: só o link. */
 export async function sendNewTitle({ to, name, productName }) {
   await prep();
   const link = `${APP()}/entrar`;
-  const html = layout('Novo conteúdo na sua biblioteca', `
+  const livro = nomeLivro(productName);
+  const html = layout('Novo livro na sua biblioteca', `
 <p>Olá${name ? ', ' + esc(name.split(' ')[0]) : ''}!</p>
-<p>Sua compra de <b>${esc(productName)}</b> foi aprovada e já está na sua biblioteca.</p>
-<p>Entre com o seu e-mail e a senha que você já usa.</p>
+<p>Sua compra de <b>${esc(livro)}</b> foi aprovada e já está na sua biblioteca.</p>
+<p>Entre com o seu e-mail e a senha que você já usa. Se é a sua primeira compra, a senha está em outro e-mail nosso, com o assunto "Sua senha da Biblioteca Formare".</p>
+<p>Não achou a senha? <a href="${APP()}/esqueci-senha">Crie uma nova aqui</a>.</p>
 ${button(link, 'Abrir minha biblioteca')}`);
-  await send(to, 'Novo conteúdo na sua Biblioteca Formare', html, `Sua compra de ${productName} já está na biblioteca: ${link}`);
+  await send(to, `Já está na sua Biblioteca Formare: ${livro}`, html, `Sua compra de ${livro} já está na biblioteca: ${link}\nPrimeira compra? A senha está no e-mail "Sua senha da Biblioteca Formare". Não achou? ${APP()}/esqueci-senha`);
 }
 
 /** Aviso de lançamento para quem pediu "Avise-me" (consentimento registrado). */
