@@ -426,4 +426,5 @@ serviço/fase, não a cada ação isolada dentro dela.
 - Produtos na Biblioteca 97, 98 e 99 (títulos 108, 109 e 110): conferidos no banco por SSH, só leitura (desligado em seguida, status conferido): ligados aos produtos da Kiwify, liberação automática ligada, acesso na hora por 365 dias, PDF, capa e todas as páginas do folheável presentes.
 - Página de obrigado própria, com o Pixel da Cozinha da Bia (só PageView): https://land.institutoformare.com.br/checkout/obrigado/cozinha-da-bia/
 - `approved_url` gravado e conferido nos 3 produtos da Kiwify.
-- Pendentes: compra de teste no Pix + reembolso; token da API de Conversões (se for anunciar); decidir se os 3 vão para a loja do site.
+- Compra de teste (26/12, Pix, 3 livros com order bump): pagamento aprovado, página de obrigado abriu e os 3 e-mails chegaram em cerca de 2 minutos (1 com a senha, 2 de novo conteúdo). Os assuntos ainda são os antigos: o zip com os textos novos não está no ar.
+- Pendentes: conferir a estante e pedir o reembolso dos 3; ajustar "2 e-mails" nas páginas de obrigado (com order bump chega um por livro); token da API de Conversões (se for anunciar); decidir se os 3 vão para a loja do site.
