@@ -428,4 +428,5 @@ serviço/fase, não a cada ação isolada dentro dela.
 - `approved_url` gravado e conferido nos 3 produtos da Kiwify.
 - Compra de teste (26/12, Pix, 3 livros com order bump): pagamento aprovado, página de obrigado abriu e os 3 e-mails chegaram em cerca de 2 minutos (1 com a senha, 2 de novo conteúdo). Os assuntos ainda são os antigos: o zip com os textos novos não está no ar.
 - Os 3 livros abriram na estante: caminho completo validado.
-- Pendentes: pedir o reembolso dos 3 pedidos do teste; ajustar "2 e-mails" nas páginas de obrigado (com order bump chega um por livro); token da API de Conversões (se for anunciar); decidir se os 3 vão para a loja do site.
+- Pendentes: pedir o reembolso dos 3 pedidos do teste; token da API de Conversões (se for anunciar); decidir se os 3 vão para a loja do site.
+- Páginas de obrigado (as duas): trecho "2 e-mails" trocado por "um para cada livro comprado"; publicado e conferido no ar.
