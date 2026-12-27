@@ -1,6 +1,7 @@
 import { rateLimited, reqIp } from '@/lib/ratelimit';
 import { tokenValido, catalogo, cadastrar, ligarProduto, KINDS } from '@/lib/publicar';
 import { iniciarConversao, statusConversao } from '@/lib/converter-pdf';
+import { conferirLigacoes } from '@/lib/conferir';
 
 export const dynamic = 'force-dynamic';
 
@@ -87,6 +88,19 @@ const TOOLS = [
     description: 'Mostra o andamento da última conversão de PDF de um título (convertendo, pronto ou erro).',
     inputSchema: { type: 'object', properties: { slug: { type: 'string' } }, required: ['slug'], additionalProperties: false },
   },
+  {
+    name: 'conferir_ligacoes',
+    description: 'Só leitura. Confere se cada produto de venda entrega: ligação com os títulos, liberação automática, publicação, capa, páginas, PDF, anexos, e se os avisos de venda da plataforma estão chegando e sendo processados. Não devolve dados de clientes. Use na varredura de produto.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        kiwify_product_ids: { type: 'array', items: { type: 'string' }, description: 'Ids de produto na Kiwify. Os que não estiverem cadastrados voltam em ids_sem_cadastro. Vazio = todos os produtos da biblioteca.' },
+        pedidos: { type: 'array', items: { type: 'string' }, description: 'Opcional: order_id de vendas pagas (até 100), para saber se cada uma liberou títulos.' },
+      },
+      additionalProperties: false,
+    },
+    annotations: { readOnlyHint: true },
+  },
 ];
 
 const rpc = (id, result) => Response.json({ jsonrpc: '2.0', id, result });
@@ -108,6 +122,7 @@ async function handle(msg) {
     const name = params?.name, args = params?.arguments || {};
     try {
       if (name === 'listar_catalogo') return rpc(id, text(await catalogo()));
+      if (name === 'conferir_ligacoes') return rpc(id, text(await conferirLigacoes(args)));
       if (name === 'converter_pdf') {
         const r = await iniciarConversao(args.slug, args.arquivo);
         return rpc(id, text(r.body, r.status >= 400));
