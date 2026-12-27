@@ -431,3 +431,5 @@ serviço/fase, não a cada ação isolada dentro dela.
 - Pendentes: pedir o reembolso dos 3 pedidos do teste; token da API de Conversões (se for anunciar); decidir se os 3 vão para a loja do site.
 - Páginas de obrigado (as duas): trecho "2 e-mails" trocado por "um para cada livro comprado"; publicado e conferido no ar.
 - 26/12 23h12: José subiu o biblioteca-atualizacao.zip (hPanel: Concluído, Atual). Site respondendo normal. Texto novo dos e-mails ainda não visto em um envio real.
+- José confirmou o botão de gerar senha em Painel → Clientes.
+- A conferir: os produtos b6bd7ce0, 7ca94fb0, 7bfcbc00 e d5e7e880 (gestão pública) estão sem approved_url; o combo Contabilidade + Controle Interno (d5e7e880) não aparece na lista de produtos da Biblioteca (ligação não confirmada no banco). Sem vendas pagas nos 4 desde 19/12.
