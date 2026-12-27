@@ -435,3 +435,4 @@ serviço/fase, não a cada ação isolada dentro dela.
 - A conferir: os produtos b6bd7ce0, 7ca94fb0, 7bfcbc00 e d5e7e880 (gestão pública) estão sem approved_url; o combo Contabilidade + Controle Interno (d5e7e880) não aparece na lista de produtos da Biblioteca (ligação não confirmada no banco). Sem vendas pagas nos 4 desde 19/12.
 - 27/12: conferido no banco (SSH só leitura, desligado depois): o combo d5e7e880 era o único produto ativo da Kiwify sem cadastro na Biblioteca. Cadastrado como produto 100, com os 4 títulos (23, 106, 24, 107), na hora, 365 dias. Liberação automática desligada até o José ligar no painel.
 - 27/12: José informou que ligou a liberação automática do combo (produto 100). Não conferido no banco.
+- 27/12: approved_url (página obrigado/biblioteca) gravado e conferido também no combo Contabilidade + Controle Interno e nos três "livro + guia" (Fiscal, Gestor, Sanção): 16 produtos no total, mais os 3 da Cozinha da Bia.
