@@ -421,3 +421,9 @@ serviço/fase, não a cada ação isolada dentro dela.
 - Pendentes: compra de teste no Pix + reembolso; assunto do e-mail da senha; botão "gerar senha e mostrar na tela" no painel (pacote entregue a José, ainda não publicado).
 - Aula e módulo da Kiwify reescritos: "Seu livro está aqui: clique para abrir na Biblioteca Formare", com passos para entrar, recuperar a senha e pedir ajuda.
 - Código (25/12): assunto "Sua senha da Biblioteca Formare: [livro]", e-mail de novo livro explica onde está a senha, e botão no painel para gerar senha e mostrar na tela. Testado (e-mails e build). Pacote biblioteca-atualizacao.zip entregue a José; **ainda não está no ar** até ele subir no hPanel (Implantações → Configurações → Carregar novos arquivos → Salvar e reimplantar).
+
+### 27/12/2026 — Coleção Cozinha da Bia (3 livros): conferência e página de obrigado
+- Produtos na Biblioteca 97, 98 e 99 (títulos 108, 109 e 110): conferidos no banco por SSH, só leitura (desligado em seguida, status conferido): ligados aos produtos da Kiwify, liberação automática ligada, acesso na hora por 365 dias, PDF, capa e todas as páginas do folheável presentes.
+- Página de obrigado própria, com o Pixel da Cozinha da Bia (só PageView): https://land.institutoformare.com.br/checkout/obrigado/cozinha-da-bia/
+- `approved_url` gravado e conferido nos 3 produtos da Kiwify.
+- Pendentes: compra de teste no Pix + reembolso; token da API de Conversões (se for anunciar); decidir se os 3 vão para a loja do site.
