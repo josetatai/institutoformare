@@ -436,3 +436,13 @@ serviço/fase, não a cada ação isolada dentro dela.
 - 27/12: conferido no banco (SSH só leitura, desligado depois): o combo d5e7e880 era o único produto ativo da Kiwify sem cadastro na Biblioteca. Cadastrado como produto 100, com os 4 títulos (23, 106, 24, 107), na hora, 365 dias. Liberação automática desligada até o José ligar no painel.
 - 27/12: José informou que ligou a liberação automática do combo (produto 100). Não conferido no banco.
 - 27/12: approved_url (página obrigado/biblioteca) gravado e conferido também no combo Contabilidade + Controle Interno e nos três "livro + guia" (Fiscal, Gestor, Sanção): 16 produtos no total, mais os 3 da Cozinha da Bia.
+
+## Varredura de produto (26/12/2026, noite)
+
+- **Motivo:** um combo ficou à venda sem ligação na Biblioteca. A varredura existe para achar esse tipo de falha antes do cliente.
+- **Consulta nova no conector da Biblioteca:** `conferir_ligacoes`, só leitura (`biblioteca/src/lib/conferir.js`). Mostra, por produto da Kiwify, se está cadastrado, se a liberação automática está ligada, quais títulos libera, se estão publicados e se capa, páginas, PDF e anexos existem. Mostra também os avisos da Kiwify dos últimos 30 dias e, por código de pedido, se a compra liberou os livros. Não devolve nome, e-mail nem telefone de cliente.
+- **Teste:** feito em banco de teste, com falhas plantadas (sem cadastro, liberação desligada, sem título, título não publicado, arquivos ausentes, aviso pendente). Todas foram acusadas. Só vale no ar depois de subir o zip no hPanel.
+- **Skill nova:** `varredura-produto-formare` 0.1.0, com 11 blocos e resultado PODE ANUNCIAR ou NÃO ANUNCIE. Só lê; correção só com ok do José.
+- **Skills ajustadas:** `kiwify-publicador-formare` 0.3.0 e `meta-ads-criador-campanhas-tatai` 0.2.0 passam a pedir a varredura antes de anunciar.
+- **Rede do ambiente:** liberado `assets.kiwify.com.br`, para fotografar o checkout.
+- **Falta:** subir o zip, salvar as três skills e rodar a primeira varredura geral nos 47 produtos ativos.
