@@ -433,3 +433,4 @@ serviço/fase, não a cada ação isolada dentro dela.
 - 26/12 23h12: José subiu o biblioteca-atualizacao.zip (hPanel: Concluído, Atual). Site respondendo normal. Texto novo dos e-mails ainda não visto em um envio real.
 - José confirmou o botão de gerar senha em Painel → Clientes.
 - A conferir: os produtos b6bd7ce0, 7ca94fb0, 7bfcbc00 e d5e7e880 (gestão pública) estão sem approved_url; o combo Contabilidade + Controle Interno (d5e7e880) não aparece na lista de produtos da Biblioteca (ligação não confirmada no banco). Sem vendas pagas nos 4 desde 19/12.
+- 27/12: conferido no banco (SSH só leitura, desligado depois): o combo d5e7e880 era o único produto ativo da Kiwify sem cadastro na Biblioteca. Cadastrado como produto 100, com os 4 títulos (23, 106, 24, 107), na hora, 365 dias. Liberação automática desligada até o José ligar no painel.
