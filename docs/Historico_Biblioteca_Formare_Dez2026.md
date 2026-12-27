@@ -420,13 +420,14 @@ serviço/fase, não a cada ação isolada dentro dela.
 - Kiwify: `approved_url` gravado e conferido com essa página em 12 produtos (Fiscal, Gestor, Sanção, DP Público, Contabilidade, Controle Interno, os 3 de Licitações e os 3 combos de Contratos). `boleto_url` segue padrão. Todo produto novo entregue pela Biblioteca deve receber o mesmo endereço.
 - Pendentes: compra de teste no Pix + reembolso; assunto do e-mail da senha; botão "gerar senha e mostrar na tela" no painel (pacote entregue a José, ainda não publicado).
 - Aula e módulo da Kiwify reescritos: "Seu livro está aqui: clique para abrir na Biblioteca Formare", com passos para entrar, recuperar a senha e pedir ajuda.
-- Código (25/12): assunto "Sua senha da Biblioteca Formare: [livro]", e-mail de novo livro explica onde está a senha, e botão no painel para gerar senha e mostrar na tela. Testado (e-mails e build). Pacote biblioteca-atualizacao.zip entregue a José; **ainda não está no ar** até ele subir no hPanel (Implantações → Configurações → Carregar novos arquivos → Salvar e reimplantar).
+- Código (25/12): assunto "Sua senha da Biblioteca Formare: [livro]", e-mail de novo livro explica onde está a senha, e botão no painel para gerar senha e mostrar na tela. Testado (e-mails e build). Pacote biblioteca-atualizacao.zip entregue a José; não estava no ar até ele subir no hPanel (Implantações → Configurações → Carregar novos arquivos → Salvar e reimplantar).
 
 ### 27/12/2026 — Coleção Cozinha da Bia (3 livros): conferência e página de obrigado
 - Produtos na Biblioteca 97, 98 e 99 (títulos 108, 109 e 110): conferidos no banco por SSH, só leitura (desligado em seguida, status conferido): ligados aos produtos da Kiwify, liberação automática ligada, acesso na hora por 365 dias, PDF, capa e todas as páginas do folheável presentes.
 - Página de obrigado própria, com o Pixel da Cozinha da Bia (só PageView): https://land.institutoformare.com.br/checkout/obrigado/cozinha-da-bia/
 - `approved_url` gravado e conferido nos 3 produtos da Kiwify.
-- Compra de teste (26/12, Pix, 3 livros com order bump): pagamento aprovado, página de obrigado abriu e os 3 e-mails chegaram em cerca de 2 minutos (1 com a senha, 2 de novo conteúdo). Os assuntos ainda são os antigos: o zip com os textos novos não está no ar.
+- Compra de teste (26/12, Pix, 3 livros com order bump): pagamento aprovado, página de obrigado abriu e os 3 e-mails chegaram em cerca de 2 minutos (1 com a senha, 2 de novo conteúdo). (Na hora do teste os assuntos ainda eram os antigos.)
 - Os 3 livros abriram na estante: caminho completo validado.
 - Pendentes: pedir o reembolso dos 3 pedidos do teste; token da API de Conversões (se for anunciar); decidir se os 3 vão para a loja do site.
 - Páginas de obrigado (as duas): trecho "2 e-mails" trocado por "um para cada livro comprado"; publicado e conferido no ar.
+- 26/12 23h12: José subiu o biblioteca-atualizacao.zip (hPanel: Concluído, Atual). Site respondendo normal. Texto novo dos e-mails ainda não visto em um envio real.
