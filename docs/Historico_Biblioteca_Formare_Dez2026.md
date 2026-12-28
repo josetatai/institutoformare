@@ -456,3 +456,5 @@ serviço/fase, não a cada ação isolada dentro dela.
 - Nenhum produto ativo sem cadastro na Biblioteca; os 39 títulos publicados estão completos.
 - Relatório completo entregue ao José no chat (fora do repositório).
 - Skills: ainda falta o José salvar as três pelo computador.
+- 28/12: José mudou no painel o preço do Servidor 4.0 na loja para R$ 97; conferido na vitrine.
+- 28/12: nos testes automatizados, a página de produto da loja falhou várias vezes (404 em um arquivo da página). No celular do José abriu normal. Causa não confirmada; se um cliente relatar "This page couldn't load", investigar a hospedagem.
