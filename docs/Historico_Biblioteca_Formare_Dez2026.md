@@ -446,3 +446,13 @@ serviço/fase, não a cada ação isolada dentro dela.
 - **Skills ajustadas:** `kiwify-publicador-formare` 0.3.0 e `meta-ads-criador-campanhas-tatai` 0.2.0 passam a pedir a varredura antes de anunciar.
 - **Rede do ambiente:** liberado `assets.kiwify.com.br`, para fotografar o checkout.
 - **Falta:** subir o zip, salvar as três skills e rodar a primeira varredura geral nos 47 produtos ativos.
+- 26/12 23h45: zip novo no ar (hPanel: Concluído, Atual). A consulta `conferir_ligacoes` passou a funcionar no conector.
+
+## Primeira varredura geral (28/12/2026)
+
+- Só leitura, nos 47 produtos ativos da Kiwify. Nada alterado.
+- Resultado: 16 podem ser anunciados (entre eles os 5 com campanha ligada) e 31 não podem pela regra, a maioria por falta de compra que comprove a entrega.
+- Achados principais: loja mostra o Servidor 4.0 por R$ 87 (checkout R$ 97); DP Público, Contabilidade e Controle Interno aparecem "Em breve" na loja; a oferta de R$ 87 do Livro Completo da Contratação Pública está sem turma; recuperação de vendas desligada em 42 produtos; checkouts das 4 cartilhas avulsas e do combo 2, 3 e 4 desligados.
+- Nenhum produto ativo sem cadastro na Biblioteca; os 39 títulos publicados estão completos.
+- Relatório completo entregue ao José no chat (fora do repositório).
+- Skills: ainda falta o José salvar as três pelo computador.
