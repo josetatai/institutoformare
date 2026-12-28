@@ -459,3 +459,4 @@ serviço/fase, não a cada ação isolada dentro dela.
 - 28/12: José mudou no painel o preço do Servidor 4.0 na loja para R$ 97; conferido na vitrine.
 - 28/12: nos testes automatizados, a página de produto da loja falhou várias vezes (404 em um arquivo da página). No celular do José abriu normal. Causa não confirmada; se um cliente relatar "This page couldn't load", investigar a hospedagem.
 - 28/12: a pedido do José, a skill `varredura-produto-formare` foi gravada no repositório (`.claude/skills/`), com um item novo no bloco da loja: abrir a página de cada produto em computador e celular.
+- 28/12: com o ok do José, a oferta de R$ 87 do Livro Completo da Contratação Pública (order bump do Combo das 4 Cartilhas - Entrada) foi ligada à turma "Livro Completo (4 e-books)". Estava sem turma e entregaria só a cartilha Vol. 1. Conferido: preço, link e a oferta de R$ 97 iguais. Nenhuma venda nessa oferta nos 90 dias consultados. Não testado com compra.
